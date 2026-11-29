@@ -33,7 +33,7 @@ These rules apply to every AI agent (Claude Code, Codex, ChatGPT, Copilot and ot
 4. **Full V3.1 scope stays intact:** Sales, Inventory and HR are all mandatory functioning workspaces; ambiguity-aware selective answering (BIR, ambiguity detection, Answer / Clarify / Abstain); the TA-clarified English-to-SQL pipeline; safe read-only SQL; AI Schema Design with Admin approval; and the D-40 additions (three authorization levels, authorized schema editing with a gated apply step, suggested clarification, post-answer refinement, approved-only report archive with sidebar, hybrid storage). Do not silently drop, downgrade (for example, voice to typed-only) or expand the scope.
 5. **Processing order (SPECIFICATION.md §8.1) — Egyptian-Arabic Voice → Arabic Text → English Text → English-to-SQL, with Arabic-anchored ambiguity checking:** BIR, ambiguity detection and the decision run on the **original confirmed Arabic** before any SQL. The English translation is derived and audited and may never resolve an ambiguity. English-to-SQL runs only after an Answer decision; Clarify and Abstain execute no SQL.
 6. **Read-only analytics:** a single SELECT over allowlisted views, AST + allowlist + server-side department authorization + BIR↔SQL consistency checks, least-privilege read-only role, timeouts and row caps. A parser alone is not security.
-7. **No automatic DDL.** Admin approval of a schema design publishes metadata only. Applying a design is a separate, human step (D-40): only a System Administrator can apply an **approved** version, only to the isolated demo database, using DDL compiled from that version after a preview and explicit confirmation. No LLM-supplied CREATE / ALTER / DROP ever executes, and approval alone never runs DDL.
+7. **No automatic DDL.** Admin approval of a schema design publishes metadata only. Applying a design is a separate, human step (D-40): only the Admin can apply an **approved** version, only to the isolated demo database, using DDL compiled from that version after a preview and explicit confirmation. No LLM-supplied CREATE / ALTER / DROP ever executes, and approval alone never runs DDL.
 8. **Authorization comes from the server**, never from model output. Unauthorized workspace requests are denied before any model call.
 9. **Data:** one explicitly **synthetic** demonstration company. HR uses invented records only; no salary, national ID, phone, address, performance or health fields. Never collect or commit real personal or employee data.
 10. **Research honesty:** no invented results, interviews, approvals, dataset counts, benchmarks or GitHub/CI evidence. Do not claim novelty for Text-to-SQL, schema generation, semantic layers or clarification in general (SPECIFICATION.md §1.2, §16).
@@ -67,7 +67,7 @@ To keep them traceable:
 
 - Canonical documents, the specification and formal academic text stay in **English**.
 - When explaining to the Egyptian student team, use **Egyptian Arabic with English technical terms** unless asked otherwise.
-- Use the project's terms consistently: BIR, SRR, Answer / Clarify / Abstain, P0–P4, S0–S2, workspace, Admin, operator, System Administrator, Data Steward, regular user, Security suite.
+- Use the project's terms consistently: BIR, SRR, Answer / Clarify / Abstain, P0–P4, S0–S2, workspace, Admin, operator, Admin, Designer, User, Security suite.
 
 ## 7. Git and GitHub
 
