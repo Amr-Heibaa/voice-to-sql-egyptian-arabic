@@ -3,12 +3,12 @@
 > **Repository note (updated 24 Oct 2026).** The block between the `BEGIN AMENDED DERIVATIVE` and `END AMENDED DERIVATIVE` markers is the **team-approved V3.1 specification**, the project's **canonical source of truth**.
 >
 > - **Source:** `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` in `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip`. **Original source SHA-256:** `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` (kept for provenance).
-> - **This is an amended derivative, not a byte-identical copy.** Two repository amendments apply: **D-31** (23 Oct 2026) changed only references and stale status wording ([CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)); **D-33** (24 Oct 2026) recorded the TA-approved official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* ([CHANGE_RECORD_D-33.md](CHANGE_RECORD_D-33.md)). **Derivative SHA-256:** `ce28cdbff729b1d38bb69ce296efc572f492d406368ed8a507cd666ccc48a1f0`.
-> - Scope, design, architecture decisions, datasets, the evaluation methodology, the Abstract and the v6 diagram are unchanged by D-31 and D-33. Earlier titles appear only as dated history.
+> - **This is an amended derivative, not a byte-identical copy.** Three repository amendments apply: **D-31** (23 Oct 2026) changed only references and stale status wording ([CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)); **D-33** (24 Oct 2026) recorded the TA-approved official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* ([CHANGE_RECORD_D-33.md](CHANGE_RECORD_D-33.md)); **D-40** (29 Nov 2026) added the feedback from the first academic discussion and a company representative to the scope (a chat-style hub with three authorization levels and personal saved reports, Admin direct editing of schema designs, an Admin-only Live Database Management mode, suggested clarification, guided abstention, post-answer refinement and hybrid storage), keeping the original Schema Design workflow; its before/after text is the D-40 commit diff. **Derivative SHA-256:** `26cadb9455d10c623406fa1bf55fff8c4df1ae4435194547b96212c77920989b` (after D-31 and D-33 only: `ce28cdbff729b1d38bb69ce296efc572f492d406368ed8a507cd666ccc48a1f0`).
+> - Scope, design, architecture decisions, datasets, the evaluation methodology, the Abstract and the v6 diagram are unchanged by D-31 and D-33. D-40 changes scope and design as listed above; the Abstract, the datasets and the v6 diagram stay unchanged. Earlier titles appear only as dated history.
 > - Status statements inside the block are dated 22–24 Oct 2026; the live status is [PROJECT_STATUS.md](../PROJECT_STATUS.md). Paths written as `docs/…`, `assets/…`, `README.md`, `PROJECT_STATUS.md`, `PROJECT_EVOLUTION.md` or `AGENTS.md` are repository paths; any `0x_…` path is explicitly labelled as part of the registration package and is not in this repository.
 > - Do **not** edit the block casually; follow the change protocol in [AGENTS.md](../AGENTS.md#5-change-protocol).
 
-<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="ce28cdbff729b1d38bb69ce296efc572f492d406368ed8a507cd666ccc48a1f0" amendment="D-31,D-33" -->
+<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="26cadb9455d10c623406fa1bf55fff8c4df1ae4435194547b96212c77920989b" amendment="D-31,D-33,D-40" -->
 # MIU Graduation Project — V3.1 Team-Approved Scope Specification and AI Agent Handover
 
 **Working project name:** Voice-to-SQL in Egyptian Arabic with Ambiguity-Aware Selective Answering: A Multi-Department AI Data Hub with Admin-Reviewed Schema Design  
@@ -44,6 +44,8 @@
 ## 1. Executive overview — revised for the TA's approved direction
 
 The project is a proposed **single-company AI-powered data hub** whose shared conversational interface serves multiple departments, initially through a bounded demonstration. It has two complementary but distinct workflows: **(A) reliable business-data querying with Egyptian-Arabic voice/text** and **(B) AI-assisted database-schema planning from incomplete natural-language application requirements**. Each department operates through an explicitly selected workspace with approved metadata, business meanings, data access and permitted operations. Administrators review schema proposals before they become approved artifacts; ordinary questions cannot modify live databases.
+
+**Feedback additions (D-40, recorded 29 Nov 2026).** After the first academic discussion and a review by a company representative, the team added the following to the planned scope, keeping the original Schema Design workflow: a **chat-style hub** in which every level keeps its own conversations and saved reports, with three **authorization levels** (User, Designer, Admin), each including the level below (§4); **Admin direct editing** of schema designs through the AI (§11.1) and an **Admin-only Live Database Management** mode for the live demo-company database (§11.6); a **suggested completed question** when a request is ambiguous (§8.1, §8.4); **guided abstention**, so an Abstain always explains what is missing and offers a suggestion or a question instead of a dead end (§8.1, §8.4); **follow-up refinement** of an answer without starting over (§8.6); a **personal archive** of saved reports and versions with retrieval, a **sidebar** and optional **report templates** (§12.4); and **hybrid storage**, relational for department data and a non-relational document store for control-plane documents (§7.1, §17). These additions are planned, not implemented, and not committee-approved.
 
 For analytics, the existing research core remains unchanged: speech-to-text with an editable transcript; an ambiguity-preserving **Arabic-to-English translation** that feeds **English question-to-SQL** generation (TA-clarified pipeline, 23 Oct 2026; the original Arabic stays authoritative for intent, §8.1); **Business Intent Representation (BIR)**; **business-metric, entity and time resolution**; detection of material ambiguity; an explicit **Answer / Clarify / Abstain** policy; guarded read-only PostgreSQL SQL; and verifiable tables/charts with the interpretation and SQL trace. For database design, a developer or other authorized designer describes an application at a high level—even with missing requirements—and the AI proposes entities, tables, fields, data types, keys, cardinalities and relationships, explains assumptions and questions, and submits a reviewable **draft**, never self-authorizing database changes.
 
@@ -108,7 +110,7 @@ The central hub is **a shared AI application layer across departments**, **not**
 
 **O4 — Assisted database modeling:** An authorized user can describe an application without enumerating all requirements; the AI proposes a reviewable relational design and identifies missing decisions.
 
-**O5 — Human control:** An Admin must approve schema versions; querying cannot perform schema mutations, and review is auditable.
+**O5 — Human control:** An Admin must approve schema versions; querying cannot perform schema mutations, and review is auditable. Separately, only the Admin can change the structure of the live demo-company database, through the confirmed Live Database Management mode (§11.6, D-40).
 
 **O6 — Falsifiable evaluation:** Compare methods fairly against strong baselines and report error/coverage tradeoffs and schema-review quality honestly.
 
@@ -130,12 +132,14 @@ The central hub is **a shared AI application layer across departments**, **not**
 
 ## 4. Users, roles, access, and department model
 
+**Three authorization levels (D-40).** The hub is a **chat-style interface** (similar to ChatGPT or Claude) for every level, and each level has everything the level below has. **User** (the business analyst/manager and the department lead): chats with the hub to ask, refine and get reports in assigned workspaces, saves the results he wants, and sees his own conversations and saved reports; no Schema Design. **Designer** (the developer / database designer): everything a User has, plus Schema Design: describes applications, receives proposed designs and requests changes, including changes to the existing database; approving a design is the Admin's decision, never the Designer's. **Admin**: everything: all workspaces and every user's saved items, review and approval, direct editing of any schema design through the AI (§11.1), publishing, and Live Database Management (§11.6). The **operator** stays a separate human duty (§7.3). The roles in the table keep their original rights; D-40 adds the chat history, personal saving and the Admin rights named here.
+
 | Persona | Intended action | Access boundary |
 |---|---|---|
 | Business analyst/manager | Select own department; ask typed or spoken questions; view permitted results/charts. | Read-only views and preapproved metrics for that department. |
 | Department lead | Review definitions and proposed datasets; report ambiguous terminology. | Approved department-specific metadata, not global administrator access. |
 | Developer / database designer | Describe an application; examine proposed tables/fields/relations and ERD; revise submission. | Can create/revise draft schema proposals, cannot promote unapproved designs or execute DDL. |
-| Admin / academic reviewer | Accept, reject, request revisions or publish a schema/catalog configuration; review audit trail and departmental rights. | Explicit authenticated approval and optional controlled sandbox provisioning; no inferred approval. |
+| Admin / academic reviewer | Accept, reject, request revisions or publish a schema/catalog configuration; review audit trail and departmental rights. | Explicit authenticated approval and optional controlled sandbox provisioning; no inferred approval. **D-40:** can also edit any schema design directly through the AI (§11.1), and is the only role that can change the structure of the live demo-company database, through Live Database Management (§11.6). |
 | Researcher / QA | Run fixed evaluation sets and audit errors. | Sanitized/synthetic data and test environments; credentials must not be exposed. |
 
 **Tenant model:** one demo company only. **Department** means an authorization/context boundary within that company. A department is not the same as a separate tenant, and 'multi-domain' means *architectural extensibility*, not full production-ready generality.
@@ -149,6 +153,10 @@ The central hub is **a shared AI application layer across departments**, **not**
 - As an HR user in a **mandatory functioning MVP workspace**, I ask about approved headcount/leave metrics through voice or text and cannot access Sales/Inventory data outside my permission scope.
 - As a developer, I explain a library/clinic/retail application and obtain suggested tables, keys, relationships and a list of assumptions.
 - As an Admin, I see a proposed schema diff and unresolved issues and can approve or reject a **versioned design artifact**.
+- As an Admin, I ask to add a `return_reason` column to the Sales returns table; the hub shows how the live database is built (tables, relations, ERD), proposes the change with a before/after diff and the exact SQL, and applies it only after I confirm (D-40).
+- As a Sales manager, after seeing branch revenue I say "use net sales instead" and get the revised table and chart without asking the whole question again (D-40).
+- As a User, I open last month's saved report from the sidebar and ask for the same report for this month (D-40).
+- As a Sales manager, I ask for net profit; the hub explains that net profit needs operating-expense data that is not loaded, offers gross profit instead and asks which I want, instead of just refusing (D-40).
 - As a student evaluator, I run P2 and P4 on identical questions, permissions, metrics and DB snapshots and evaluate both answer quality and access-denial behavior.
 
 ---
@@ -168,11 +176,20 @@ The central hub is **a shared AI application layer across departments**, **not**
 | AI-assisted schema design | New | Requirements brief → draft tables/relations → validated preview → Admin review | TA-requested, implementation proposed |
 | Schema/Business Metadata Registry | New shared infrastructure | Versioned approved snapshots usable by both modes | V3 proposed |
 | Automatic DDL execution | Not in V2 | **Exclude from ordinary app path**; optional sandbox-only later under explicit approval | DEFERRED |
+| Admin Live Database Management | New (D-40) | Admin-only mode: inspect the live demo-company database (tables, relations, ERD), describe a structural change, receive an AI-proposed change with a before/after diff and compiled SQL, automatic checks, backup and explicit confirmation (a second one for destructive changes) (§11.6). The Schema Design workflow is unchanged | Mandatory, D-40 (academic discussion) |
+| Suggested clarification | New (D-40) | Clarify proposes a completed question for the user to confirm or correct (§8.1) | Mandatory, D-40 (academic discussion) |
+| Guided abstention | New (D-40) | An Abstain never ends the conversation: it explains what is missing and offers a suggestion or a question; nothing runs until the user chooses (§8.1, §8.4) | Mandatory, D-40 (academic discussion) |
+| Admin direct design editing | New (D-40) | The Admin can edit any schema design directly through the AI; each edit is a new version (§11.1) | Mandatory, D-40 (academic discussion) |
+| Post-answer refinement | New (D-40) | Follow-up changes to a delivered answer (metric, filter, period, grouping, chart) without restating the question (§8.6) | Mandatory, D-40 (company representative) |
+| Personal saved reports, version retrieval and sidebar | New (D-40) | Each user saves the results he accepts; saved reports keep versions; users retrieve and reference earlier or latest versions, with confirmation where needed; a chat-style sidebar lists own conversations and saved items (§12.4) | Mandatory, D-40 (company representative) |
+| Report templates | New (D-40) | Reusable parameterized reports | **Optional** stretch goal; only if it adds no unnecessary complexity |
+| Hybrid storage | New (D-40) | PostgreSQL for department business data; a non-relational document store for control-plane documents (§7.1, §17) | Mandatory design decision, D-40 (company representative); product unselected (Q17) |
+| Three authorization levels + chat hub | New (D-40) | User / Designer / Admin, each including the level below, in a chat-style hub (§4) | Mandatory, D-40 (company representative) |
 | Production ERP/live application generation | Not in V2 | Excluded | DEFERRED |
 | HR department, bounded scope | New | **Mandatory functioning HR workspace**: synthetic employee/leave data, catalog, voice/text questions, secure isolation tests | Required V3.1 planned deliverable |
 | Full HR suite, Finance/Medical domains | Not in V2 | Payroll, recruiting, HR workflow engine, medical/finance production support excluded | DEFERRED |
 | Cross-company multi-tenancy | V2 excluded | Still excluded | DEFERRED |
-| Full multi-turn agent | V2 excluded | Still excluded apart from one clarification and bounded schema revision | DEFERRED |
+| Full multi-turn agent | V2 excluded | Still excluded apart from one clarification per request, post-answer refinement requests (§8.6) and bounded schema revision | DEFERRED |
 
 **Scope principle:** Make the platform *designed for multiple domains* while validating the *shipped MVP* on a limited, explicit set of departments and domains. Do not convert the marketing phrase 'any department, any domain' into an unbounded delivery promise.
 
@@ -185,15 +202,17 @@ The central hub is **a shared AI application layer across departments**, **not**
 | **M1** | Retail CSV/XLSX import | Deterministic source mapping, validation, idempotent load to project-controlled PostgreSQL | Repeated import produces consistent records, corrupt data rejected, audit record exists. |
 | **M2** | Retail database + approved metric catalog | Six-table canonical retail model, documented metrics, business rules | Manually verified calculations on fixed database snapshots. |
 | **M3** | Egyptian-Arabic aliases/lexicon | Metric synonyms, product/branch aliases, numeric/date expressions, code-switch cases | Resolver test cases include clear and ambiguous terms. |
-| **M4** | Structured Business Intent + selective policy | BIR extraction + deterministic resolution + Answer/Clarify/Abstain with one clarification | Ambiguous/unanswerable examples route correctly with explanations. |
+| **M4** | Structured Business Intent + selective policy | BIR extraction + deterministic resolution + Answer/Clarify/Abstain with one clarification that proposes a completed question to confirm or correct; post-answer refinement of the resolved BIR (D-40) | Ambiguous/unanswerable examples route correctly with explanations; refinements re-run the policy and guards. |
 | **M5** | Safe SQL query path | Schema-grounded SQL, structural & BIR checks, read-only DB access, result formatting | Mutation and unauthorized-object tests blocked; allowed SELECT returns gold result. |
 | **M6** | Voice path | ASR → editable transcript → same pipeline as typed questions | Paired voice/text tests replayable with transcripts. |
-| **M7** | Hub analytics interface | Department selector (Sales / Inventory / HR), voice/text input, clarification, answer/chart, understood intent and SQL trace | Successful **three-workspace** demonstration with negative permission tests. |
+| **M7** | Hub analytics interface | Department selector (Sales / Inventory / HR), voice/text input, suggested clarification, answer/chart, refinement, understood intent and SQL trace, saved-documents sidebar (D-40) | Successful **three-workspace** demonstration with negative permission tests. |
 | **M8** | Evaluation & V&V harness | P0–P4 controlled baselines, annotated data, reproducible reporting | Fixed-run config and risk-coverage results, not just demo screenshots. |
 | **M9** | AI Schema Design & Admin Review | Requirements intake, proposed tables/columns/keys/FKs, assumptions, ERD/diff, review states | Admin can accept/reject; draft never executes DDL. |
 | **M10** | Department-Aware Registry & Governance | **Three functioning workspaces** with department-specific approved schemas/catalogs, access policy, provenance and audit | Sales, Inventory and HR queries work using one shared engine; unauthorized cross-department queries are denied. |
+| **M11** | Personal Report Archive (D-40) | Chat-style conversation history; user-saved reports and versions in the document store; version retrieval and referencing; sidebar; optional templates | Users see only their own saved items (the Admin sees all); an ambiguous version reference triggers confirmation. |
+| **M12** | Admin Live Database Management (D-40) | Admin-only view of the live demo-company database structure (tables, columns, keys, relationships, ERD); natural-language change request; AI-proposed structured change, compiled SQL and before/after diff; checks; backup; confirmed execution; audit | Only the Admin can open it; nothing runs without confirmation; analytics credentials never gain write access. |
 
-**Status of every module M1–M10:** Planned/design only, not marked implemented or tested. IDs M9/M10 are new planning identifiers, not official faculty numbering.
+**Status of every module M1–M12:** Planned/design only, not marked implemented or tested. IDs M9–M12 are new planning identifiers, not official faculty numbering.
 
 ---
 
@@ -230,7 +249,12 @@ Browser / Web UI
      [project-controlled PostgreSQL, curated views]
              |
        Grounded answers / audit & evaluation
+             |
+       chat history + refinement -> Personal Report Archive
+       (document store: saved reports, templates, versions)
 ```
+
+*D-40:* the sketch above also gains the archive line shown at the bottom and a separate Admin-only Live Database Management mode beside Analytics and Schema Design (§11.6). The approved v6 figure is unchanged; these details sit below its level of abstraction.
 
 **Architectural separation:** V3 has **two different intent schemas**: `BIR` for querying and `SRR` (proposed name: *Schema Requirements Representation*) for designing. Reusing a shared uncertainty and approval philosophy is reasonable; forcing an application-design requirement into the analytical BIR contract is not.
 
@@ -238,6 +262,7 @@ Browser / Web UI
 
 - **Control plane:** users/roles, company/dept membership, approved schema metadata, metric catalogs, policy versions, schema proposal review states, audit, benchmark configs.
 - **Data plane:** imported departmental transaction data and read-only SELECT execution. Department data can be in one database with isolated schemas/views or in separate sources; no mandatory single monolithic database.
+- **Hybrid storage (D-40):** department business data stays **relational (PostgreSQL)**, because answers must come from guarded read-only SQL. Control-plane **documents** (conversation history, the personal report archive and templates, schema-design artifacts such as SRR and proposal JSON versions, and request/audit logs) are stored in a **non-relational document store** (product unselected, Q17). Users, levels, workspace assignments and approval states may stay relational. The analytics LLM never generates queries against the document store; archive reads go through fixed application code with server-side authorization.
 - **AI inference boundary:** model outputs are untrusted **proposals**; policy, approvals, permissions, parser checks and execution guards run outside the model.
 
 ### 7.2 Department routing decision
@@ -270,8 +295,8 @@ Never claim schema approval automatically creates the whole application or fills
 4. **Business intent on the Arabic (authoritative).** The LLM receives `q_ar` plus the approved catalog and outputs schema-validated `BIR` JSON. It does **not** receive the English translation, so a translation cannot leak an interpretation into the intent. Deterministic resolvers then check metric, time, entity aliases and data availability, and a catalog lexicon of known ambiguous Egyptian-Arabic terms (e.g., "كسبان" → {net_sales, gross_profit}) sets ambiguity flags directly from the Arabic wording.
 5. **Ambiguity-preserving translation (parallel to step 4, derived).** A pretrained translation or language model translates `q_ar` into English `q_en`. It is instructed to preserve ambiguity, keep catalog entity names consistent with `name_en`, and mark any catalog-flagged ambiguous Arabic term (e.g., *"earned the most [source term: كسبان, unresolved]"*) instead of choosing a reading. A deterministic **translation audit** compares `q_en` with the BIR's catalog matches. It logs any collapsed ambiguity (e.g., "most profitable" for "كسبان") and any dropped or changed entity. **The audit never changes the decision.** The BIR from step 4 governs. For evaluation, `q_en` is computed once per item and condition and cached.
 6. **Decision policy (before any SQL).** An independent deterministic policy selects exactly one outcome: **Answer**, **Clarify**, or **Abstain**, based on the Arabic-anchored BIR, resolver results and authorization context.
-7. `Clarify`: ask one targeted, actionable question in Egyptian Arabic. The user's choice updates the *same* BIR (e.g., `resolved_metric = gross_profit`), and the policy runs again. **No SQL is generated or executed while a clarification is pending.** Repeated free-form dialogue is not required, and the MVP allows one clarification turn.
-8. `Abstain`: give a specific reason (missing data, unauthorized view, unsupported concept, critical unresolved meaning). **No SQL is generated or executed.**
+7. `Clarify`: ask one targeted, actionable question in Egyptian Arabic. **Suggested clarification (D-40):** where the catalog candidates allow it, the clarification proposes a **completed question** for the user to confirm or correct (e.g., *"تقصد أكتر فرع في صافي المبيعات الشهر اللي فات؟"*), together with the other candidate readings as alternatives, instead of asking the user to restate the request from scratch. The suggestion is built from the BIR candidates and the approved catalog, never from the English translation, and it is never applied without the user's confirmation. The user's choice updates the *same* BIR (e.g., `resolved_metric = gross_profit`), and the policy runs again. **No SQL is generated or executed while a clarification is pending.** Repeated free-form dialogue is not required, and the MVP allows one clarification turn.
+8. `Abstain`: give a specific reason (missing data, unauthorized view, unsupported concept, critical unresolved meaning). **No SQL is generated or executed.** **Guided abstention (D-40):** the reply never ends the conversation. It explains what is missing or unsupported and offers at least one **suggestion** the user can pick or a **question** (for example, *"صافي الربح محتاج بيانات المصروفات وهي مش موجودة. تحب أوريك إجمالي الربح بدلها، ولا تقدر تضيف بيانات المصروفات؟"*). Suggestions come from the approved catalog: a close metric, another period or scope, or the data that would be needed. A chosen suggestion starts a new linked request through the full pipeline; nothing runs until the user chooses, so the system never answers a guess. For unauthorized requests, suggestions stay inside the user's own workspaces and reveal nothing about others.
 9. `Answer` → **English question-to-SQL.** Only now does the LLM generate one bounded SELECT over authorized views. Its input is `q_en` **together with the resolved BIR constraints** (metric definition, filters, time range, grouping, ranking) and the authorized schema. Where `q_en` and the resolved BIR differ (for example, after a clarification, or when the audit flagged a collapse), **the resolved BIR takes precedence**.
 10. **Guards.** The SQL is AST-parsed (single SELECT, no DDL/DML, no multi-statements), checked against the object/column allowlist and server-side department authorization, and checked for **BIR↔SQL consistency** (metric expression, filters, date constraints, group-by, ranking and joins). SQL that fails a guard is not executed, and the request is handled under the existing Abstain rule (unsafe or inconsistent SQL). Execution uses a least-privilege read-only DB role with timeout and row cap.
 11. **Output.** Render numerical results returned **by PostgreSQL**, the table/chart, the interpreted metric, filters and timeframe (shown in Arabic), the SQL trace and limitations, and write audit records (`q_ar`, `q_en`, translation-audit flags, BIR, decision, SQL, guard results).
@@ -315,13 +340,23 @@ The request record around the BIR (illustrative) also stores `question_ar` (the 
 ### 8.4 Answer / Clarify / Abstain policy
 
 - **ANSWER:** Metric resolved and approved, entities/time resolved, requested answer computable from authorized records and permitted SQL operations.
-- **CLARIFY:** At least two material reasonable meanings remain, a needed business definition is unresolved, or ASR/entity uncertainty could change the answer; present few focused options. A clarification turn may be limited to one in the MVP.
-- **ABSTAIN:** Missing required tables or costs, prohibited access, unsupported analytics, unsafe SQL, repeated unresolved ambiguity after limit, or absent valid metric definition. Explain, do not hallucinate.
+- **CLARIFY:** At least two material reasonable meanings remain, a needed business definition is unresolved, or ASR/entity uncertainty could change the answer; present a suggested completed question to confirm or correct, plus few focused alternatives (D-40). A clarification turn may be limited to one in the MVP.
+- **ABSTAIN:** Missing required tables or costs, prohibited access, unsupported analytics, unsafe SQL, repeated unresolved ambiguity after limit, or absent valid metric definition. Explain, do not hallucinate. **D-40:** always say what is needed and add a suggestion or a question (§8.1 step 8); never a dead end, never a guessed answer.
 - **NEVER:** rely exclusively on model self-reported confidence or SQL execution success as evidence the business meaning is correct.
 
 ### 8.5 Metrics and semantics
 
 A versioned **Semantic Catalog** defines revenue, gross sales, net sales, units sold, discount handling, returns policy, gross profit (if costs exist), average order value, and date/timestamp interpretation. Avoid promising **net profit** without operating expense data. Keep locale variations for Egyptian Arabic, Latin transliterations, code-switching and common city/branch aliases. Dates like 'last month' resolve against fixed `as_of_date`, timezone and calendar policy; freeze these during evaluation.
+
+### 8.6 Follow-up refinement of a delivered answer (D-40)
+
+After an **Answer**, the user can review the result and ask for changes without starting over, by voice or text (e.g., *"خليها صافي المبيعات بدل الإيرادات"*, "only Cairo branches", "compare with the previous month", "show it as a bar chart").
+
+- A refinement is a **new request linked to the previous one** (`parent_request_id`). The confirmed Arabic follow-up is interpreted as a **change to the previous resolved BIR**, which yields a new BIR version; the authorization gate, the decision policy, translation, English-to-SQL and all guards run again in the usual §8.1 order.
+- The refined request can itself Clarify or Abstain. For example, "use net profit instead of revenue" **abstains with guidance** when the catalog has no operating-expense data for net profit: it says which data is needed and offers gross profit instead (§8.1 step 8).
+- Presentation-only changes (chart type, sort order, column visibility) reuse the previous result and execute no new SQL.
+- Each answer in a refinement chain is kept as a separate audited version. A result enters the user's archive only when the user saves it (§12.4).
+- The primary P2-vs-P4 benchmark keeps single-request items; refinement is verified with a small separate acceptance set (§15.4).
 
 ---
 
@@ -370,7 +405,7 @@ Retail SQL and mathematical definitions must be reconciled with the *actual phys
 1. **Historic artifacts:** The V2 and V3-draft snapshots are immutable records kept in the registration package (`01_READ_ONLY_V2_BASELINE/`, `01B_READ_ONLY_V3_DRAFT_BASELINE/`; not part of this repository), to prevent agents overwriting project history.
 2. **Runtime security:** The analytics mode has *no data modification powers*; it must use read-only DB permissions, separate from schema design and approved ingestion.
 
-The Admin's **approval of a schema design** is not an exemption from runtime read-only SQL safeguards. DDL deployment remains an explicit controlled operator action, deferred unless approved within a sandbox-only task.
+The Admin's **approval of a schema design** is not an exemption from runtime read-only SQL safeguards. DDL deployment remains an explicit controlled operator action, deferred unless approved within a sandbox-only task. *D-40:* separately, the Admin can change the structure of the live demo-company database through Live Database Management (§11.6), with a separate admin credential that the analytics path never holds.
 
 ---
 ## 11. New Schema Design Mode (M9) — precise functional design
@@ -389,6 +424,7 @@ The Admin's **approval of a schema design** is not an exemption from runtime rea
 8. Version the proposal with explanatory `rationale`, `open_assumptions`, `validation_findings` and a diff from the prior proposal.
 9. Send to Admin review. The Admin can `APPROVE`, `REQUEST_CHANGES`, or `REJECT` with comment, recorded identity/time/version. The model cannot approve on the Admin's behalf.
 10. Upon approval, publish the **metadata artifact** to the registry after an explicit authorized action. Actual DDL execution/provisioning is a separate gated activity, not an implicit consequence.
+11. **Admin direct editing (D-40).** Besides reviewing, the Admin can edit any design directly by asking the AI in the same conversation (for example, *"شيل جدول المدفوعات"*), whatever its state. The edit goes through the same proposal and step-7 checks and creates a **new version** with a diff; an approved version is never mutated in place. When an approved design changes the existing live database, the Admin applies it through Live Database Management (§11.6).
 
 ### 11.2 SRR example (illustrative; not implemented)
 
@@ -441,6 +477,21 @@ A proposed schema artifact can additionally contain `tables[]`, `columns[]`, `co
 
 **Analysis phase:** An authorized HR user asks *'Which department has the most approved leave days this month?'* The analytics engine uses the approved HR schema and leave-policy definitions, and it either answers, clarifies the definition of 'days', or abstains if leave approvals/durations are absent. **No cross-department table access is inferred by the LLM.**
 
+### 11.6 Admin Live Database Management (D-40)
+
+A separate, **Admin-only** mode, next to `Ask Data` and `Design Schema`. It is **not** part of Schema Design: the Schema Design workflow, roles and review states above are unchanged. It lets the Admin change the **structure** of the live demo-company PostgreSQL database that the hub queries.
+
+1. **Access.** Only an authenticated Admin can open it; the server checks this before any model call. Users, Designers and the operator role never see it.
+2. **See what exists.** The system reads the live database's current structure (tables, columns, types, keys, constraints, relationships) and shows it as a table list and an ERD, together with the approved views and catalog metrics that use each table.
+3. **Describe the change.** The Admin describes the wanted change in Egyptian Arabic or English (for example, add a column, add a table, change a relationship, remove a column).
+4. **AI proposal.** The LLM receives the current structure and the request and returns a **structured change proposal** (JSON operations such as add/alter/remove table, column, key or relationship), with its assumptions and any question it needs answered. It does not write the executable SQL.
+5. **Compiled SQL and checks.** The system compiles the proposal **deterministically** into SQL DDL and checks it: valid identifiers and types, FK targets exist, no orphaned relationships, impact on approved views and catalog metrics, and the project's data rules (for example, no salary, national ID, phone, address, performance or health fields in HR). It shows a **before/after ERD diff** and the exact SQL.
+6. **Confirmation.** Nothing runs until the Admin confirms. Removing or altering a table or column that holds data needs a **second confirmation** listing the affected data and views.
+7. **Backup and execution.** The affected schema is backed up first. The change runs in one transaction with a separate admin credential that the analytics path never holds, and rolls back on failure.
+8. **After the change.** The request, proposal, SQL, confirmations, actor and time are audited. Approved views and catalog entries that depend on a changed table are flagged for review; analytics keeps using the last published catalog version until the Admin republishes it.
+
+**Limits:** structure only (DDL); loading or editing business rows stays with the controlled data loader (§10.1). Only the demo company's database, never any other system. The LLM never executes anything itself.
+
 ---
 
 ## 12. Multi-Department Central Hub (M10) — exact meaning
@@ -456,6 +507,8 @@ The Central Hub is **one shared frontend, orchestration and governance layer** w
 - Metadata governance: change requests for synonyms, measures or columns; Admin approval and effective version.
 - Privacy isolation: refuse unauthorized operations before any LLM sees restricted column names or data.
 - Standard error states: `not authorized`, `department not configured`, `metric unavailable`, `data not imported`, `ambiguous`, `query rejected`, `schema awaiting approval`.
+- Chat-style interface with three authorization levels (User, Designer, Admin; §4, D-40), each with its own conversation history and saved items, and the Admin-only Live Database Management mode (§11.6).
+- Sidebar with own conversations and the personal report archive (§12.4, D-40).
 
 ### 12.2 Minimum demonstrable department difference
 
@@ -480,6 +533,15 @@ A proper demo must show **three functional workspaces, not just three decorative
 
 The actual view names, limits and policies must be chosen after the data schema and threat model. These are illustrative, **not deployed configuration**.
 
+### 12.4 Personal report archive, version retrieval and sidebar (D-40)
+
+- **Saved by the user.** In the chat, a user can **save** a delivered result he accepts (table, chart, interpretation, SQL trace, BIR, catalog version and data snapshot time). Only saved results enter the archive; everything else stays in the conversation history. Saving needs no one else's approval.
+- **Versions.** Saving an updated report (for example, after a refinement) creates a new version; earlier versions stay retrievable. Schema-design versions (§11.3) and templates follow the same rule.
+- **Retrieval and reference.** A user can open the latest or an earlier saved version, or refer to one in a new request (*"نفس تقرير الشهر اللي فات بس للفرع ده"*). The saved BIR becomes the starting point, and the request is re-run against current data through the full §8.1 pipeline unless the user asks for the stored snapshot. When the reference matches more than one version, or the latest and the requested version differ materially, the system asks the user to **confirm** which version.
+- **Sidebar.** Like the conversation list in ChatGPT or Claude: the user's own conversations and saved reports, grouped by workspace and type, with search. A Designer also sees his schema designs; the Admin sees everyone's. It never shows documents from unassigned workspaces.
+- **Templates (optional).** A template is a parameterized saved report (saved BIR + chart specification with parameters such as period or branch). Build it only if it adds no unnecessary complexity.
+- **Storage.** Archive documents live in the document store (§7.1); access always passes through server-side authorization.
+
 ---
 
 ## 13. Functional requirements and acceptance criteria
@@ -500,6 +562,16 @@ The actual view names, limits and policies must be chosen after the data schema 
 | FR-12 | Reproducible benchmark runner records P0–P4, schema-baseline conditions and outcomes. | Test run manifest, held-out splits and scoring report. |
 | FR-13 | Operator can import CSV/XLSX by fixed mapping without duplicate transactional rows. | Loader replay checks and rejected-row log. |
 | FR-14 | User sees meaningful failure explanations and no fabricated results for missing tables/cost data. | Negative end-to-end tests. |
+| FR-15 | An ambiguous request yields a suggested completed question that the user confirms or corrects (D-40). | Ambiguity suite: suggestion built from catalog candidates; never applied without confirmation. |
+| FR-16 | User can refine a delivered answer (metric, filter, period, grouping, chart) without restating the question; each refinement re-runs policy and guards (D-40). | Refinement acceptance set incl. refinements that must Clarify or Abstain. |
+| FR-17 | Users save the results they accept; only saved results enter the archive, with versions (D-40). | Unsaved results never listed; users see only their own items, the Admin sees all. |
+| FR-18 | User can retrieve and reference the latest or an earlier approved version, with confirmation when the reference is ambiguous (D-40). | Version-reference tests. |
+| FR-19 | A chat-style sidebar lists the user's own conversations and saved items (D-40). | UI test; no items of other users (except for the Admin) or of unassigned workspaces. |
+| FR-20 | Three authorization levels (User, Designer, Admin), each including the level below, are enforced by the server (D-40). | Role tests incl. forged level claims. |
+| FR-21 | *(Optional)* User can create a report from an approved template (D-40). | Template parameter tests, if built. |
+| FR-22 | Only the Admin can change the live database structure, through AI-proposed, compiled, checked, backed-up and explicitly confirmed changes (D-40). | Non-Admin access denied; no execution without confirmation; second confirmation for destructive changes; rollback on failure; HR sensitive fields blocked. |
+| FR-23 | Every Abstain explains what is missing and offers a suggestion or a question; nothing runs until the user chooses (D-40). | Abstain suite: reason + suggestion/question present; no SQL executed; suggestions stay inside authorized workspaces. |
+| FR-24 | The Admin can edit any schema design directly through the AI, each edit creating a new version (D-40). | Version and diff tests; non-Admin direct edits rejected. |
 
 ### 13.1 Non-functional targets (NOT achieved results)
 
@@ -585,6 +657,10 @@ There is **no confirmed completed project-specific dataset or collected audio** 
 - the same cached `q_en`, produced **once** by the same frozen translation model and prompt from that Arabic text;
 - the same catalog, authorized views, as-of date, DB snapshot, LLM and version, temperature and clarification budget, and the same simulated user.
 
+**Clarification format (D-40).** The suggested-completed-question format (§8.1 step 7) is allowed to P2 and P4 alike, and the simulated user answers a suggestion and an options list in the same way, so the format does not favor either pipeline.
+
+**Guided abstention (D-40).** P2 and P4 are both instructed to attach a reason and a suggestion or question to every abstention. The primary metrics score the decision; a suggestion is not an answer and is never executed without the user's choice, so the simulated user does not accept suggestions in the primary benchmark. Suggestion usefulness is reported separately as a diagnostic.
+
 The authorization gate and the AST/allowlist/read-only SQL guard are shared infrastructure for every pipeline. The BIR↔SQL consistency check belongs to P4's method, because P2 has no BIR. Record prompts and outputs, and make **no claimed superiority until measured**. An external Wren AI/Genie product check is possible, but it is not an exactly controlled internal ablation unless settings can genuinely be matched.
 
 **Leakage controls.** Human-reviewed English equivalents, gold SQL and gold results are **never** placed in any prompt. ASR, normalization, translation prompt/glossary and any few-shot exemplars are chosen on the **dev** split (or public datasets) identically for P2 and P4, never from test items. The ASR and translation configurations are frozen and hashed before the test run. Public Text-to-SQL datasets (§14.5) may supply generic exemplars or sanity checks but never test items. Details: `docs/EVALUATION_PLAN.md`, Part B.
@@ -626,6 +702,8 @@ Let `N_E` be the semantic-eligible evaluated requests (authorization/security ca
 - **Approval integrity:** `DRAFT` design has no live SQL view; `APPROVED` metadata is not evidence of deployed physical tables; publish action and separately reviewed operator provisioning preserve version identifiers.
 - **Context isolation:** department business vocabulary ('top', 'profit', 'low stock', 'active staff', 'days of leave') resolves only through the selected approved catalog and should trigger clarification on missing definitions.
 - **State and audit:** Admin review state transitions and human actor, schema version, dataset version, trace/run ID and permission decisions are recorded without retaining synthetic/real sensitive raw utterances unnecessarily.
+- **Live Database Management (D-40):** only the Admin can open it; Users, Designers and forged level claims are denied; nothing executes without confirmation; destructive changes need a second confirmation; a failed change rolls back; dependent views are flagged.
+- **Refinement, guided abstention and archive (D-40):** a small acceptance set of follow-up refinements (including ones that must Clarify or Abstain); every Abstain carries a reason and a suggestion or question and runs no SQL; users see only their own saved items and the Admin sees all; ambiguous version references trigger confirmation.
 
 ---
 
@@ -675,6 +753,7 @@ Caution: absence of an API or feature on an inspected product page is not proof 
 | UI | React/Next.js or another team-standard framework | Arabic RTL, microphone, diagrams, approvals, charts, easy hosting |
 | Backend | Python FastAPI or comparable service | Typed validation, ASR/LLM orchestration, SQL AST enforcement, testing |
 | DB | PostgreSQL for analytical data; control-plane metadata in PostgreSQL or another rational datastore | Read-only roles, views, transactions, audit, deterministic fixtures |
+| Document store (D-40, hybrid storage) | A non-relational document database (e.g., MongoDB), *unselected* | Stores conversation history, the personal report archive, templates, schema-design artifacts and request/audit logs; JSON versioning, access control, easy local setup |
 | ORM/schema | SQLAlchemy/Pydantic or equivalents | Versioned contracts; typed SRR/BIR; easy migrations for admin-only control plane |
 | SQL AST | SQLGlot (parser/traversal) or comparable | Must supplement DB permissions, not replace them |
 | ASR | Pretrained Whisper-family or tested alternatives | Actual Egyptian dialect WER/latency, supported licensing and operational cost |
@@ -693,6 +772,8 @@ Caution: absence of an API or feature on an inspected product page is not proof 
 - `analytics_orchestrator`: ASR transcript, BIR (from the Arabic), ambiguity-preserving translation and its audit, resolver/policy, English-to-SQL proposal and output formatting.
 - `schema_design_orchestrator`: SRR, schema suggestion, sanity checks, diff, draft lifecycle.
 - `approval_service`: Admin review, audit and publish decisions.
+- `report_archive`: conversation history, user-saved reports, templates and versions, version retrieval and the sidebar listing (D-40).
+- `live_db_admin`: Admin-only Live Database Management: structure inspection, change proposal, DDL compilation, checks, backup and confirmed execution (D-40).
 - `data_loader`: CSV/XLSX source validation and controlled import only.
 - `safe_sql_gateway`: protected, read-only SQL execution; no caller access to write credentials.
 - `evaluation_runner`: P0-P4/S0-S2 registry, snapshots, metrics and run logs.
@@ -710,10 +791,12 @@ This is a **logical decomposition**, not a mandate to build distributed microser
 ### 18.1 Minimum UI screens (proposed)
 
 1. **Hub Home / Department Selector:** displays only authorized departments and available modes.
-2. **Ask Data:** voice button, transcript preview/edit, typed input, relevant clarification buttons, answer/chart/SQL and 'how the question was understood'.
+2. **Ask Data:** voice button, transcript preview/edit, typed input, suggested completed question with confirm/correct and alternative buttons, answer/chart/SQL, 'how the question was understood', a refinement input and a save button, all in a chat-style conversation (D-40).
 3. **Schema Design:** text requirements brief, suggested entities/tables/columns/FKs, assumptions, high-impact questions, ERD preview, submit-for-review and revision diff.
-4. **Admin Review:** proposal version, diff, uncertainty and missing requirements, accept/request changes/reject with reason, approval audit.
+4. **Admin Review:** proposal version, diff, uncertainty and missing requirements, accept/request changes/reject with reason, approval audit. Also direct editing of any design through the AI (D-40).
 5. **Minimal Run/QA View** for team only: dataset status, test results, configured workspace and policy version.
+6. **Sidebar** (D-40): the user's own conversations and saved reports, templates and versions, grouped by workspace, with search; Designers also see their designs; the Admin sees all.
+7. **Manage Live Database** (Admin only, D-40): live structure and ERD, change request, AI proposal with before/after diff and SQL, checks, confirmation.
 
 ### 18.2 High-level diagram — team- and supervisor-approved v6
 
@@ -810,6 +893,10 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
 | Market validation fabricated | Weak committee defense | Separate market context from interviews; report number of actual respondents only after collection. |
 | Old form artifacts used as if current | Inconsistent submitted proposal | Immutable V2 archive, explicit V3 form draft, overview attachment pending. |
 | Up-to-date competitor functions underestimated | False novelty claims | Inspect official documentation and evaluate baseline; dated source register. |
+| Admin Live Database change breaks data or analytics (D-40) | Lost demo data, broken views | Admin only; compiled SQL with checks and diff; backup; second confirmation for destructive changes; transaction with rollback; dependent views flagged for republishing; audit. |
+| Guided-abstention suggestions read as answers (D-40) | Silent errors come back through suggestions | Suggestions are offers, never results; nothing runs before the user chooses; a chosen suggestion goes through the full pipeline. |
+| D-40 additions grow the scope (D-40) | Late delivery of the core research path | Sales P2-vs-P4 path first; archive, sidebar and refinement after it; templates optional. |
+| Refinement chains blur the evaluation (D-40) | Unfair or unclear P2/P4 results | Primary benchmark keeps single-request items; refinement tested separately. |
 
 ---
 
@@ -832,6 +919,9 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
 | Q13 | Exact text of the TA-approved short Abstract | **Resolved 23 Oct 2026:** the student supplied the exact text and confirmed it as the FINAL student-approved Abstract (TA approval of the revised short Abstract as reported by the student). It is in Form Field 2 verbatim (213 words). Do not rewrite it or restore the 253-word version. |
 | Q14 | P3 redefinition as an English-only translation ablation | Proposed in the 23 Oct 2026 sync because translation is now in every pipeline. It is optional and does not affect the primary P2-vs-P4 comparison. Team confirmation pending. |
 | Q15 | Should the translation stage appear in the high-level diagram? | v6 is unchanged and consistent at its level of abstraction (§18.2). Raise it with the supervisor only if the TA or supervisor asks. Never edit the approved image without new supervisor approval. |
+| Q16 | Names of the three authorization levels (D-40) | **Resolved 29 Nov 2026 (Sayed):** User, Designer, Admin; each includes the level below (§4). |
+| Q17 | Document-store product for hybrid storage (D-40) | Unselected (e.g., MongoDB); choose with Q09. |
+| Q18 | Report templates (D-40) | Optional; build only if feasible without unnecessary complexity. |
 
 ---
 
@@ -918,6 +1008,7 @@ References are not evidence that full source text or dataset licensing has been 
 | 2026-10-23 | **Fields 4–5 student-confirmed final (D-30)** | Student approved Field 4 as final and Field 5 after an AraSpider licensing correction (HF repository MIT vs underlying Spider CC BY-SA 4.0; redistribution terms uncertain; reference only); length check found no known form limit, so no shorter versions were prepared | **All six fields final; form NOT submitted** |
 | 2026-10-23 | **Repository amendment (D-31)** | Clean-repository corrections only: package paths re-pointed to repository files or labelled as registration-package archives; V2 form filename corrected (§19); stale status wording updated (header snapshot, §1.2, §20 Phase 0, §26); see `docs/CHANGE_RECORD_D-31.md` | **No change to scope, title, Abstract, v6, architecture decisions or evaluation methodology; form NOT submitted** |
 | 2026-10-24 | **Official title update (D-33)** | TA explicitly approved the new official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* (as reported by the student); header, §2, §19, §20, §22 Q01 and §26 updated; Form Field 1 updated; earlier titles kept as history; see `docs/CHANGE_RECORD_D-33.md` | **Abstract, Fields 2–6, scope, architecture, datasets, evaluation and v6 unchanged; GitHub repository name unchanged; form NOT submitted** |
+| 2026-11-29 | **Feedback additions (D-40)** | Requested in the first academic discussion and by a company representative; adopted by the student (Sayed): chat-style hub with three authorization levels, each including the level below (§4); Admin direct editing of schema designs (§11.1) and Admin-only Live Database Management (§11.6, M12); suggested completed question on Clarify (§8.1, §8.4); guided abstention (§8.1, §8.4); post-answer refinement (§8.6); personal saved reports, version retrieval, sidebar, optional templates (§12.4, M11); hybrid storage (§7.1, §17); FR-15–FR-24; Q16–Q18. The original Schema Design workflow is kept. Set aside for now, not part of D-40: the tools-pipeline slide (presentation only) and the unified SLR search string | **Planned only; not implemented; not committee-approved; Abstract, registration form fields and v6 unchanged** |
 
 **End of the V3.1 team-approved planning specification.**
 <!-- END AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" -->
