@@ -12,7 +12,7 @@ This is the **live status file**. Status lines inside the document blocks of `do
 | Abstract | **STUDENT-CONFIRMED FINAL** | 213 words; D-26/D-27; never rewrite it |
 | Six registration form fields | **FINALIZED** | All six fields are final (§2) |
 | University registration form | **SUBMITTED (25 Oct 2026)** | Submitted personally by the student; confirmed by the owner on 25 Oct 2026 (D-37). Submission is not acceptance: formal committee acceptance of the expanded scope is still pending (Q12) |
-| Feedback additions to the scope (D-40) | **ADOPTED BY THE TEAM, PLANNED (29 Nov 2026)** | Requested in the first academic discussion and by a company representative; adopted by Sayed: three authorization levels, authorized schema editing with an Admin-only gated apply to the isolated demo DB, suggested clarification, post-answer refinement, approved-only report archive with version retrieval and sidebar, optional report templates, hybrid storage (SPECIFICATION.md §4, §5, §7.1, §8.1, §8.6, §11.1, §12.4). Set aside for now: the tools-pipeline slide and the unified SLR search string. Not implemented; not committee-approved |
+| Feedback additions to the scope (D-40) | **ADOPTED BY THE TEAM, PLANNED (29 Nov 2026)** | Requested in the first academic discussion and by a company representative; adopted by Sayed: an Admin-only Live Database Management mode (the Admin sees how the live demo-company database is built and changes its structure through AI-proposed, compiled, checked, backed-up and Admin-confirmed changes), suggested clarification, post-answer refinement, approved-only archive with version retrieval and sidebar, optional templates, hybrid storage, and three authorization-level names (User, Designer, Admin) for the existing roles. The original Schema Design workflow and roles are unchanged (SPECIFICATION.md §4, §5, §7.1, §8.1, §8.6, §11.6, §12.4). Set aside for now: the tools-pipeline slide and the unified SLR search string. Not implemented; not committee-approved |
 | Formal committee approval of the expanded V3.1 scope | **NOT OBTAINED** | Open decision Q12; TA, professor and supervisor support is not committee registration |
 | Implementation (code, database, UI, models) | **NOT STARTED** | No codebase, no deployment, no stack or model selected (Q09). A minimal Proof of Concept is **planned** in Sprint 0 (`CQP-22`–`CQP-26`); it is **not implemented** and its scope is an internal proposal pending supervisor confirmation ([docs/poc/POC_KICKOFF.md](docs/poc/POC_KICKOFF.md)) |
 | Custom datasets (synthetic company, benchmark, annotations, gold SQL) | **PLANNED, NOT COLLECTED** | Dataset generation has not started |
@@ -66,11 +66,11 @@ Exact text: [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md)
 | Q08 | Exact Inventory/HR/schema evaluation counts | Targets only (≈60 typed + 24 recordings per workspace; 30–60 briefs) |
 | Q09 | Models, libraries, hosting, API contracts | Not selected; choose after a small spike and security design |
 | Q10 | Final business metrics and data-generation scheme | Needs domain review |
-| Q11 | Admin vs developer permissions; audit retention | Permissions updated by D-40 (three levels × workspace assignment); audit retention still open; freeze the threat model before coding |
+| Q11 | Admin vs developer permissions; audit retention | Freeze the threat model before coding |
 | Q12 | Formal committee approval of the expanded scope | Pending |
 | Q14 | P3 redefined as an English-only translation ablation | Optional; team confirmation pending |
 | Q15 | Should translation appear in the diagram? | Only if the TA or supervisor asks; never edit v6 without new supervisor approval |
-| Q16 | Final name of the intermediate authorization level (D-40) | **Resolved 29 Nov 2026 (Sayed):** User (view only, no Schema Design), Designer (developer / database designer; proposes changes only), Admin (edits designs and the only one who changes the real demo database) |
+| Q16 | Names of the three authorization levels (D-40) | **Resolved 29 Nov 2026 (Sayed):** User, Designer and Admin, as names for the existing roles; the only added right is the Admin's Live Database Management |
 | Q17 | Document-store product for hybrid storage (D-40) | Unselected; choose with Q09 |
 | Q18 | Report templates (D-40) | Optional; only if feasible without unnecessary complexity |
 

@@ -3,12 +3,12 @@
 > **Repository note (updated 24 Oct 2026).** The block between the `BEGIN AMENDED DERIVATIVE` and `END AMENDED DERIVATIVE` markers is the **team-approved V3.1 specification**, the project's **canonical source of truth**.
 >
 > - **Source:** `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` in `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip`. **Original source SHA-256:** `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` (kept for provenance).
-> - **This is an amended derivative, not a byte-identical copy.** Three repository amendments apply: **D-31** (23 Oct 2026) changed only references and stale status wording ([CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)); **D-33** (24 Oct 2026) recorded the TA-approved official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* ([CHANGE_RECORD_D-33.md](CHANGE_RECORD_D-33.md)); **D-40** (29 Nov 2026) added the feedback from the first academic discussion and a company representative to the scope (three authorization levels, authorized schema editing with a gated apply step, suggested clarification, post-answer refinement, approved-only report archive, hybrid storage); its before/after text is the D-40 commit diff. **Derivative SHA-256:** `76d01baa97e0c9000441c46205abe4966f14d4ee4954ff45496d142165fb4db6` (after D-31 and D-33 only: `ce28cdbff729b1d38bb69ce296efc572f492d406368ed8a507cd666ccc48a1f0`).
+> - **This is an amended derivative, not a byte-identical copy.** Three repository amendments apply: **D-31** (23 Oct 2026) changed only references and stale status wording ([CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)); **D-33** (24 Oct 2026) recorded the TA-approved official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* ([CHANGE_RECORD_D-33.md](CHANGE_RECORD_D-33.md)); **D-40** (29 Nov 2026) added the feedback from the first academic discussion and a company representative to the scope (an Admin-only Live Database Management mode, suggested clarification, post-answer refinement, approved-only report archive, hybrid storage, and three authorization-level names for the existing roles), without changing the original Schema Design workflow or roles; its before/after text is the D-40 commit diff. **Derivative SHA-256:** `08905336b0544f28f59649a2abc6ce6134077a17cf5db98ea85bf7aab8b6c14a` (after D-31 and D-33 only: `ce28cdbff729b1d38bb69ce296efc572f492d406368ed8a507cd666ccc48a1f0`).
 > - Scope, design, architecture decisions, datasets, the evaluation methodology, the Abstract and the v6 diagram are unchanged by D-31 and D-33. D-40 changes scope and design as listed above; the Abstract, the datasets and the v6 diagram stay unchanged. Earlier titles appear only as dated history.
 > - Status statements inside the block are dated 22–24 Oct 2026; the live status is [PROJECT_STATUS.md](../PROJECT_STATUS.md). Paths written as `docs/…`, `assets/…`, `README.md`, `PROJECT_STATUS.md`, `PROJECT_EVOLUTION.md` or `AGENTS.md` are repository paths; any `0x_…` path is explicitly labelled as part of the registration package and is not in this repository.
 > - Do **not** edit the block casually; follow the change protocol in [AGENTS.md](../AGENTS.md#5-change-protocol).
 
-<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="76d01baa97e0c9000441c46205abe4966f14d4ee4954ff45496d142165fb4db6" amendment="D-31,D-33,D-40" -->
+<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="08905336b0544f28f59649a2abc6ce6134077a17cf5db98ea85bf7aab8b6c14a" amendment="D-31,D-33,D-40" -->
 # MIU Graduation Project — V3.1 Team-Approved Scope Specification and AI Agent Handover
 
 **Working project name:** Voice-to-SQL in Egyptian Arabic with Ambiguity-Aware Selective Answering: A Multi-Department AI Data Hub with Admin-Reviewed Schema Design  
@@ -45,7 +45,7 @@
 
 The project is a proposed **single-company AI-powered data hub** whose shared conversational interface serves multiple departments, initially through a bounded demonstration. It has two complementary but distinct workflows: **(A) reliable business-data querying with Egyptian-Arabic voice/text** and **(B) AI-assisted database-schema planning from incomplete natural-language application requirements**. Each department operates through an explicitly selected workspace with approved metadata, business meanings, data access and permitted operations. Administrators review schema proposals before they become approved artifacts; ordinary questions cannot modify live databases.
 
-**Feedback additions (D-40, recorded 29 Nov 2026).** After the first academic discussion and a review by a company representative, the team added the following to the planned scope: three **authorization levels** (Admin, Designer, User; §4); **authorized schema editing** and a gated, Admin-only **apply step** to the isolated demo database (§11); a **suggested completed question** when a request is ambiguous (§8.1, §8.4); **follow-up refinement** of an answer without starting over (§8.6); an **approved-only archive** of reports and versions with retrieval, a **saved-documents sidebar** and optional **report templates** (§12.4); and **hybrid storage**, relational for department data and a non-relational document store for control-plane documents (§7.1, §17). These additions are planned, not implemented, and not committee-approved.
+**Feedback additions (D-40, recorded 29 Nov 2026).** After the first academic discussion and a review by a company representative, the team added the following to the planned scope, **without changing the original Schema Design workflow or roles**: an **Admin-only Live Database Management** mode, in which the Admin sees how the live demo-company database is built and changes its structure through AI-proposed, Admin-confirmed changes (§11.6); a **suggested completed question** when a request is ambiguous (§8.1, §8.4); **follow-up refinement** of an answer without starting over (§8.6); an **approved-only archive** of reports and versions with retrieval, a **saved-documents sidebar** and optional **report templates** (§12.4); **hybrid storage**, relational for department data and a non-relational document store for control-plane documents (§7.1, §17); and three **authorization levels** (User, Designer, Admin) as names for the existing roles (§4). These additions are planned, not implemented, and not committee-approved.
 
 For analytics, the existing research core remains unchanged: speech-to-text with an editable transcript; an ambiguity-preserving **Arabic-to-English translation** that feeds **English question-to-SQL** generation (TA-clarified pipeline, 23 Oct 2026; the original Arabic stays authoritative for intent, §8.1); **Business Intent Representation (BIR)**; **business-metric, entity and time resolution**; detection of material ambiguity; an explicit **Answer / Clarify / Abstain** policy; guarded read-only PostgreSQL SQL; and verifiable tables/charts with the interpretation and SQL trace. For database design, a developer or other authorized designer describes an application at a high level—even with missing requirements—and the AI proposes entities, tables, fields, data types, keys, cardinalities and relationships, explains assumptions and questions, and submits a reviewable **draft**, never self-authorizing database changes.
 
@@ -110,7 +110,7 @@ The central hub is **a shared AI application layer across departments**, **not**
 
 **O4 — Assisted database modeling:** An authorized user can describe an application without enumerating all requirements; the AI proposes a reviewable relational design and identifies missing decisions.
 
-**O5 — Human control:** An Admin must approve schema versions; querying cannot perform schema mutations, and review is auditable. Applying an approved version to the isolated demo database is a separate, explicit Admin action (D-40).
+**O5 — Human control:** An Admin must approve schema versions; querying cannot perform schema mutations, and review is auditable. Separately, only the Admin can change the structure of the live demo-company database, through the confirmed Live Database Management mode (§11.6, D-40).
 
 **O6 — Falsifiable evaluation:** Compare methods fairly against strong baselines and report error/coverage tradeoffs and schema-review quality honestly.
 
@@ -132,13 +132,14 @@ The central hub is **a shared AI application layer across departments**, **not**
 
 ## 4. Users, roles, access, and department model
 
-**Three authorization levels (D-40).** Every account has exactly one level, and every account below Admin also has a set of assigned workspaces (Sales, Inventory, HR). The level decides *what* a user may do; the workspace assignment decides *where*. Each level includes the rights of the level below it. Both are enforced by the server. In short: the **User** can only view (ask questions and see answers) and has no Schema Design option; the **Designer** can view schema designs and propose changes, but every change is only a proposal to the Admin; the **Admin** is the only one who changes designs directly and the only one who changes the real (isolated demo) database.
+**Three authorization levels (D-40).** The company representative's three levels are **names for the existing roles below, not new rights**: **User** = the business analyst/manager and the department lead (query only; no Schema Design); **Designer** = the developer / database designer; **Admin** = the Admin. The **operator** stays a separate human duty (§7.3). The only right added by D-40 is the Admin's Live Database Management (§11.6).
 
 | Persona | Intended action | Access boundary |
 |---|---|---|
-| **Admin** (`admin`) | Full visibility of all workspaces, approved metadata, archives and audit; edit schema designs directly; approve, request revisions to or reject Designer proposals; approve reports and templates for the archive; publish metadata; manage users, levels and workspace assignments; the only level that applies an approved schema version to the isolated demo database (after a DDL preview) and loads demo data (the **operator** duty, §11.1). | Explicit authenticated actions only; no inferred approval. HR data stays behind minimized views even for this level. Never production DDL. |
-| **Designer** (`designer`; developer / database designer; intermediate level) | Open AI Schema Design; describe an application and receive a proposed design; view existing designs; propose changes (modify or remove tables and elements). Every change is submitted as a **proposal** to the Admin and changes nothing by itself. Also everything a User can do in assigned workspaces. | Assigned workspaces only. Cannot change an approved design, approve, publish metadata, apply a design to any database or change user permissions. |
-| **User** (`user`; business analyst / manager) | View only: select an assigned workspace; ask typed or spoken questions; refine answers; view permitted results/charts; open and reference approved saved documents; ask for a result to be saved (the Admin approves it, §12.4). | Read-only views and approved metrics of assigned workspaces only. No Schema Design mode at all; cannot change or approve anything. |
+| Business analyst/manager | Select own department; ask typed or spoken questions; view permitted results/charts. | Read-only views and preapproved metrics for that department. |
+| Department lead | Review definitions and proposed datasets; report ambiguous terminology. | Approved department-specific metadata, not global administrator access. |
+| Developer / database designer | Describe an application; examine proposed tables/fields/relations and ERD; revise submission. | Can create/revise draft schema proposals, cannot promote unapproved designs or execute DDL. |
+| Admin / academic reviewer | Accept, reject, request revisions or publish a schema/catalog configuration; review audit trail and departmental rights. | Explicit authenticated approval and optional controlled sandbox provisioning; no inferred approval. **D-40:** also the only role that can change the structure of the live demo-company database, through Live Database Management (§11.6). |
 | Researcher / QA | Run fixed evaluation sets and audit errors. | Sanitized/synthetic data and test environments; credentials must not be exposed. |
 
 **Tenant model:** one demo company only. **Department** means an authorization/context boundary within that company. A department is not the same as a separate tenant, and 'multi-domain' means *architectural extensibility*, not full production-ready generality.
@@ -152,7 +153,7 @@ The central hub is **a shared AI application layer across departments**, **not**
 - As an HR user in a **mandatory functioning MVP workspace**, I ask about approved headcount/leave metrics through voice or text and cannot access Sales/Inventory data outside my permission scope.
 - As a developer, I explain a library/clinic/retail application and obtain suggested tables, keys, relationships and a list of assumptions.
 - As an Admin, I see a proposed schema diff and unresolved issues and can approve or reject a **versioned design artifact**.
-- As an Admin, I edit an approved design (for example, remove a table), which creates a new version; after approving it, I review the generated DDL preview and explicitly apply it to the isolated demo database (D-40).
+- As an Admin, I ask to add a `return_reason` column to the Sales returns table; the hub shows how the live database is built (tables, relations, ERD), proposes the change with a before/after diff and the exact SQL, and applies it only after I confirm (D-40).
 - As a Sales manager, after seeing branch revenue I say "use net sales instead" and get the revised table and chart without asking the whole question again (D-40).
 - As a User, I open last month's approved report from the sidebar and ask for the same report for this month (D-40).
 - As a student evaluator, I run P2 and P4 on identical questions, permissions, metrics and DB snapshots and evaluate both answer quality and access-denial behavior.
@@ -173,14 +174,14 @@ The central hub is **a shared AI application layer across departments**, **not**
 | Central Hub shell | New | Shared interface, **three functioning department contexts (Sales, Inventory, HR)** and server-enforced role-aware routing | Mandatory team-selected V3.1 scope |
 | AI-assisted schema design | New | Requirements brief → draft tables/relations → validated preview → Admin review | TA-requested, implementation proposed |
 | Schema/Business Metadata Registry | New shared infrastructure | Versioned approved snapshots usable by both modes | V3 proposed |
-| Automatic DDL execution | Not in V2 | **Exclude from ordinary app path**: no DDL ever runs automatically, from model text, or on approval alone | Excluded |
-| Authorized schema editing + gated apply | New (D-40) | Designer proposes changes (modify or remove tables/elements) as proposals for Admin review; Admin edits designs directly (each edit is a new version); only the Admin applies an **approved** version to the **isolated demo database**, with DDL compiled deterministically from that version, a preview and explicit confirmation | Mandatory, D-40 (academic discussion) |
+| Automatic DDL execution | Not in V2 | **Exclude from ordinary app path**; optional sandbox-only later under explicit approval | DEFERRED |
+| Admin Live Database Management | New (D-40) | Admin-only mode: inspect the live demo-company database (tables, relations, ERD), describe a structural change, receive an AI-proposed change with a before/after diff and compiled SQL, automatic checks, backup and explicit confirmation (a second one for destructive changes) (§11.6). The Schema Design workflow is unchanged | Mandatory, D-40 (academic discussion) |
 | Suggested clarification | New (D-40) | Clarify proposes a completed question for the user to confirm or correct (§8.1) | Mandatory, D-40 (academic discussion) |
 | Post-answer refinement | New (D-40) | Follow-up changes to a delivered answer (metric, filter, period, grouping, chart) without restating the question (§8.6) | Mandatory, D-40 (company representative) |
 | Approved-only archive, version retrieval and saved-documents sidebar | New (D-40) | Only approved reports/templates/versions are saved; users retrieve and reference earlier or latest approved versions, with confirmation where needed (§12.4) | Mandatory, D-40 (company representative) |
 | Report templates | New (D-40) | Reusable parameterized reports | **Optional** stretch goal; only if it adds no unnecessary complexity |
 | Hybrid storage | New (D-40) | PostgreSQL for department business data; a non-relational document store for control-plane documents (§7.1, §17) | Mandatory design decision, D-40 (company representative); product unselected (Q17) |
-| Three authorization levels | New (D-40) | Admin / Designer / User, combined with workspace assignment (§4) | Mandatory, D-40 (company representative) |
+| Three authorization levels | New (D-40) | User / Designer / Admin as names for the existing roles (§4); no new rights except Admin Live Database Management | Mandatory, D-40 (company representative) |
 | Production ERP/live application generation | Not in V2 | Excluded | DEFERRED |
 | HR department, bounded scope | New | **Mandatory functioning HR workspace**: synthetic employee/leave data, catalog, voice/text questions, secure isolation tests | Required V3.1 planned deliverable |
 | Full HR suite, Finance/Medical domains | Not in V2 | Payroll, recruiting, HR workflow engine, medical/finance production support excluded | DEFERRED |
@@ -203,11 +204,12 @@ The central hub is **a shared AI application layer across departments**, **not**
 | **M6** | Voice path | ASR → editable transcript → same pipeline as typed questions | Paired voice/text tests replayable with transcripts. |
 | **M7** | Hub analytics interface | Department selector (Sales / Inventory / HR), voice/text input, suggested clarification, answer/chart, refinement, understood intent and SQL trace, saved-documents sidebar (D-40) | Successful **three-workspace** demonstration with negative permission tests. |
 | **M8** | Evaluation & V&V harness | P0–P4 controlled baselines, annotated data, reproducible reporting | Fixed-run config and risk-coverage results, not just demo screenshots. |
-| **M9** | AI Schema Design & Admin Review | Requirements intake, proposed tables/columns/keys/FKs, assumptions, ERD/diff, review states, authorized editing (modify/remove tables and elements) and gated apply of an approved version to the isolated demo database (D-40) | Admin can accept/reject; a draft never executes DDL; only the Admin can apply an approved version, after preview and confirmation. |
-| **M10** | Department-Aware Registry & Governance | **Three functioning workspaces** with department-specific approved schemas/catalogs, three authorization levels (D-40), access policy, provenance and audit | Sales, Inventory and HR queries work using one shared engine; unauthorized cross-department queries and out-of-level actions are denied. |
+| **M9** | AI Schema Design & Admin Review | Requirements intake, proposed tables/columns/keys/FKs, assumptions, ERD/diff, review states | Admin can accept/reject; draft never executes DDL. |
+| **M10** | Department-Aware Registry & Governance | **Three functioning workspaces** with department-specific approved schemas/catalogs, access policy, provenance and audit | Sales, Inventory and HR queries work using one shared engine; unauthorized cross-department queries are denied. |
 | **M11** | Approved Report Archive (D-40) | Approved-only storage of reports, templates and versions in the document store; version retrieval and referencing; saved-documents sidebar; optional templates | Unapproved results are never listed; retrieval respects workspace and level; an ambiguous version reference triggers confirmation. |
+| **M12** | Admin Live Database Management (D-40) | Admin-only view of the live demo-company database structure (tables, columns, keys, relationships, ERD); natural-language change request; AI-proposed structured change, compiled SQL and before/after diff; checks; backup; confirmed execution; audit | Only the Admin can open it; nothing runs without confirmation; analytics credentials never gain write access. |
 
-**Status of every module M1–M11:** Planned/design only, not marked implemented or tested. IDs M9–M11 are new planning identifiers, not official faculty numbering.
+**Status of every module M1–M12:** Planned/design only, not marked implemented or tested. IDs M9–M12 are new planning identifiers, not official faculty numbering.
 
 ---
 
@@ -249,7 +251,7 @@ Browser / Web UI
        (document store: approved reports, templates, versions)
 ```
 
-*D-40:* the sketch above also gains a gated apply step under Schema Design (Admin applies an approved version to the isolated demo database after a DDL preview, §11.1) and the archive line shown at the bottom. The approved v6 figure is unchanged; these details sit below its level of abstraction.
+*D-40:* the sketch above also gains the archive line shown at the bottom and a separate Admin-only Live Database Management mode beside Analytics and Schema Design (§11.6). The approved v6 figure is unchanged; these details sit below its level of abstraction.
 
 **Architectural separation:** V3 has **two different intent schemas**: `BIR` for querying and `SRR` (proposed name: *Schema Requirements Representation*) for designing. Reusing a shared uncertainty and approval philosophy is reasonable; forcing an application-design requirement into the analytical BIR contract is not.
 
@@ -270,7 +272,7 @@ A query can work on **already-approved/imported** schemas without first running 
 
 1. Describe an application; receive draft schema and questions.
 2. Admin approves a versioned schema *design artifact*.
-3. The Admin, acting as **operator**, **separately** applies the approved version to a sandbox schema (after a DDL preview and explicit confirmation, §11.1) and loads synthetic/sample data using controlled tooling (if included in the demo).
+3. An operator **separately** provisions a sandbox schema and loads synthetic/sample data using controlled tooling (if included in the demo).
 4. Publish an approved read-only view/catalog configuration.
 5. The user queries the resulting dataset through Analytics, producing an answer/clarification/abstention.
 
@@ -400,7 +402,7 @@ Retail SQL and mathematical definitions must be reconciled with the *actual phys
 1. **Historic artifacts:** The V2 and V3-draft snapshots are immutable records kept in the registration package (`01_READ_ONLY_V2_BASELINE/`, `01B_READ_ONLY_V3_DRAFT_BASELINE/`; not part of this repository), to prevent agents overwriting project history.
 2. **Runtime security:** The analytics mode has *no data modification powers*; it must use read-only DB permissions, separate from schema design and approved ingestion.
 
-The Admin's **approval of a schema design** is not an exemption from runtime read-only SQL safeguards. DDL deployment remains an explicit controlled operator action. Under D-40 it is an Admin action limited to the isolated demo database: the DDL is compiled from the approved version, previewed and explicitly confirmed (§11.1), and it uses a separate provisioning credential that the analytics path never holds.
+The Admin's **approval of a schema design** is not an exemption from runtime read-only SQL safeguards. DDL deployment remains an explicit controlled operator action, deferred unless approved within a sandbox-only task. *D-40:* separately, the Admin can change the structure of the live demo-company database through Live Database Management (§11.6), with a separate admin credential that the analytics path never holds.
 
 ---
 ## 11. New Schema Design Mode (M9) — precise functional design
@@ -419,8 +421,6 @@ The Admin's **approval of a schema design** is not an exemption from runtime rea
 8. Version the proposal with explanatory `rationale`, `open_assumptions`, `validation_findings` and a diff from the prior proposal.
 9. Send to Admin review. The Admin can `APPROVE`, `REQUEST_CHANGES`, or `REJECT` with comment, recorded identity/time/version. The model cannot approve on the Admin's behalf.
 10. Upon approval, publish the **metadata artifact** to the registry after an explicit authorized action. Actual DDL execution/provisioning is a separate gated activity, not an implicit consequence.
-11. **Authorized editing (D-40).** The **Admin** can edit any draft or approved design directly: add, modify or **remove** tables, columns, keys, constraints and relationships. A **Designer** can view designs and prepare the same kinds of changes, but each one is submitted as a **change proposal** to the Admin and changes nothing until the Admin approves it. Every edit or accepted proposal creates a **new version** with a diff and re-runs the step-7 checks; an approved version is never mutated in place. Admin self-edits are recorded as such. Users have no Schema Design mode.
-12. **Gated apply to the demo database (D-40).** Only the Admin can apply an **approved** version, and only to the **isolated demo database**. The system compiles the DDL **deterministically from the approved version** (never from free LLM text), validates it, and shows a preview listing every CREATE/ALTER/DROP. Destructive changes (dropping or altering a table that holds data) need a second explicit confirmation. Execution uses a separate provisioning credential, records who applied which version and when, and never touches a production database or the analytics read-only roles. Applying a version does not publish catalog views by itself; publishing stays a separate step.
 
 ### 11.2 SRR example (illustrative; not implemented)
 
@@ -452,8 +452,6 @@ A proposed schema artifact can additionally contain `tables[]`, `columns[]`, `co
 
 - `REQUEST_CHANGES → DRAFT` creates a **new version**; no silent mutation of the approved one.
 - `APPROVED → PUBLISHED` is an explicit Admin/publisher action and refers initially to metadata only.
-- `APPROVED → APPLIED_TO_DEMO` (D-40) is a separate, optional Admin action after the DDL preview and confirmation (§11.1 step 12); it can happen before or after publishing.
-- Editing an `APPROVED`, `PUBLISHED` or `APPLIED_TO_DEMO` version creates a new `DRAFT` version (D-40); the earlier version stays retrievable.
 - Design artifacts may be reviewed multiple times, with who/when/why preserved.
 - Any published catalog version used for evaluation must be frozen and identifiable.
 
@@ -475,6 +473,21 @@ A proposed schema artifact can additionally contain `tables[]`, `columns[]`, `co
 
 **Analysis phase:** An authorized HR user asks *'Which department has the most approved leave days this month?'* The analytics engine uses the approved HR schema and leave-policy definitions, and it either answers, clarifies the definition of 'days', or abstains if leave approvals/durations are absent. **No cross-department table access is inferred by the LLM.**
 
+### 11.6 Admin Live Database Management (D-40)
+
+A separate, **Admin-only** mode, next to `Ask Data` and `Design Schema`. It is **not** part of Schema Design: the Schema Design workflow, roles and review states above are unchanged. It lets the Admin change the **structure** of the live demo-company PostgreSQL database that the hub queries.
+
+1. **Access.** Only an authenticated Admin can open it; the server checks this before any model call. Users, Designers and the operator role never see it.
+2. **See what exists.** The system reads the live database's current structure (tables, columns, types, keys, constraints, relationships) and shows it as a table list and an ERD, together with the approved views and catalog metrics that use each table.
+3. **Describe the change.** The Admin describes the wanted change in Egyptian Arabic or English (for example, add a column, add a table, change a relationship, remove a column).
+4. **AI proposal.** The LLM receives the current structure and the request and returns a **structured change proposal** (JSON operations such as add/alter/remove table, column, key or relationship), with its assumptions and any question it needs answered. It does not write the executable SQL.
+5. **Compiled SQL and checks.** The system compiles the proposal **deterministically** into SQL DDL and checks it: valid identifiers and types, FK targets exist, no orphaned relationships, impact on approved views and catalog metrics, and the project's data rules (for example, no salary, national ID, phone, address, performance or health fields in HR). It shows a **before/after ERD diff** and the exact SQL.
+6. **Confirmation.** Nothing runs until the Admin confirms. Removing or altering a table or column that holds data needs a **second confirmation** listing the affected data and views.
+7. **Backup and execution.** The affected schema is backed up first. The change runs in one transaction with a separate admin credential that the analytics path never holds, and rolls back on failure.
+8. **After the change.** The request, proposal, SQL, confirmations, actor and time are audited. Approved views and catalog entries that depend on a changed table are flagged for review; analytics keeps using the last published catalog version until the Admin republishes it.
+
+**Limits:** structure only (DDL); loading or editing business rows stays with the controlled data loader (§10.1). Only the demo company's database, never any other system. The LLM never executes anything itself.
+
 ---
 
 ## 12. Multi-Department Central Hub (M10) — exact meaning
@@ -490,7 +503,7 @@ The Central Hub is **one shared frontend, orchestration and governance layer** w
 - Metadata governance: change requests for synonyms, measures or columns; Admin approval and effective version.
 - Privacy isolation: refuse unauthorized operations before any LLM sees restricted column names or data.
 - Standard error states: `not authorized`, `department not configured`, `metric unavailable`, `data not imported`, `ambiguous`, `query rejected`, `schema awaiting approval`.
-- Three authorization levels combined with workspace assignment (§4, D-40); the server checks both for every action.
+- Three authorization-level names (User, Designer, Admin) for the existing roles (§4, D-40), and the Admin-only Live Database Management mode (§11.6).
 - Saved-documents sidebar and approved report archive (§12.4, D-40).
 
 ### 12.2 Minimum demonstrable department difference
@@ -539,8 +552,8 @@ The actual view names, limits and policies must be chosen after the data schema 
 | FR-06 | Answer includes the used metric/timeframe, result/chart and a non-sensitive SQL trace. | Human inspection and automated result comparison. |
 | FR-07 | Designer can submit an incomplete natural-language app brief. | Scenario tests incl. missing requirement cases. |
 | FR-08 | Schema proposal includes tables, attributes, PK/FK, relationship cardinalities, assumptions and questions. | Structured-schema validator and expert review. |
-| FR-09 | Admin can accept/reject/request revision on a specific draft version; the Admin can edit or remove tables and schema elements directly and the Designer can only propose such changes, each accepted change creating a new version (D-40). | Role tests, state-machine transitions and audit. |
-| FR-10 | Schema proposal cannot execute SQL DDL or alter the production database. Only the Admin can apply an approved version, to the isolated demo database only, using DDL compiled from that version after a preview and explicit confirmation (D-40). | Privilege tests, API negative tests, apply-without-confirmation and Designer-apply rejected. |
+| FR-09 | Admin can accept/reject/request revision on a specific draft version. | Role tests, state-machine transitions and audit. |
+| FR-10 | Schema proposal cannot execute SQL DDL or alter the production database. | Privilege tests, API negative tests. |
 | FR-11 | Approved metadata/correct role governs both the query and design experience. | Versioned registry and cross-workspace tests. |
 | FR-12 | Reproducible benchmark runner records P0–P4, schema-baseline conditions and outcomes. | Test run manifest, held-out splits and scoring report. |
 | FR-13 | Operator can import CSV/XLSX by fixed mapping without duplicate transactional rows. | Loader replay checks and rejected-row log. |
@@ -550,8 +563,9 @@ The actual view names, limits and policies must be chosen after the data schema 
 | FR-17 | Only approved reports, templates and versions are stored in the archive (D-40). | Unapproved submission never listed; only the Admin can approve. |
 | FR-18 | User can retrieve and reference the latest or an earlier approved version, with confirmation when the reference is ambiguous (D-40). | Version-reference tests. |
 | FR-19 | A sidebar lists the approved saved documents the user may see (D-40). | UI test; no documents from unassigned workspaces. |
-| FR-20 | Three authorization levels (Admin, Designer, User) combined with workspace assignment are enforced by the server (D-40). | Level × workspace permission matrix tests, incl. forged level claims. |
+| FR-20 | The three authorization levels (User, Designer, Admin) map to the existing roles and are enforced by the server (D-40). | Role tests incl. forged level claims. |
 | FR-21 | *(Optional)* User can create a report from an approved template (D-40). | Template parameter tests, if built. |
+| FR-22 | Only the Admin can change the live database structure, through AI-proposed, compiled, checked, backed-up and explicitly confirmed changes (D-40). | Non-Admin access denied; no execution without confirmation; second confirmation for destructive changes; rollback on failure; HR sensitive fields blocked. |
 
 ### 13.1 Non-functional targets (NOT achieved results)
 
@@ -680,7 +694,7 @@ Let `N_E` be the semantic-eligible evaluated requests (authorization/security ca
 - **Approval integrity:** `DRAFT` design has no live SQL view; `APPROVED` metadata is not evidence of deployed physical tables; publish action and separately reviewed operator provisioning preserve version identifiers.
 - **Context isolation:** department business vocabulary ('top', 'profit', 'low stock', 'active staff', 'days of leave') resolves only through the selected approved catalog and should trigger clarification on missing definitions.
 - **State and audit:** Admin review state transitions and human actor, schema version, dataset version, trace/run ID and permission decisions are recorded without retaining synthetic/real sensitive raw utterances unnecessarily.
-- **Authorization levels (D-40):** a level × workspace matrix test: Users cannot open Schema Design or approve anything; Designer changes stay proposals until the Admin approves them, and Designers cannot approve, publish or apply; only the Admin applies approved versions, to the demo database only, after confirmation; forged level claims are denied.
+- **Live Database Management (D-40):** only the Admin can open it; Users, Designers and forged level claims are denied; nothing executes without confirmation; destructive changes need a second confirmation; a failed change rolls back; dependent views are flagged.
 - **Refinement and archive (D-40):** a small acceptance set of follow-up refinements (including ones that must Clarify or Abstain); unapproved results never appear in the archive or sidebar; ambiguous version references trigger confirmation.
 
 ---
@@ -749,8 +763,9 @@ Caution: absence of an API or feature on an inspected product page is not proof 
 - `metadata_registry`: approved schema/catalog/aliases/views versioning.
 - `analytics_orchestrator`: ASR transcript, BIR (from the Arabic), ambiguity-preserving translation and its audit, resolver/policy, English-to-SQL proposal and output formatting.
 - `schema_design_orchestrator`: SRR, schema suggestion, sanity checks, diff, draft lifecycle.
-- `approval_service`: Admin review, audit and publish decisions; approval of archive submissions; gated apply of approved schema versions to the demo database (D-40).
+- `approval_service`: Admin review, audit and publish decisions. Also approves archive submissions (D-40).
 - `report_archive`: approved reports, templates and versions, version retrieval and the sidebar listing (D-40).
+- `live_db_admin`: Admin-only Live Database Management: structure inspection, change proposal, DDL compilation, checks, backup and confirmed execution (D-40).
 - `data_loader`: CSV/XLSX source validation and controlled import only.
 - `safe_sql_gateway`: protected, read-only SQL execution; no caller access to write credentials.
 - `evaluation_runner`: P0-P4/S0-S2 registry, snapshots, metrics and run logs.
@@ -769,10 +784,11 @@ This is a **logical decomposition**, not a mandate to build distributed microser
 
 1. **Hub Home / Department Selector:** displays only authorized departments and available modes.
 2. **Ask Data:** voice button, transcript preview/edit, typed input, suggested completed question with confirm/correct and alternative buttons, answer/chart/SQL, 'how the question was understood', a refinement input and submit-to-archive (D-40).
-3. **Schema Design:** text requirements brief, suggested entities/tables/columns/FKs, assumptions, high-impact questions, ERD preview, editing (modify/remove tables and elements), submit-for-review and revision diff.
-4. **Admin Review:** proposal version, diff, uncertainty and missing requirements, accept/request changes/reject with reason, approval audit; DDL preview and confirmed apply to the demo database; archive submission approvals (D-40).
+3. **Schema Design:** text requirements brief, suggested entities/tables/columns/FKs, assumptions, high-impact questions, ERD preview, submit-for-review and revision diff.
+4. **Admin Review:** proposal version, diff, uncertainty and missing requirements, accept/request changes/reject with reason, approval audit. Also archive submission approvals (D-40).
 5. **Minimal Run/QA View** for team only: dataset status, test results, configured workspace and policy version.
 6. **Saved-documents sidebar** (D-40): approved reports, templates and versions the user may see, grouped by workspace, with search.
+7. **Manage Live Database** (Admin only, D-40): live structure and ERD, change request, AI proposal with before/after diff and SQL, checks, confirmation.
 
 ### 18.2 High-level diagram — team- and supervisor-approved v6
 
@@ -869,7 +885,7 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
 | Market validation fabricated | Weak committee defense | Separate market context from interviews; report number of actual respondents only after collection. |
 | Old form artifacts used as if current | Inconsistent submitted proposal | Immutable V2 archive, explicit V3 form draft, overview attachment pending. |
 | Up-to-date competitor functions underestimated | False novelty claims | Inspect official documentation and evaluate baseline; dated source register. |
-| Gated apply misused or applied to the wrong database (D-40) | Destructive DDL, lost demo data | Admin only; DDL compiled from the approved version; preview + second confirmation for destructive changes; isolated demo database only; separate credential; audit. |
+| Admin Live Database change breaks data or analytics (D-40) | Lost demo data, broken views | Admin only; compiled SQL with checks and diff; backup; second confirmation for destructive changes; transaction with rollback; dependent views flagged for republishing; audit. |
 | D-40 additions grow the scope (D-40) | Late delivery of the core research path | Sales P2-vs-P4 path first; archive, sidebar and refinement after it; templates optional. |
 | Refinement chains blur the evaluation (D-40) | Unfair or unclear P2/P4 results | Primary benchmark keeps single-request items; refinement tested separately. |
 
@@ -889,12 +905,12 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
 | Q08 | Exact Inventory/HR/schema evaluation counts | Determine feasible small acceptance suites for **both Inventory and HR** during planning; all counts remain targets until verified. |
 | Q09 | Models, libraries, hosting, exact API contracts | Choose after small spike and security design. |
 | Q10 | Final accepted business metrics and data-generation scheme | Domain review and reproducible source constraints required. |
-| Q11 | Admin vs developer permissions; approval audit retention | *Permissions updated by D-40:* three levels (Admin, Designer, User) with workspace assignment (§4). Audit retention still open; freeze the threat model and policy before coding. |
+| Q11 | Admin vs developer permissions; approval audit retention | Freeze threat model and policy before coding. |
 | Q12 | Formal committee approval of expanded V3 | Pending; TA acceptance is not committee registration. |
 | Q13 | Exact text of the TA-approved short Abstract | **Resolved 23 Oct 2026:** the student supplied the exact text and confirmed it as the FINAL student-approved Abstract (TA approval of the revised short Abstract as reported by the student). It is in Form Field 2 verbatim (213 words). Do not rewrite it or restore the 253-word version. |
 | Q14 | P3 redefinition as an English-only translation ablation | Proposed in the 23 Oct 2026 sync because translation is now in every pipeline. It is optional and does not affect the primary P2-vs-P4 comparison. Team confirmation pending. |
 | Q15 | Should the translation stage appear in the high-level diagram? | v6 is unchanged and consistent at its level of abstraction (§18.2). Raise it with the supervisor only if the TA or supervisor asks. Never edit the approved image without new supervisor approval. |
-| Q16 | Final name of the intermediate authorization level (D-40) | **Resolved 29 Nov 2026:** levels named **User**, **Designer** (developer / database designer) and **Admin** (Sayed). |
+| Q16 | Names of the three authorization levels (D-40) | **Resolved 29 Nov 2026 (Sayed):** User, Designer and Admin, as names for the existing roles (§4). |
 | Q17 | Document-store product for hybrid storage (D-40) | Unselected (e.g., MongoDB); choose with Q09. |
 | Q18 | Report templates (D-40) | Optional; build only if feasible without unnecessary complexity. |
 
@@ -983,7 +999,7 @@ References are not evidence that full source text or dataset licensing has been 
 | 2026-10-23 | **Fields 4–5 student-confirmed final (D-30)** | Student approved Field 4 as final and Field 5 after an AraSpider licensing correction (HF repository MIT vs underlying Spider CC BY-SA 4.0; redistribution terms uncertain; reference only); length check found no known form limit, so no shorter versions were prepared | **All six fields final; form NOT submitted** |
 | 2026-10-23 | **Repository amendment (D-31)** | Clean-repository corrections only: package paths re-pointed to repository files or labelled as registration-package archives; V2 form filename corrected (§19); stale status wording updated (header snapshot, §1.2, §20 Phase 0, §26); see `docs/CHANGE_RECORD_D-31.md` | **No change to scope, title, Abstract, v6, architecture decisions or evaluation methodology; form NOT submitted** |
 | 2026-10-24 | **Official title update (D-33)** | TA explicitly approved the new official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* (as reported by the student); header, §2, §19, §20, §22 Q01 and §26 updated; Form Field 1 updated; earlier titles kept as history; see `docs/CHANGE_RECORD_D-33.md` | **Abstract, Fields 2–6, scope, architecture, datasets, evaluation and v6 unchanged; GitHub repository name unchanged; form NOT submitted** |
-| 2026-11-29 | **Feedback additions (D-40)** | Requested in the first academic discussion and by a company representative; adopted by the student (Sayed): three authorization levels (§4); authorized schema editing and Admin-only gated apply to the isolated demo database (§5, §11); suggested completed question on Clarify (§8.1, §8.4); post-answer refinement (§8.6); approved-only archive, version retrieval, sidebar, optional templates (§12.4, M11); hybrid storage (§7.1, §17); FR-15–FR-21; Q16–Q18. Set aside for now, not part of D-40: the tools-pipeline slide (presentation only) and the unified SLR search string | **Planned only; not implemented; not committee-approved; Abstract, registration form fields and v6 unchanged** |
+| 2026-11-29 | **Feedback additions (D-40)** | Requested in the first academic discussion and by a company representative; adopted by the student (Sayed): Admin-only Live Database Management (§11.6, M12, FR-22); suggested completed question on Clarify (§8.1, §8.4); post-answer refinement (§8.6); approved-only archive, version retrieval, sidebar, optional templates (§12.4, M11); hybrid storage (§7.1, §17); three authorization-level names for the existing roles (§4); FR-15–FR-22; Q16–Q18. The Schema Design workflow and roles are unchanged. Set aside for now, not part of D-40: the tools-pipeline slide (presentation only) and the unified SLR search string | **Planned only; not implemented; not committee-approved; Abstract, registration form fields and v6 unchanged** |
 
 **End of the V3.1 team-approved planning specification.**
 <!-- END AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" -->
