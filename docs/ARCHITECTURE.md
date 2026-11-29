@@ -1,9 +1,9 @@
 # V3.1 Architecture and Governance Contract — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository note (23 Oct 2026; updated 29 Nov 2026).** This file joins two current architecture documents from the final registration package. Both are **D-31 amended derivatives** (references and one misleading table heading changed; no architecture decision changed; see [CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)), further amended by **D-40** (29 Nov 2026), which adds an Admin-only Live Database Management mode, suggested clarification, refinement, an approved report archive, hybrid storage and three authorization-level names for the existing roles. The Schema Design workflow and roles are unchanged. The D-40 before/after text is the D-40 commit diff.
+> **Repository note (23 Oct 2026; updated 29 Nov 2026).** This file joins two current architecture documents from the final registration package. Both are **D-31 amended derivatives** (references and one misleading table heading changed; no architecture decision changed; see [CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)), further amended by **D-40** (29 Nov 2026), which adds a chat-style hub with three authorization levels and personal saved reports, Admin direct editing of schema designs, an Admin-only Live Database Management mode, suggested clarification, guided abstention, refinement and hybrid storage. The original Schema Design workflow is kept. The D-40 before/after text is the D-40 commit diff.
 >
-> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `68b509da571c26e9e9e212e5c05c4bad09d115a17e3d6b998eca58345811c4d1` (after D-31 only: `b7e3d2ca37670a5121e7f5635619f3628f2426a60f875b3d596b9fa73678aba8`).
-> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `f79225240d0340665f21cee028f06c2b9f2089144179f3c7f8368f76b180ded5` (after D-31 only: `aacf664ed7eb2af4d1adb6d4c544e707e0a997f70c291fd6b8b2c71ad6745c9d`).
+> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `df6d038a1c9306059c61b7c738848953bcb393b6ddda9388407e6032aa030a79` (after D-31 only: `b7e3d2ca37670a5121e7f5635619f3628f2426a60f875b3d596b9fa73678aba8`).
+> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `91395cb22bc7ade639c50c74f23dce90d1fd7d97e6d574fd773a46cee925c952` (after D-31 only: `aacf664ed7eb2af4d1adb6d4c544e707e0a997f70c291fd6b8b2c71ad6745c9d`).
 >
 > The normative processing order is [SPECIFICATION.md §8.1](SPECIFICATION.md); the conceptual architecture is SPECIFICATION.md §7.
 
@@ -17,7 +17,7 @@
 
 ## Part A — System architecture and demonstration contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="68b509da571c26e9e9e212e5c05c4bad09d115a17e3d6b998eca58345811c4d1" amendment="D-31,D-40" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="df6d038a1c9306059c61b7c738848953bcb393b6ddda9388407e6032aa030a79" amendment="D-31,D-40" -->
 # V3.1 System Architecture and Demonstration Contract
 
 **State:** planned/approved by team as the target architecture; **not implemented**.
@@ -36,9 +36,9 @@
 
 **Schema Design:** Authorized designer -> incomplete natural-language application description -> SRR and explicit/inferred/unknown requirements -> proposed tables/columns/PK/FK/relationships + ERD -> validators -> human Admin approve/revise/reject -> versioned design artifact/registry. **Approval is not SQL DDL execution.**
 
-**Suggested clarification and refinement (D-40):** Clarify proposes a completed question for the user to confirm or correct; after an Answer, the user can refine the result (metric, filter, period, chart) as a linked request that re-runs the policy and guards (spec §8.1, §8.6).
+**Suggested clarification and refinement (D-40):** Clarify proposes a completed question for the user to confirm or correct; after an Answer, the user can refine the result (metric, filter, period, chart) as a linked request that re-runs the policy and guards (spec §8.1, §8.6). An Abstain always explains what is missing and offers a suggestion or a question (guided abstention); nothing runs until the user chooses.
 
-**Approved report archive and hybrid storage (D-40):** approved reports, templates and versions are stored in a non-relational document store and listed in a saved-documents sidebar; department business data stays in PostgreSQL behind the read-only guards (spec §7.1, §12.4).
+**Chat hub, personal archive and hybrid storage (D-40):** the hub is chat-style for every level; each user's conversations and the reports he saves (with versions) are stored in a non-relational document store and listed in a sidebar; department business data stays in PostgreSQL behind the read-only guards (spec §7.1, §12.4).
 
 **Admin Live Database Management (D-40):** a separate Admin-only mode, not part of Schema Design. The Admin sees how the live demo-company database is built (tables, relations, ERD), describes a structural change, receives an AI-proposed structured change that the system compiles into SQL and checks, reviews the before/after diff, and confirms; a backup is taken first and destructive changes need a second confirmation (spec §11.6).
 
@@ -59,7 +59,7 @@
 
 Roles can be combined by explicit backend authorization, but no user is allowed to choose a new role by merely switching a UI card.
 
-**D-40 level names and one added right:** the three authorization levels are names for these roles, not new rights: **User** = `sales_analyst`, `inventory_analyst`, `hr_analyst`; **Designer** = `designer`; **Admin** = `admin`. `operator` stays a separate human duty. The one added right is the Admin's **Live Database Management** (`db.manage`, spec §11.6).
+**D-40 authorization levels:** **User** = `sales_analyst`, `inventory_analyst`, `hr_analyst` (chat, own history and saved reports; no Schema Design); **Designer** = `designer` (everything a User has, plus Schema Design; approval stays with the Admin); **Admin** = `admin` (everything, including every user's saved items, direct editing of any schema design through the AI, and **Live Database Management**, `db.manage`, spec §11.6). Each level includes the level below. `operator` stays a separate human duty.
 
 ## Data readiness requirements
 
@@ -78,7 +78,7 @@ The professor favors a brief, visual **high-level overview**, not the detailed f
 
 ## Part B — Read-only SQL, schema approval and department governance contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="f79225240d0340665f21cee028f06c2b9f2089144179f3c7f8368f76b180ded5" amendment="D-31,D-40" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="91395cb22bc7ade639c50c74f23dce90d1fd7d97e6d574fd773a46cee925c952" amendment="D-31,D-40" -->
 # Read-Only SQL, Schema Approval, and Department Governance Contract
 
 **Purpose:** This document prevents the most dangerous misunderstanding in the combined project: *a system that proposes database schemas is not allowed to execute unrestricted SQL through its Analytics endpoint*.
@@ -94,8 +94,9 @@ The professor favors a brief, visual **high-level overview**, not the detailed f
 | Review proposal version | Admin | `schema.review` | Approve/request revisions/reject, auditable |
 | Publish approved *metadata* | Admin/authorized publisher | `schema.publish` | Versioned registry and view mapping only |
 | Execute CREATE/ALTER/DROP from Schema Design or Analytics | NOT a public app action | Controlled sandbox operator (if separately approved) | Excluded from initial MVP |
-| Submit a result to the archive | Any user, own workspace (D-40) | `archive.submit` | Stored as pending; never listed until approved |
-| Approve an archive submission or template | Admin only (D-40) | `archive.approve` | New approved version in the document store |
+| Save a result to own archive | Any user, own results (D-40) | `archive.save` | New version in the user's archive in the document store |
+| View other users' saved items | Admin only (D-40) | `archive.read_all` | Read only, audited |
+| Edit a schema design directly (through the AI) | Admin only (D-40) | `schema.edit` | New version with diff and checks, **not DDL** |
 | Change the structure of the live demo-company database | Admin only (D-40) | `db.manage` | Live Database Management mode only: AI-proposed structured change compiled into SQL, checks, before/after diff, backup, explicit confirmation (second if destructive), one transaction with rollback, separate admin credential; never LLM text, never another system |
 
 ## Rule R1: keep analytics credentials read-only
@@ -126,7 +127,7 @@ Every answer and proposed schema should refer to `company_id`, `workspace_id`, `
 8. Query with no approved data/metric abstains; does not hallucinate records.
 9. *(D-40)* Only the Admin can open Live Database Management; Users, Designers, the operator role and forged level claims are denied.
 10. *(D-40)* No live-database change runs without the Admin's confirmation, from text not compiled from a structured proposal, or without a prior backup; a destructive change needs a second confirmation; a failed change rolls back.
-11. *(D-40)* An unapproved result never appears in the archive or sidebar; only the Admin can approve.
+11. *(D-40)* A user sees only his own saved items and conversations; only the Admin sees everyone's; only the Admin can edit a schema design directly.
 
 ## Two meanings of the term 'read-only' in this project
 
