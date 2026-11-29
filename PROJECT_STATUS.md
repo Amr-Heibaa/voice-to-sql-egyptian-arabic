@@ -1,8 +1,8 @@
 # Project Status — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-**As of:** 27 October 2026 · **Baseline:** V3.1 team-approved planning baseline · **Source package:** `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (manifest SHA-256 `a5976cd1e639a2cff3a1e1a45c3e9208b275a411485bf2c0da9cb65d9d858684`; 33/33 files verified)
+**As of:** 29 November 2026 (D-40 scope additions; the Sprint 0 rows below are still the 27 October snapshot) · **Baseline:** V3.1 team-approved planning baseline · **Source package:** `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (manifest SHA-256 `a5976cd1e639a2cff3a1e1a45c3e9208b275a411485bf2c0da9cb65d9d858684`; 33/33 files verified)
 
-This is the **live status file**. Status lines inside the document blocks of `docs/` are dated snapshots from 22–24 October 2026; when this file and a snapshot differ, this file is current for **status**, and `docs/SPECIFICATION.md` stays the source of truth for **scope and design**. Repository amendment **D-31** (23 Oct 2026) corrected stale references and status wording in those blocks without changing scope or design ([docs/CHANGE_RECORD_D-31.md](docs/CHANGE_RECORD_D-31.md)), and amendment **D-33** (24 Oct 2026) recorded the TA-approved official title ([docs/CHANGE_RECORD_D-33.md](docs/CHANGE_RECORD_D-33.md)).
+This is the **live status file**. Status lines inside the document blocks of `docs/` are dated snapshots from 22–24 October 2026; when this file and a snapshot differ, this file is current for **status**, and `docs/SPECIFICATION.md` stays the source of truth for **scope and design**. Repository amendment **D-31** (23 Oct 2026) corrected stale references and status wording in those blocks without changing scope or design ([docs/CHANGE_RECORD_D-31.md](docs/CHANGE_RECORD_D-31.md)), and amendment **D-33** (24 Oct 2026) recorded the TA-approved official title ([docs/CHANGE_RECORD_D-33.md](docs/CHANGE_RECORD_D-33.md)). Amendment **D-40** (29 Nov 2026) added the feedback from the first academic discussion and a company representative to the specification and architecture; its before/after text is the D-40 commit diff.
 
 ## 1. Status summary
 
@@ -12,6 +12,7 @@ This is the **live status file**. Status lines inside the document blocks of `do
 | Abstract | **STUDENT-CONFIRMED FINAL** | 213 words; D-26/D-27; never rewrite it |
 | Six registration form fields | **FINALIZED** | All six fields are final (§2) |
 | University registration form | **SUBMITTED (25 Oct 2026)** | Submitted personally by the student; confirmed by the owner on 25 Oct 2026 (D-37). Submission is not acceptance: formal committee acceptance of the expanded scope is still pending (Q12) |
+| Feedback additions to the scope (D-40) | **ADOPTED BY THE TEAM, PLANNED (29 Nov 2026)** | Requested in the first academic discussion and by a company representative; adopted by Sayed: three authorization levels, authorized schema editing with a System-Administrator-only gated apply to the isolated demo DB, suggested clarification, post-answer refinement, approved-only report archive with version retrieval and sidebar, optional report templates, hybrid storage (SPECIFICATION.md §4, §5, §7.1, §8.1, §8.6, §11.1, §12.4). Set aside for now: the tools-pipeline slide and the unified SLR search string. Not implemented; not committee-approved |
 | Formal committee approval of the expanded V3.1 scope | **NOT OBTAINED** | Open decision Q12; TA, professor and supervisor support is not committee registration |
 | Implementation (code, database, UI, models) | **NOT STARTED** | No codebase, no deployment, no stack or model selected (Q09). A minimal Proof of Concept is **planned** in Sprint 0 (`CQP-22`–`CQP-26`); it is **not implemented** and its scope is an internal proposal pending supervisor confirmation ([docs/poc/POC_KICKOFF.md](docs/poc/POC_KICKOFF.md)) |
 | Custom datasets (synthetic company, benchmark, annotations, gold SQL) | **PLANNED, NOT COLLECTED** | Dataset generation has not started |
@@ -27,7 +28,7 @@ This is the **live status file**. Status lines inside the document blocks of `do
 | Team workflow | **APPROVED (D-35, 24 Oct 2026)** | Feature branch → pull request → human code review → merge; rules for AI coding agents ([CONTRIBUTING.md](CONTRIBUTING.md)) |
 | License | **NONE** | No LICENSE file; no open-source or other separate license adopted; licensing and ownership undecided. Public visibility (D-36) is not a license: GitHub's Terms of Service give GitHub users limited permissions through the service (for example, viewing and forking on GitHub), but the project grants no additional right to reuse, copy, modify or redistribute the materials |
 
-**Fixed V3.1 scope (unchanged):** one AI Central Hub with **three mandatory workspaces: Sales, Inventory and HR**; ambiguity-aware selective answering (BIR, Answer / Clarify / Abstain); **Egyptian-Arabic Voice → Arabic Text → English Text → English-to-SQL, with Arabic-anchored ambiguity checking**; safe read-only SQL; **AI Schema Design with Admin review** (approval publishes metadata only, never DDL).
+**V3.1 scope (core unchanged; D-40 additions in SPECIFICATION.md §5):** one AI Central Hub with **three mandatory workspaces: Sales, Inventory and HR**; ambiguity-aware selective answering (BIR, Answer / Clarify / Abstain); **Egyptian-Arabic Voice → Arabic Text → English Text → English-to-SQL, with Arabic-anchored ambiguity checking**; safe read-only SQL; **AI Schema Design with Admin review** (approval publishes metadata only, never DDL).
 
 ## 2. Registration form fields
 
@@ -65,10 +66,13 @@ Exact text: [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md)
 | Q08 | Exact Inventory/HR/schema evaluation counts | Targets only (≈60 typed + 24 recordings per workspace; 30–60 briefs) |
 | Q09 | Models, libraries, hosting, API contracts | Not selected; choose after a small spike and security design |
 | Q10 | Final business metrics and data-generation scheme | Needs domain review |
-| Q11 | Admin vs developer permissions; audit retention | Freeze the threat model before coding |
+| Q11 | Admin vs developer permissions; audit retention | Permissions updated by D-40 (three levels × workspace assignment); audit retention still open; freeze the threat model before coding |
 | Q12 | Formal committee approval of the expanded scope | Pending |
 | Q14 | P3 redefined as an English-only translation ablation | Optional; team confirmation pending |
 | Q15 | Should translation appear in the diagram? | Only if the TA or supervisor asks; never edit v6 without new supervisor approval |
+| Q16 | Final name of the intermediate authorization level (D-40) | Proposed: Data Steward; the team may rename it |
+| Q17 | Document-store product for hybrid storage (D-40) | Unselected; choose with Q09 |
+| Q18 | Report templates (D-40) | Optional; only if feasible without unnecessary complexity |
 
 **Sprint 0 open decisions (D-38)**
 
