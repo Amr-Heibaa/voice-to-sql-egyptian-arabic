@@ -1,5 +1,7 @@
 # Sprint 0 — Proposal Discussion Readiness (Jira CQP)
 
+> **Update (1 Dec 2026, Project Team Leader):** the Proposal phase is completed: the Proposal Document, the Presentation and the 10% PoC were submitted and the Proposal Discussion was passed. This page is kept as the record of that phase; its status lines are the dated 25–27 Oct snapshot. The current phase is SRS & SDD ([PROJECT_STATUS.md](../PROJECT_STATUS.md)).
+
 **Current plan since D-38 (25 Oct 2026), revised by D-39 (27 Oct 2026).** This file is the repository's **index** to Sprint 0. The detailed steps of each task live **only in Jira**, inside each issue. Since D-39 the Proposal Document tasks follow the university template and the lecture guide section by section, and no issue contains a ready-made AI prompt. When this file and a Jira issue disagree on the details of a task, the Jira issue wins; report the difference so this index can be corrected.
 
 | Item | Value |
