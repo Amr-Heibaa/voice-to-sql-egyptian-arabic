@@ -1,5 +1,7 @@
 # Presentation Guide — Proposal Discussion (Sprint 0)
 
+> **Update (1 Dec 2026, Project Team Leader):** the Proposal phase is completed: the Proposal Document, the Presentation and the 10% PoC were submitted and the Proposal Discussion was passed. This page is kept as the record of that phase; its status lines are the dated 25–27 Oct snapshot. The current phase is SRS & SDD ([PROJECT_STATUS.md](../../PROJECT_STATUS.md)).
+
 Deliverable 2 of 3 ([../SPRINT_0.md](../SPRINT_0.md)). Jira: `CQP-17` … `CQP-21`.
 
 > **Status (25 Oct 2026):** not started. No slide exists yet. The slide titles and order below are the university's prescribed structure as summarized by the project owner from the official instructions; the university material itself is private and not in this repository.

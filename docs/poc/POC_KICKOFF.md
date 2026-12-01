@@ -1,5 +1,7 @@
 # Proof of Concept Kickoff — Sprint 0 (10% Implementation)
 
+> **Update (1 Dec 2026, Project Team Leader):** the Proposal phase is completed: the Proposal Document, the Presentation and the 10% PoC were submitted and the Proposal Discussion was passed. This page is kept as the record of that phase; its status lines are the dated 25–27 Oct snapshot. The current phase is SRS & SDD ([PROJECT_STATUS.md](../../PROJECT_STATUS.md)). The submitted PoC is a minimal prototype, not the full ClearQuery system; its code is not in this repository.
+
 Deliverable 3 of 3 ([../SPRINT_0.md](../SPRINT_0.md)). Jira: `CQP-22` … `CQP-26`.
 
 > **Status (25 Oct 2026): NOT IMPLEMENTED.** No PoC code, database, model integration or test exists. This page is planning documentation.

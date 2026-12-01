@@ -1,5 +1,7 @@
 # Proposal Workspace — Sprint 0 (ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic)
 
+> **Update (1 Dec 2026, Project Team Leader):** the Proposal phase is completed: the Proposal Document, the Presentation and the 10% PoC were submitted and the Proposal Discussion was passed. This page is kept as the record of that phase; its status lines are the dated 25–27 Oct snapshot. The current phase is SRS & SDD ([PROJECT_STATUS.md](../../PROJECT_STATUS.md)).
+
 This folder holds the **planning documents** for the MIU graduation **proposal paper**: a structured Systematic Literature Review (SLR), five Research Questions (RQ1–RQ5) and a detailed Proposed Solution. It is **Deliverable 1 of 3** for the Proposal Discussion ([../SPRINT_0.md](../SPRINT_0.md)). It was added by decision **D-37** ([../CHANGE_RECORD_D-37.md](../CHANGE_RECORD_D-37.md)) and re-pointed to the current Jira project `CQP` by **D-38** ([../CHANGE_RECORD_D-38.md](../CHANGE_RECORD_D-38.md)).
 
 > **Status (25 Oct 2026):** planning only. No search has been run, no study has been screened or included, no PRISMA count, quality score or table value exists yet, and no section of the paper has been written. Implementation of ClearQuery is **NOT STARTED**. The **full** graduation-project implementation is outside this milestone, but a minimal working **10% Proof of Concept** is one of the three mandatory Sprint 0 deliverables ([../SPRINT_0.md](../SPRINT_0.md#1-the-three-university-deliverables), [../poc/POC_KICKOFF.md](../poc/POC_KICKOFF.md)).
@@ -20,7 +22,7 @@ This folder holds the **planning documents** for the MIU graduation **proposal p
 |---|---|
 | [PROPOSAL_REQUIREMENTS.md](PROPOSAL_REQUIREMENTS.md) | The university's proposal requirements, the required paper structure and who owns each section |
 | [RESEARCH_QUESTIONS.md](RESEARCH_QUESTIONS.md) | RQ1–RQ5 working baseline, expected evidence and mapping to the V3.1 scope |
-| [../SPRINT_0.md](../SPRINT_0.md) | **Current** Sprint 0 index: deliverables, milestones, Jira `CQP` task map, owners, dependencies |
+| [../SPRINT_0.md](../SPRINT_0.md) | Sprint 0 index (completed; history): deliverables, milestones, Jira `CQP` task map, owners, dependencies |
 | [SPRINT_0_PLAN.md](SPRINT_0_PLAN.md) | **Superseded** D-37 plan in the old `SCRUM` project; kept as history only |
 | [SLR_PROTOCOL_DRAFT.md](SLR_PROTOCOL_DRAFT.md) | Draft review protocol (sources, query blocks, criteria, screening, quality, extraction) — a plan, not a completed search |
 | [RQ_GAP_SOLUTION_MATRIX.md](RQ_GAP_SOLUTION_MATRIX.md) | Template linking research questions → evidence-based gaps → ClearQuery components → planned evaluation |
