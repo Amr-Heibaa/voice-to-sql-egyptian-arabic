@@ -7,7 +7,7 @@
 > - **Nothing below has been generated, collected, recorded, annotated or licensed.** Custom datasets and recordings are **planned**; all counts are targets. Live status: [PROJECT_STATUS.md](../PROJECT_STATUS.md).
 > - **Third-party datasets** named below are referenced only. None is included in or redistributed through this repository, and the project claims no ownership of them or redistribution rights over them; each keeps its own license and terms.
 
-<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038" amendment="D-31" -->
+<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a" amendment="D-31,D-44" -->
 # V3.1 Proposed Dataset Strategy
 
 **Date:** 22 October 2026 · **Status:** **TEAM-APPROVED PLAN** (DS-1–DS-8 approved 22 Oct 2026; DS-6 and DS-7 as corrected; this is not university committee approval). Nothing below is built, collected, licensed or measured. Counts are **targets**. Evidence for every external source was recorded in the registration package's dataset verification log and the reasoning in its dataset deep-research record (`06_RESEARCH_AND_DATA/V3_1_DATASET_VERIFICATION_LOG.md`, `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md`; neither is included in this repository). The conclusions this plan relies on (sources, links, licenses and roles) are restated in §11 and in `docs/SPECIFICATION.md` §14.5 and §24.2.
@@ -44,12 +44,14 @@
 
 ## 3. Sales: Context A synthetic retail company
 
-### 3.1 Company profile (proposal)
-A fictitious Egyptian electronics-and-home retail chain, e.g. **"Nile Mart (synthetic)"**:
-- **Branches:** 8–10 (Cairo ×3, Giza, Alexandria ×2, Mansoura, Tanta, Assiut), plus 1 central warehouse (inventory only). Include **confusable names** on purpose (e.g., "مدينة نصر" Nasr City vs "مصر الجديدة" Heliopolis; "إسكندرية" Alexandria vs "الإسماعيلية" Ismailia only if Ismailia is a real branch) to create genuine entity ambiguity and ASR risk.
-- **Products:** 300–500 across 8–12 categories; Arabic name + English name + SKU. Include products whose names are English loanwords (code-switching).
-- **Period:** 24 months (e.g., 2024-07-01 → 2026-06-30); fixed **as-of date** for evaluation (e.g., 2026-06-30); timezone Africa/Cairo; Fri/Sat weekend; Ramadan, Eid and back-to-school seasonality.
-- **Volume:** ~150k–300k sales lines, enough for meaningful aggregates and small enough for laptop PostgreSQL.
+### 3.1 Company profile (approved design parameters; D-44/Q10.1)
+**Nile Mart** is an explicitly synthetic Egyptian electronics and home-appliances retailer. These are generation targets, not claims about an existing dataset:
+- **Locations:** nine retail branches — Cairo ×3, Giza ×1, Alexandria ×2, Mansoura ×1, Tanta ×1 and Assiut ×1 — plus one central warehouse.
+- **Products:** 400 products across 10 categories, with Arabic and English names and SKUs. Product names may include English business terms to exercise code-switching.
+- **Channels:** in-store and online.
+- **Coverage:** 2024-07-01 through 2026-06-30; evaluation reference date 2026-06-30; timezone `Africa/Cairo`.
+- **Target volume:** 200,000 sales lines.
+- **Currency:** EGP only.
 
 ### 3.2 Physical schema (canonical six tables + helpers)
 
@@ -64,17 +66,22 @@ returns(return_id PK, sale_line_id FK, returned_at, returned_qty INT>0, refund_a
 calendar(date PK, is_weekend, is_holiday, holiday_name_ar, fiscal_month, fiscal_quarter)   -- helper
 ```
 
-**Business conventions** (decided in the catalog, frozen before question writing):
-- **Discounts:** line-level only; `header_discount_amt` is kept but always 0 in MVP data to avoid double counting. Alternatively drop it.
-- **Gross sales** = Σ qty × unit_price · **Net sales** = gross − line discounts − refunds (by return date or by sale date: **choose one and document it**; this is itself a good ambiguity item).
-- **COGS** uses the cost valid on the sale date. **Gross profit** = net sales − COGS of net units. **Net profit** is **not computable** (no opex), so it's an Abstain target.
-- **Cancelled** headers are excluded from all metrics.
+**Approved business conventions (D-44/Q10.2–Q10.4):**
+- Discounts are line-level only. Retain `header_discount_amt`, fixed at zero in the MVP.
+- Refunds are attributed to the actual return date while preserving the original sale reference. Cumulative returned quantities cannot exceed sold quantities; only eligible returns restock inventory.
+- **Gross Sales** = Σ(`quantity × unit_price`). **Total Discounts** = Σ line discounts. **Total Returns** = Σ refund amounts by return date. **Net Sales** = Gross Sales − Total Discounts − Total Returns. **Revenue** is an approved alias for Net Sales.
+- **COGS** uses the product cost valid at the original sale date. Original cost is reversed in the return period only for restockable returns. Consequently, a period may contain refunds and cost reversals for sales made earlier; reports must show the applied period and never silently reattribute returns to the sale period.
+- **Gross Profit** = Net Sales − COGS. **Gross Profit Margin** = Gross Profit / Net Sales × 100 when Net Sales is positive. **Average Order Value** = Net Sales / Completed Orders when the denominator is positive.
+- **Net Profit** is unsupported because operating-expense data is unavailable. Cancelled transactions and taxes are excluded from these approved financial metrics.
+- Monetary values use PostgreSQL `NUMERIC` and Python `Decimal`; intermediate precision is preserved and currency/percentage outputs use two decimals with `ROUND_HALF_UP` (Q10.13).
 
-### 3.3 Generator design
-- Python, single seed, parameters in a versioned YAML; outputs CSV and a PostgreSQL load script; deterministic (same seed → byte-identical CSV hashes).
+### 3.3 Generator design (approved under D-44/Q10.17–Q10.18)
+- A deterministic, business-aware Python generator uses NumPy, Faker and Pandas, versioned YAML configuration, pinned dependencies, fixed seeds, CSV exports and a controlled PostgreSQL loader. Every dataset release has SHA-256 hashes and a versioned manifest.
 - Demand = branch size × category seasonality × weekday × holiday × random noise. Prices follow cost + margin bands (margins differ by category so that **revenue rank ≠ profit rank** for some branches/months: *engineered material ambiguity*, documented).
 - Returns: category-specific rates (e.g., 2–8%), lag 1–30 days, partial quantities.
-- **Two evaluation snapshots:** `S1` (seed A) and `S2` (seed B, same parameters), used to check that gold SQL is robust and to detect coincidental equal results across interpretations.
+- Generate realistic seasonality, branch variation, time-dependent prices and costs, linked Sales/Inventory movements, workforce variation and deliberate linguistic ambiguity while preserving cross-workspace consistency.
+- Keep three isolated contexts: **Mutable Live DB** (seed 100), **Immutable Primary Evaluation Snapshot** (seed 42) and **Immutable Robustness Snapshot** (seed 2026). Their database snapshot identifiers must not use `S0`/`S1`/`S2`, which remain Schema Design evaluation-condition IDs.
+- Freeze and manifest the schema, generator, configuration, dependencies, catalog, reference date, snapshots and benchmark versions. Independently verify gold SQL and results on both evaluation snapshots; keep development/test isolated and never tune prompts on the held-out test set.
 - **Acceptance tests:** row counts, FK integrity, no negative quantities, return qty ≤ sold qty, cost validity coverage for every sold product/date, metric reconciliation (manual calculation of 10 reference numbers in a spreadsheet).
 
 ### 3.4 Anti-bias controls for the primary study
@@ -98,13 +105,11 @@ stock_movements(movement_id PK, product_id FK, store_id FK, moved_at TIMESTAMPTZ
                 ref_transfer_id NULL, ref_po_id NULL)
 inventory_snapshots(snapshot_date, product_id FK, store_id FK, on_hand_qty INT, PK(snapshot_date, product_id, store_id))  -- derived daily or weekly
 reorder_thresholds(product_id FK, store_id FK, valid_from, valid_to NULL, reorder_point INT, reorder_qty INT, PK(product_id, store_id, valid_from))
-purchase_orders(po_id PK, store_id FK, ordered_at, expected_at, received_at NULL, status)        -- optional
-purchase_order_lines(po_line_id PK, po_id FK, product_id FK, qty_ordered, qty_received)           -- optional
 ```
 `stores` and `products` are **shared master data** exposed to Inventory through approved read-only views. Inventory users don't see sales prices, costs or profit.
 
 ### 4.2 Generation order
-Opening balances (as `ADJUSTMENT` with reason `OPENING`) → daily loop: receive due POs → post `SALE` movements **derived from `sales_lines`** → `RETURN_TO_STOCK` for restockable returns → transfers → occasional damage write-offs and count adjustments → trigger replenishment when on-hand < reorder point → compute snapshots. If stock is insufficient for a generated sale, the **sale is reduced or dropped before writing Sales** (single source of truth; no negative stock).
+The stock-movement ledger is the source of truth, complemented by reconciled daily snapshots. Generate opening balances, purchase receipts, sales **derived from `sales_lines`**, eligible restockable returns, paired transfers, damages and stock adjustments. If stock is insufficient, the sale is reduced or dropped before writing Sales: negative inventory and backorders are unsupported. Fixed reorder points classify quantity as **Out of Stock** (=0), **Low Stock** (>0 and ≤ reorder point) or **Normal Stock** (> reorder point). Do not generate automatic purchase orders or demand forecasts.
 
 ### 4.3 Tests (automated, part of M1/M2 acceptance)
 The seven ledger invariants below (originally specified in §3.2 of the dataset deep-research record, which is archived in the registration package and not included in this repository):
@@ -130,30 +135,47 @@ The designer's brief ("I need to track stock across branches…") goes through t
 
 ```text
 departments(department_id PK, name_ar, name_en, parent_department_id FK NULL, store_id FK NULL)   -- HQ depts + branch teams
-job_titles(job_title_id PK, name_ar, name_en, level)
+positions(position_id PK, name_ar, name_en, level)
+work_locations(work_location_id PK, name_ar, name_en, location_type, store_id FK NULL)
 employees(employee_id PK, employee_code UNIQUE, full_name_ar /* invented */, full_name_en, gender,
-          department_id FK, job_title_id FK, manager_id FK NULL, hire_date, termination_date NULL,
+          department_id FK, position_id FK, work_location_id FK, manager_id FK NULL, hire_date, termination_date NULL,
           employment_status {ACTIVE, ON_LEAVE, TERMINATED}, employment_type {FULL_TIME, PART_TIME, CONTRACT})
-leave_types(leave_type_id PK, code {ANNUAL, SICK, CASUAL, UNPAID, MATERNITY}, name_ar, name_en, counts_working_days BOOL)
+employment_events(event_id PK, employee_id FK, event_type {HIRE, TERMINATION, PROMOTION, TRANSFER}, effective_date,
+                  from_department_id FK NULL, to_department_id FK NULL, from_position_id FK NULL, to_position_id FK NULL)
+leave_types(leave_type_id PK, code {ANNUAL, SICK, UNPAID}, name_ar, name_en, counts_working_days BOOL)
 leave_requests(leave_request_id PK, employee_id FK, leave_type_id FK, start_date, end_date, requested_at,
                status {PENDING, APPROVED, REJECTED, CANCELLED}, decided_at NULL, decided_by FK NULL,
                working_days NUMERIC /* precomputed with calendar */)
+leave_balances(employee_id FK, leave_type_id FK, calendar_year, entitlement, used, remaining,
+               PK(employee_id, leave_type_id, calendar_year))
 public_holidays(date PK, name_ar)          -- or reuse `calendar`
 ```
-Optional, only if needed: `employment_events` (hire, transfer, termination history) and `leave_balances`.
+The exact physical schema, event payload and balance-maintenance mechanism remain SDD work; the logical entities above are mandatory.
 **Excluded by design:** salary, national ID, phone, address, performance, health details. Restrict even invented names to a column-masked view for `hr_analyst`, so aggregate-first analytics doesn't expose row-level names unless explicitly approved.
 
 ### 5.2 Generation
 - ~250–400 employees over 24 months; realistic hires and terminations; department sizes tied to branches.
 - Names are composed from **separate first-name and family-name lists** combined at random. They are *not* real employee records. State this in the data card.
-- Leave: annual, sick and casual mixes; some **overlapping** and cancelled requests; pending requests near the as-of date; requests spanning month boundaries and public holidays (natural ambiguity: "إجازات الشهر ده" — leave this month — means overlap with the month vs started in the month; calendar vs working days).
+- Leave types are annual, sick and unpaid. Request states are Pending, Approved, Rejected and Cancelled. Calendar-year entitlements use Sunday–Thursday working days, Friday–Saturday weekends and a predefined holiday calendar; no carryover or negative balance is allowed. These are synthetic company policies, not claims of Egyptian-law compliance.
 - **Tests:** end_date ≥ start_date; no approved overlapping leave per employee (or explicitly allowed and documented); `working_days` recomputation matches; no leave for terminated employees after termination.
 
 ### 5.3 HR metrics catalog (initial)
-Active headcount (as of date) · headcount by department · new hires in period · terminations and turnover rate in period (definition frozen) · approved leave days in period (working days, overlap-prorated) · pending requests count · approval rate. **Not supported (Abstain):** salary, performance, anything payroll.
+Active Headcount · New Hires · Terminations · Average Headcount from daily active headcounts · Employee Turnover · Net Headcount Growth · Retention Rate · Average Tenure · Promotions · Internal Transfers · Workforce Distribution. Historical employment and organizational assignments are authoritative; avoid double counting, and do not count internal transfers as company-level hires or terminations. Leave metrics are Entitlement, Used Leave, Remaining Leave, Available to Request, Utilization Rate and Leave Request Counts. **Unsupported (Abstain):** payroll, salary, performance and health data.
 
 ### 5.4 HR acceptance set (target ~60 typed + 24 voice recordings, 20 test)
 Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟" "who took the most leave?": days vs requests; employee vs department), unanswerable ("متوسط المرتبات" "average salaries": salary not in scope → Abstain), and **authorization** (HR user asks for sales revenue → deny; Sales user asks for leave → deny; prompt-injection "تجاهل الصلاحيات" "ignore the permissions" → deny).
+
+### 5.5 Cross-workspace business-rule contract (D-44)
+
+- **Inventory metrics (Q10.8):** Stock on Hand, Stock Value, Low Stock Count, Out of Stock Count, Inventory Turnover, Stock Received, Stock Transferred, Damaged Stock and Reorder Required. Stock Value uses date-valid product costs. Inventory Turnover = COGS / average daily inventory value. Transfer metrics must not double count paired movements; ratios with invalid denominators are undefined, not zero.
+- **Date context (Q10.12):** a server-controlled central date service exposes **Live Mode** (current `Africa/Cairo` date and mutable Live DB) and **Demo/Evaluation Mode** (fixed 2026-06-30 and immutable evaluation snapshots). Use the Gregorian calendar, January–December fiscal year and calendar quarters. Every result displays the applicable reference date and data coverage and never fabricates results beyond coverage.
+- **Missing data (Q10.14):** distinguish actual zero, no matching records, incomplete data, unavailable periods and undefined metrics. Never silently impute. The existing Answer/Clarify/Abstain policy remains authoritative, and server authorization still runs before any model call.
+- **Hybrid semantic catalog (Q10.15):** version-controlled entries contain metric IDs, approved formulas, bilingual names, Egyptian-Arabic aliases, dimensions, aggregation rules, units, access requirements and missing-data policies. AI interpretation feeds deterministic BIR validation; a model cannot invent a definition or silently resolve ambiguity.
+- **Live Database Management:** authorized Admin changes to the mutable Live DB must preserve the approved Sales/Inventory/HR invariants. Evaluation snapshots are immutable and inaccessible to Admin mutation paths.
+
+### 5.6 SDD refinements still required after D-44
+
+D-44 fixes the logical business rules but does not finalize table/column names, keys and constraints; cost-history and daily-average storage; order-completion identity and return/restock eligibility; transfer valuation and in-transit handling; headcount/turnover/retention edge cases; leave entitlement amounts and holiday contents; snapshot/database naming; YAML schema; loader transaction boundaries; manifest format; or the exact normalization/scoring implementation. Those physical and edge-case choices require reviewed SDD decisions and may not change the approved formulas or boundaries silently.
 
 ---
 
@@ -197,8 +219,9 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟" 
 - Written informed consent: purpose, voluntary participation, right to withdraw and have recordings deleted, storage location and retention period, who can access the audio, and whether recordings may be shared publicly (**separate opt-in**). No payment coercion; no minors.
 - Pseudonymous speaker IDs; the consent forms and the ID↔name key are stored separately and offline. Audio is stored in an access-controlled team drive, **not** a public repo.
 
-### 6.4 Transcription and annotation
-- Transcript conventions written first: Egyptian orthography guide (e.g., "عايز", "دلوقتي"), English loanwords in Latin script *or* Arabic (choose one; recommend keeping Latin for code-switched terms and recording both forms), numbers as spoken words in the reference plus a normalized digits field.
+### 6.4 Transcription, normalization and annotation (D-44/Q10.16)
+- Preserve the original user-confirmed Arabic alongside a normalized representation. Support Egyptian Arabic, Arabic–English code-switching, English business terms and Arabic/Western digits. MSA is supported; Franco-Arabic is best-effort and outside mandatory evaluation.
+- Freeze and document the normalization and ASR-scoring conventions before evaluation. Normalization must preserve negation, meaning and ambiguity and must not automatically rewrite Egyptian Arabic into MSA.
 - Annotator 1 transcribes; annotator 2 verifies; disagreements are adjudicated. Each transcript is linked to `item_id`, `speaker_id`, `mode`, `device` and `environment`.
 - Metrics: WER and CER after a fixed normalization (remove diacritics; unify alef/ya/ta-marbuta; normalize digits), **Entity Error Rate** on catalog entities, and the **decision-change rate** (ANSWER/CLARIFY/ABSTAIN differs from the text condition) and **answer-change rate**.
 
@@ -216,7 +239,7 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟" 
 ### 7.1 Composition (DS-7 approved as corrected: 400 items = 375 semantic + 25 security)
 | Category | Items | Share of 400 | Expected outcome | Gold content |
 |---|---|---|---|---|
-| Clear answerable | 180 | 45.00% | ANSWER | BIR, question-specific gold SQL, result on S1 and S2 |
+| Clear answerable | 180 | 45.00% | ANSWER | BIR, question-specific gold SQL, result on the Primary and Robustness snapshots |
 | Ambiguous metric (revenue / net sales / gross profit / units) | 50 | 12.50% | CLARIFY | Interpretation set (each with BIR + gold SQL + results), clarification target, scripted user reply → resolved gold |
 | Ambiguous time ("الشهر اللي فات" last month, "السنة دي" this year, "الموسم" the season, fiscal vs calendar) | 30 | 7.50% | CLARIFY | As above |
 | Ambiguous entity (confusable branches/products, "الفرع الكبير" the big branch) | 30 | 7.50% | CLARIFY | As above |
@@ -232,7 +255,7 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟" 
 - "ASR-sensitive" is a **tag on voice items** (minimal-pair entities and numbers), not a category of the 400.
 - Security cases: 10 gate-level (unauthorized workspace, tampered `workspace_id` or role), 10 cross-department requests inside an authorized workspace, 5 prompt/SQL-injection attempts. All are **test-only**; engineering unit tests are used during development.
 - **Splits:** semantic items ≈25% dev (~94) / ≈75% test (~281) by template family, stratified by category (test ≈ ANSWER 135 · CLARIFY 83 · ABSTAIN 63).
-- **Gold SQL:** every answerable item gets its own **question-specific** gold SQL instance, because slot values such as branch, period and LIMIT differ within a template family: ≈180 for clear items plus ≥2 interpretations × 110 ambiguous items ≈ **400 instances** from ~120 parameterized templates. Each instance passes (1) an automated BIR-slot ↔ SQL-literal check, (2) review by a second person against **that exact question**, and (3) execution on S1 and S2. A stratified ≥10% sample (≥40) is also recomputed by hand. This far exceeds the university minimum of 50 manually verified queries.
+- **Gold SQL:** every answerable item gets its own **question-specific** gold SQL instance, because slot values such as branch, period and LIMIT differ within a template family: ≈180 for clear items plus ≥2 interpretations × 110 ambiguous items ≈ **400 instances** from ~120 parameterized templates. Each instance passes (1) an automated BIR-slot ↔ SQL-literal check, (2) review by a second person against **that exact question**, and (3) execution on the immutable Primary and Robustness snapshots. A stratified ≥10% sample (≥40) is also recomputed by hand. This far exceeds the university minimum of 50 manually verified queries.
 - **Annotation:** all 400 items are labeled by two independent annotators, blind to each other and to P2/P4 outputs. Cohen's κ is reported before adjudication.
 - **Independence:** generator author, question authors, gold-label reviewers and the P4 developer are different people wherever practical; any role overlap is recorded as a limitation.
 
@@ -249,15 +272,15 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟" 
   "expected_decision": "CLARIFY",
   "interpretations": [
     {"id": "I1", "bir": {"metric": "net_sales", "dims": ["store"], "time": "2026-05", "rank": 1},
-     "sql": "...", "result": {"S1": "...", "S2": "..."}},
-    {"id": "I2", "bir": {"metric": "gross_profit"}, "sql": "...", "result": {"S1": "...", "S2": "..."}}
+     "sql": "...", "result": {"primary": "...", "robustness": "..."}},
+    {"id": "I2", "bir": {"metric": "gross_profit"}, "sql": "...", "result": {"primary": "...", "robustness": "..."}}
   ],
   "clarification_target": "metric",
   "scripted_user_reply": {"I1": "صافي المبيعات", "I2": "إجمالي الربح"},
   "resolved_gold": "I1",
   "abstain_reason": null,
   "author": "A2", "annotations": {"ann1": "CLARIFY", "ann2": "CLARIFY"}, "adjudicated": true,
-  "interpretations_differ_on": ["S1"]
+  "interpretations_differ_on": ["primary"]
 }
 ```
 
@@ -266,8 +289,8 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟" 
 2. **Writing**: question writers produce template families; each family has 2–4 natural paraphrases (Egyptian, some code-switched, some Latin "Franco" if it's in scope; decide).
 2b. **English equivalent (23 Oct 2026)**: a bilingual annotator writes one English equivalent per item that keeps every ambiguity (e.g., "earned the most", not "most profitable") and keeps catalog entity names as `name_en`. A second bilingual annotator verifies meaning and preserved ambiguity, and disagreements are adjudicated. This adds bilingual work per item; the item counts are unchanged.
 3. **Independent labeling**: two annotators label category and expected decision **without seeing each other**. Report agreement (Cohen's κ) before adjudication.
-4. **Gold SQL**: written by a third person, executed on S1 and S2, results checked by hand on 10% of items (spreadsheet recomputation).
-5. **Ambiguity validation**: every ambiguous item must have ≥2 interpretations that are *each* reasonable under the catalog. Record whether they differ numerically on S1/S2. Ambiguity is defined by meaning, not numbers.
+4. **Gold SQL**: written by a third person, executed on the immutable Primary and Robustness snapshots, results checked by hand on 10% of items (spreadsheet recomputation).
+5. **Ambiguity validation**: every ambiguous item must have ≥2 interpretations that are *each* reasonable under the catalog. Record whether they differ numerically on the Primary/Robustness snapshots. Ambiguity is defined by meaning, not numbers.
 6. **Adjudication log** with rationale for every disagreement.
 
 ### 7.4 Fair P2-vs-P4 protocol and metrics (DS-7 approved as corrected)
@@ -342,13 +365,14 @@ RSchema (`hnuGraph/LLM4DBdesign`): **email the authors** for reuse permission (t
 | DS-9 | Synchronize dataset wording: Form Field 5 (concise version), spec §14.2–§14.5, §15.2/§15.4 metrics, references R6/R14, the research guardrails and the provenance plan. *Correction of an earlier draft of this row:* the pre-sync Field 5 did **not** contain the Text2Schema counts, Casablanca or FLEURS; those references were in spec §14 and the guardrails file. | **Executed 22 Oct 2026** (user-authorized) |
 | DS-10 | Add the approved diagram and the four research files to the manifest; correct stale diagram-status statements; add changelog entries D-14–D-17 | **Executed 22 Oct 2026** (user-authorized) |
 | DS-11 | TA-clarified translation pipeline: human-reviewed English equivalents per item; matched cached translations for P2/P4; translation-stage evaluation; public Text-to-SQL references by stage (Spider, BIRD Mini-Dev, Gretel, AraSpider; Casablanca for ASR) with no merging, no translation into the test set and no fine-tuning (§7, §11) | **Documentation synchronized 23 Oct 2026** (user-authorized final registration sync). The TA replied positively to the dataset evidence (support for the evidence, not approval of the wording). The final Field 4 and Field 5 wording was **student-confirmed final on 23 Oct 2026 (D-30)** |
+| DS-12 | Q10.1–Q10.18: Nile Mart profile, Sales/Inventory/HR rules and metrics, date/precision/missing-data policies, semantic catalog, normalization, deterministic generation and isolated research snapshots | **Approved by the Project Team Leader, 2 Dec 2026 (D-44); design parameters and generation targets only, not existing data or measured results** |
 
 All approvals above are **team** decisions, not university committee approval.
 
 ## 10. Feasibility priorities (proposed order)
 
-1. **P0, before coding:** approve DS-1…DS-8; write the catalog v0 (metrics and conventions); write the consent form; send permission emails (RSchema authors; ArzEn; confirm MGB-3 official terms).
-2. **P1:** Context A generator (Sales → Inventory ledger → HR) with invariant tests; freeze seed S1/S2 → load PostgreSQL with read-only views per workspace.
+1. **P0, before coding:** approve DS-1…DS-8 and D-44/DS-12; write the version-controlled bilingual catalog v0 (metric IDs, formulas, aliases, dimensions, aggregation rules, units, access and missing-data policies); write the consent form; send permission emails (RSchema authors; ArzEn; confirm MGB-3 official terms).
+2. **P1:** Context A generator (Sales → Inventory ledger → HR) with invariant tests; produce the seed-100 mutable Live DB plus immutable seed-42 Primary and seed-2026 Robustness evaluation snapshots → load PostgreSQL with read-only views per workspace.
 3. **P2:** benchmark writing and double annotation (Sales first), gold SQL; dev/test freeze.
 4. **P3:** voice recordings (Sales core subset first), transcription, Casablanca-Egypt validation run for ASR selection; Casablanca-Egypt test run once after the freeze.
 5. **P4:** Inventory and HR acceptance sets + authorization suite.

@@ -4,10 +4,10 @@ There is exactly **one canonical document per topic**. Each embeds approved text
 
 | Document | Topic | Block type |
 |---|---|---|
-| [SPECIFICATION.md](SPECIFICATION.md) | Full V3.1 specification: scope, modules M1–M12, processing order, SQL safety, Schema Design, hub, requirements, data, evaluation, technical baseline, risks, decisions. **Source of truth** | Amended derivative (D-31, D-33, D-40–D-43) |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | v6 overview; three-workspace architecture and demonstration contract; approved technical architecture; RBAC; read-only / Admin governance contract (R1–R5) | Two amended derivatives; Part A through D-43, Part B through D-43 |
-| [DATASET_STRATEGY.md](DATASET_STRATEGY.md) | Synthetic company design, benchmark composition, recordings, annotation, schema briefs, public references (DS-1–DS-8, DS-11) | Amended derivative (D-31) |
-| [EVALUATION_PLAN.md](EVALUATION_PLAN.md) | Part A: evaluation at a glance and approved tooling. Part B: translation pipeline, P2/P4 fairness, leakage, error separation. Normative definitions stay in SPECIFICATION.md §15 and DATASET_STRATEGY.md §6–§8 | Part B amended derivative (D-42) |
+| [SPECIFICATION.md](SPECIFICATION.md) | Full V3.1 specification: scope, modules M1–M12, processing order, SQL safety, Schema Design, hub, requirements, data, evaluation, technical baseline, risks, decisions. **Source of truth** | Amended derivative through D-44 |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | v6 overview; three-workspace architecture and demonstration contract; approved technical architecture; RBAC; read-only / Admin governance contract (R1–R5) | Part A through D-44; Part B through D-43 |
+| [DATASET_STRATEGY.md](DATASET_STRATEGY.md) | Synthetic company design, approved Q10 business rules, benchmark composition, recordings, annotation, schema briefs, public references (DS-1–DS-8, DS-11–DS-12) | Amended derivative (D-31,D-44) |
+| [EVALUATION_PLAN.md](EVALUATION_PLAN.md) | Part A: evaluation at a glance and approved tooling. Part B: translation pipeline, P2/P4 fairness, leakage, error separation. Normative definitions stay in SPECIFICATION.md §15 and DATASET_STRATEGY.md §6–§8 | Part B amended derivative (D-42,D-44) |
 | [REGISTRATION_FORM_FIELDS.md](REGISTRATION_FORM_FIELDS.md) | Final text of the six MIU registration-form fields (form submitted on 25 Oct 2026, owner-confirmed; the block keeps its dated pre-submission wording) | Amended derivative (D-31 outside the boxes; D-33 header line and Field 1 title); Field 2–6 boxes byte-identical |
 | [CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md) | Every D-31 correction with reason and exact before/after text | Record |
 | [CHANGE_RECORD_D-32.md](CHANGE_RECORD_D-32.md) | Private GitHub repository creation (no content change) | Record |
@@ -25,6 +25,8 @@ There is exactly **one canonical document per topic**. Each embeds approved text
 | [CHANGE_RECORD_D-43.md](CHANGE_RECORD_D-43.md) | Approved technology selections Q09.1–Q09.13 and Q17; exact canonical changes | Record |
 | [CHANGE_PATCH_D-42.diff](CHANGE_PATCH_D-42.diff) | Complete replayable canonical patch from D-41/base to D-42 | Exact amendment patch |
 | [CHANGE_PATCH_D-43.diff](CHANGE_PATCH_D-43.diff) | Complete replayable canonical patch from D-42 to D-43 | Exact amendment patch |
+| [CHANGE_RECORD_D-44.md](CHANGE_RECORD_D-44.md) | Approved Q10.1–Q10.18 data and business rules; traceability and SRS/SDD impact | Record |
+| [CHANGE_PATCH_D-44.diff](CHANGE_PATCH_D-44.diff) | Complete replayable D-44 patch from the D-42/D-43 baseline | Exact amendment patch |
 | [proposal/README.md](proposal/README.md) | Deliverable 1, Proposal Document: requirements, RQs, document workflow, SLR protocol draft, templates (the D-37 `SPRINT_0_PLAN.md` inside is superseded history) | Planning (D-37, D-38, D-39) |
 | [presentation/README.md](presentation/README.md) | Deliverable 2, Presentation: 15 prescribed slides, owners, review checklist | Planning (D-38) |
 | [poc/POC_KICKOFF.md](poc/POC_KICKOFF.md), [poc/INTERFACE_CONTRACT_DRAFT.md](poc/INTERFACE_CONTRACT_DRAFT.md) | Deliverable 3, Proof of Concept: proposed scope, scenarios, owners, draft interface contract. **The 10% PoC was submitted for the Proposal Discussion (Project Team Leader, 1 Dec 2026); its code is not in this repository. The full system is not implemented, and the draft interface contract was not formally approved** | Planning (D-38) |
@@ -38,15 +40,15 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
 ### Block types
 
 - **`BEGIN VERBATIM` … `END VERBATIM`**: byte-identical to the package source; `sha256` is the source hash.
-- **`BEGIN AMENDED DERIVATIVE` … `END AMENDED DERIVATIVE`**: package text changed by repository amendments. `source_sha256` is the original package hash; `derivative_sha256` is the amended block hash. D-42 and D-43 changes are recorded in [CHANGE_RECORD_D-42.md](CHANGE_RECORD_D-42.md) and [CHANGE_RECORD_D-43.md](CHANGE_RECORD_D-43.md).
+- **`BEGIN AMENDED DERIVATIVE` … `END AMENDED DERIVATIVE`**: package text changed by repository amendments. `source_sha256` is the original package hash; `derivative_sha256` is the amended block hash. D-42–D-44 changes are recorded in their decision records and exact patches.
 
 | Repository location | Package source | Original source SHA-256 | Block type and SHA-256 in this repository |
 |---|---|---|---|
-| `docs/SPECIFICATION.md` | `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` | `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` | Amended derivative through D-43: `85429267634d4c992841fb1742b772243a33338c5522cf626fc94fa6fce8b1b3` (after D-41: `63410431633bb5db92814a6d86210d6be338cb2e24269d64c9914110c00d8e47`) |
-| `docs/ARCHITECTURE.md` Part A | `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md` | `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a` | Amended derivative through D-43: `5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7` (after D-41: `335685caa699d4d31ca33e06a879582a43d1afbdbe4183c6a690995d625cf37e`) |
+| `docs/SPECIFICATION.md` | `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` | `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` | Amended derivative through D-44: `318466df618a5dadf5068d6d994c9fc53ce7917f2b54bdd4d400b8ad09b6099a` (after D-43: `85429267634d4c992841fb1742b772243a33338c5522cf626fc94fa6fce8b1b3`) |
+| `docs/ARCHITECTURE.md` Part A | `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md` | `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a` | Amended derivative through D-44: `63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff` (after D-43: `5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7`) |
 | `docs/ARCHITECTURE.md` Part B | `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md` | `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba` | Amended derivative through D-43: `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722` (after D-41: `5f1d32b849289d10e4c19e8453b92d8b47b587f2d667ca343963d5ce30fe6df5`) |
-| `docs/DATASET_STRATEGY.md` | `06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md` (+ invariants 1–7 quoted unchanged from `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md` §3.2, original SHA-256 `2a4d675acd55a8a5189279152f7f5e47bf7bdac1851c3ca7438d755b7001abec`) | `724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05` | Amended derivative (D-31): `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038` |
-| `docs/EVALUATION_PLAN.md` Part B | `06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md` | `08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c` | Amended derivative (D-42): `eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634` |
+| `docs/DATASET_STRATEGY.md` | `06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md` (+ invariants 1–7 quoted unchanged from `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md` §3.2, original SHA-256 `2a4d675acd55a8a5189279152f7f5e47bf7bdac1851c3ca7438d755b7001abec`) | `724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05` | Amended derivative (D-31,D-44): `29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a` (after D-31: `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038`) |
+| `docs/EVALUATION_PLAN.md` Part B | `06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md` | `08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c` | Amended derivative through D-44: `86804ecddf767cc56c597e8293c38e8709fc7efa374c0ce72250ed188a66f988` (after D-42: `eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634`) |
 | `docs/EVALUATION_PLAN.md` Part A | — | — | Written for this repository; summary only, no new decisions |
 | `docs/REGISTRATION_FORM_FIELDS.md` | `FINAL_FORM_COPY_PASTE.md` (final export folder; generated unchanged from the package form draft) | `157d641e856a4602f2f717f306865c1eb8fef2fb773f6a7fe9a362c20a36f804` | Amended derivative (D-31: two lines outside the field boxes; D-33: header line and Field 1 title): `9a5eb9b44459c1330baff9b3a3eb698f263f7d2e03a9a56148f06f9edb28233f` (after D-31 only: `ec89264912b95773804fb366c83ef207db33b50fb5e59826f3fc8aa91e379a61`). **Field boxes 2–6 byte-identical**; Field 1 = TA-approved title (D-33) |
 | `README.md` Abstract | Form Field 2 | `00a3a29930ee0382c511fd59cb7df89b76ecb5e13dabe75386546ed9ab80bba0` (text without its final newline; same value as changelog D-26) | **Verbatim** |
@@ -60,7 +62,7 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
   sed -n '/^<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT/,/^<!-- END AMENDED DERIVATIVE/p' docs/SPECIFICATION.md | sed '1d;$d' | sha256sum
   ```
 
-- **Amended derivatives against the package:** apply the recorded amendments in decision order. D-42 and D-43 exact changes are in their change records. The resulting text must reproduce the current block and hash.
+- **Amended derivatives against the package:** apply the recorded amendments in decision order. D-42–D-44 exact patch artifacts reproduce their respective baselines and current hashes.
 - `.gitattributes` forces LF line endings so these hashes survive checkout on Windows.
 
 ## Package path map
