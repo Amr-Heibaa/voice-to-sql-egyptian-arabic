@@ -1,0 +1,385 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 0f322b0..cab13d2 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -22 +22 @@ These rules apply to every AI agent (Claude Code, Codex, ChatGPT, Copilot and ot
+-- University registration form: **SUBMITTED on 25 Oct 2026**; its **acceptance** was confirmed separately by the Project Team Leader (1 Dec 2026). Proposal Discussion: **PASSED**. Separate committee approval of the expanded scope, including D-40–D-43: **open (Q12)**.
++- University registration form: **SUBMITTED on 25 Oct 2026**; its **acceptance** was confirmed separately by the Project Team Leader (1 Dec 2026). Proposal Discussion: **PASSED**. Separate committee approval of the expanded scope, including D-40–D-44: **open (Q12)**.
+@@ -33 +33 @@ These rules apply to every AI agent (Claude Code, Codex, ChatGPT, Copilot and ot
+-4. **Full V3.1 scope stays intact:** Sales, Inventory and HR are all mandatory functioning workspaces; ambiguity-aware selective answering (BIR, ambiguity detection, Answer / Clarify / Abstain); the TA-clarified English-to-SQL pipeline; safe read-only SQL; AI Schema Design with Admin approval; and the D-40 additions (chat-style hub with User / Designer / Admin levels, personal saved reports with sidebar, Admin direct design editing, Admin-only Live Database Management of structure and records (D-41), suggested clarification, guided abstention, post-answer refinement and hybrid storage). **D-42:** Schema Design is text-only in the MVP and reusable templates are deferred; Ask Data voice/text, saved reports, versions, sidebar and refinement remain mandatory; the Designer is proposal-only by internal team decision. **D-43:** the stack in SPECIFICATION.md §17 is approved full-system design, not implementation evidence and not evidence of the historical PoC stack. **Do not silently drop, downgrade (for example, voice to typed-only in Ask Data), expand or otherwise alter the approved scope.**
++4. **Full V3.1 scope stays intact:** Sales, Inventory and HR are all mandatory functioning workspaces; ambiguity-aware selective answering (BIR, ambiguity detection, Answer / Clarify / Abstain); the TA-clarified English-to-SQL pipeline; safe read-only SQL; AI Schema Design with Admin approval; and the D-40 additions (chat-style hub with User / Designer / Admin levels, personal saved reports with sidebar, Admin direct design editing, Admin-only Live Database Management of structure and records (D-41), suggested clarification, guided abstention, post-answer refinement and hybrid storage). **D-42:** Schema Design is text-only in the MVP and reusable templates are deferred; Ask Data voice/text, saved reports, versions, sidebar and refinement remain mandatory; the Designer is proposal-only by internal team decision. **D-43:** the stack in SPECIFICATION.md §17 is approved full-system design, not implementation evidence and not evidence of the historical PoC stack. **D-44:** Q10.1–Q10.18 are the approved data/business-rule baseline and generation targets, not existing-data statistics. **Do not silently drop, downgrade (for example, voice to typed-only in Ask Data), expand or otherwise alter the approved scope.**
+@@ -62 +62 @@ To keep them traceable:
+-2. When an approved change is applied: turn a `VERBATIM` block into an `AMENDED DERIVATIVE` block (or update an existing one), keep `source_sha256`, update `derivative_sha256` and the amendment ID in the marker and in [docs/README.md](docs/README.md#provenance), write a change record with the exact before and after text, and add a dated entry to [PROJECT_EVOLUTION.md](PROJECT_EVOLUTION.md#5-decision-index). The next decision is **D-44**; record who authorized it.
++2. When an approved change is applied: turn a `VERBATIM` block into an `AMENDED DERIVATIVE` block (or update an existing one), keep `source_sha256`, update `derivative_sha256` and the amendment ID in the marker and in [docs/README.md](docs/README.md#provenance), write a change record with the exact before and after text, and add a dated entry to [PROJECT_EVOLUTION.md](PROJECT_EVOLUTION.md#5-decision-index). The next decision is **D-45**; record who authorized it.
+diff --git a/CLAUDE.md b/CLAUDE.md
+index b3c3024..8c37c44 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -9 +9 @@ All project rules for AI agents live in AGENTS.md, imported below, so there is o
+-- At the start of a session, read `PROJECT_STATUS.md` and `docs/SPECIFICATION.md` before proposing work, and state the current stage (registration form submitted and accepted; Proposal Discussion passed; committee approval of the expanded scope still open; SRS & SDD phase; full system implementation not started; D-42/D-43 are the current requirements and technical-design baseline) if the task depends on it.
++- At the start of a session, read `PROJECT_STATUS.md` and `docs/SPECIFICATION.md` before proposing work, and state the current stage (registration form submitted and accepted; Proposal Discussion passed; committee approval of the expanded scope still open; SRS & SDD phase; completed full system not independently verified; D-42/D-43/D-44 are the requirements, technical-design and data/business-rule baseline) if the task depends on it.
+diff --git a/PROJECT_EVOLUTION.md b/PROJECT_EVOLUTION.md
+index 745b4a2..bcd9ee2 100644
+--- a/PROJECT_EVOLUTION.md
++++ b/PROJECT_EVOLUTION.md
+@@ -137,0 +138 @@ Condensed from `02_CURRENT_SPECIFICATION/V3_TO_V3_1_DECISION_CHANGELOG.md` in th
++| D-44 | 2 Dec | **Data and business rules (Project Team Leader):** Q10.1–Q10.18 approved: synthetic Nile Mart profile; Sales returns/discounts/formulas; inventory ledger, invariants, reorder states and metrics; synthetic HR history/leave/metrics; date, precision, missing-data, semantic-catalog and normalization policies; deterministic generator and isolated seed-100 Live, seed-42 Primary and seed-2026 Robustness contexts. Approved parameters/targets only, not generated data, implementation, tests or results. [docs/CHANGE_RECORD_D-44.md](docs/CHANGE_RECORD_D-44.md) |
+@@ -139 +140 @@ Condensed from `02_CURRENT_SPECIFICATION/V3_TO_V3_1_DECISION_CHANGELOG.md` in th
+-New decisions continue from **D-44** (see [AGENTS.md](AGENTS.md#5-change-protocol)).
++New decisions continue from **D-45** (see [AGENTS.md](AGENTS.md#5-change-protocol)).
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index 28a622b..0fa925b 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -14 +14 @@ This is the **live status file**. Status lines inside the document blocks of `do
+-| University registration form | **SUBMITTED (25 Oct 2026) AND ACCEPTED** | Submitted personally by the student (D-37); acceptance confirmed by the Project Team Leader on 1 Dec 2026 (acceptance date not provided). The D-40–D-43 additions came after registration and are not separately committee-approved |
++| University registration form | **SUBMITTED (25 Oct 2026) AND ACCEPTED** | Submitted personally by the student (D-37); acceptance confirmed by the Project Team Leader on 1 Dec 2026 (acceptance date not provided). The D-40–D-44 additions came after registration and are not separately committee-approved |
+@@ -19,2 +19,3 @@ This is the **live status file**. Status lines inside the document blocks of `do
+-| Current phase | **SRS & SDD — IN PROGRESS** | Immediate priority: prepare, review and finalize the SRS & SDD on the canonical D-42/D-43 baseline. No SRS or SDD content is recorded in this repository yet |
+-| Formal committee approval of the expanded V3.1 scope | **OPEN (Q12)** | Kept separate from the registration and the Proposal Discussion. No separate committee approval of the expanded scope or D-40–D-43 is recorded |
++| Data and business rules (D-44) | **APPROVED DESIGN PARAMETERS (2 Dec 2026), NOT GENERATED OR MEASURED** | Q10.1–Q10.18: Nile Mart profile, Sales/Inventory/HR rules and metrics, date/precision/missing-data/catalog/normalization policies, deterministic generator and isolated Live/Primary/Robustness contexts |
++| Current phase | **SRS & SDD — IN PROGRESS** | Immediate priority: prepare, review and finalize the SRS & SDD on the canonical D-42/D-43/D-44 baseline. No full SRS or SDD deliverable is recorded in this repository yet |
++| Formal committee approval of the expanded V3.1 scope | **OPEN (Q12)** | Kept separate from the registration and the Proposal Discussion. No separate committee approval of the expanded scope or D-40–D-44 is recorded |
+@@ -72 +73 @@ Exact text: [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md)
+-| Q10 | Final business metrics and data-generation scheme | Needs domain review |
++| Q10 | Final business metrics and data-generation scheme | **Resolved D-44:** Q10.1–Q10.18 approved. Physical schema, metric edge cases and implementation details remain SDD refinements and cannot silently change the approved rules |
+@@ -74 +75 @@ Exact text: [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md)
+-| Q12 | Formal committee approval of the expanded scope | **Open:** separate formal committee approval of the expanded scope, including D-40–D-43, has not been recorded. Registration submission/acceptance and the passed Proposal Discussion are separate evidence |
++| Q12 | Formal committee approval of the expanded scope | **Open:** separate formal committee approval of the expanded scope, including D-40–D-44, has not been recorded. Registration submission/acceptance and the passed Proposal Discussion are separate evidence |
+@@ -101 +102 @@ Other pending items: ethics/consent review for recordings; optional permission r
+-1. **SRS & SDD (current):** prepare, review and finalize the SRS & SDD from the canonical D-42/D-43 baseline, resolving Q08, Q10, Q11, Q12, Q15, Q20 and the detailed SDD choices listed in D-43. **Done:** registration form submitted and accepted; Proposal Document, Presentation and 10% PoC submitted; Proposal Discussion passed (Project Team Leader, 1 Dec 2026). *History, Sprint 0 internal checkpoints (27 Oct plan; [docs/SPRINT_0.md](docs/SPRINT_0.md)):*
++1. **SRS & SDD (current):** prepare, review and finalize the SRS & SDD from the canonical D-42/D-43/D-44 baseline, resolving Q08, Q11, Q12, Q15, Q20 and the remaining physical-schema, metric-edge-case and implementation details recorded by D-44. **Done:** registration form submitted and accepted; Proposal Document, Presentation and 10% PoC submitted; Proposal Discussion passed (Project Team Leader, 1 Dec 2026). *History, Sprint 0 internal checkpoints (27 Oct plan; [docs/SPRINT_0.md](docs/SPRINT_0.md)):*
+diff --git a/README.md b/README.md
+index 6765072..f2f875e 100644
+--- a/README.md
++++ b/README.md
+@@ -11 +11 @@
+-| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-43 additions are not committee-approved |
++| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-44 additions are not committee-approved |
+@@ -16 +16 @@
+-| Current phase | **SRS & SDD, in progress** |
++| Current phase | **SRS & SDD, in progress** on the D-42/D-43/D-44 baseline |
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 1c0129f..7fcab93 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -3 +3 @@
+-> **Repository note (updated 2 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline while preserving all D-41 security boundaries. See [CHANGE_RECORD_D-42.md](CHANGE_RECORD_D-42.md) and [CHANGE_RECORD_D-43.md](CHANGE_RECORD_D-43.md).
++> **Repository note (updated 2 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
+@@ -20 +20 @@
+-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7" amendment="D-31,D-40,D-41,D-42,D-43" -->
++<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff" amendment="D-31,D-40,D-41,D-42,D-43,D-44" -->
+@@ -77 +77,5 @@ These are approved design selections, not evidence of installed dependencies, im
+-- Generate one fictional company with 3 clearly documented departments. Sales and Inventory relationships should be coherent, not automatically assume matching sales and stock without tested rules.
++- Generate the explicitly synthetic **Nile Mart** company under D-44: nine retail branches, one central warehouse, 400 products/10 categories, 2024-07-01–2026-06-30 coverage, 2026-06-30 evaluation reference date, 200,000-sales-line target, EGP and `Africa/Cairo`. These are approved parameters and targets, not existing-data statistics.
++- The stock ledger is authoritative and daily snapshots reconcile to it. Generation and authorized mutable-Live-DB Admin operations preserve no-negative-stock, returns, paired-transfer and date-valid-cost invariants. There are no backorders, automatic purchase orders or demand forecasting.
++- A central date-context service selects Live Mode (current Cairo date/mutable DB) or Demo/Evaluation Mode (fixed 2026-06-30/immutable snapshots). Every result exposes the reference date and coverage.
++- The versioned hybrid semantic catalog owns metric IDs, approved formulas, bilingual names and Egyptian-Arabic aliases, dimensions, aggregation, units, access and missing-data policies. Model interpretation cannot override deterministic BIR validation.
++- Three isolated contexts use distinct identifiers: mutable Live DB seed 100, immutable Primary Evaluation Snapshot seed 42 and immutable Robustness Snapshot seed 2026. They must not be named S0/S1/S2, which are Schema Design evaluation conditions. Admin mutation credentials cannot reach evaluation snapshots.
+@@ -79,3 +83,2 @@ These are approved design selections, not evidence of installed dependencies, im
+-- Catalog versioning distinguishes approved metric definitions and aliases in all three workspaces.
+-- HR uses **synthetic-only data**, no real staff/personnel records, and limited fields.
+-- Evaluations on specific queries require a frozen seed and DB snapshot.
++- HR uses **synthetic-only** employees, departments, positions, events, work locations, leave requests and balances; never real staff/personnel records, salary/payroll, health or performance data.
++- Evaluations freeze the schema, generator, YAML configuration, dependencies, catalog, date context, snapshots and benchmark versions. P2/P4 stay matched, and gold SQL/results are independently verified on both evaluation snapshots.
+diff --git a/docs/DATASET_STRATEGY.md b/docs/DATASET_STRATEGY.md
+index fc5c590..25de190 100644
+--- a/docs/DATASET_STRATEGY.md
++++ b/docs/DATASET_STRATEGY.md
+@@ -10 +10 @@
+-<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038" amendment="D-31" -->
++<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a" amendment="D-31,D-44" -->
+@@ -47,6 +47,8 @@
+-### 3.1 Company profile (proposal)
+-A fictitious Egyptian electronics-and-home retail chain, e.g. **"Nile Mart (synthetic)"**:
+-- **Branches:** 8–10 (Cairo ×3, Giza, Alexandria ×2, Mansoura, Tanta, Assiut), plus 1 central warehouse (inventory only). Include **confusable names** on purpose (e.g., "مدينة نصر" Nasr City vs "مصر الجديدة" Heliopolis; "إسكندرية" Alexandria vs "الإسماعيلية" Ismailia only if Ismailia is a real branch) to create genuine entity ambiguity and ASR risk.
+-- **Products:** 300–500 across 8–12 categories; Arabic name + English name + SKU. Include products whose names are English loanwords (code-switching).
+-- **Period:** 24 months (e.g., 2024-07-01 → 2026-06-30); fixed **as-of date** for evaluation (e.g., 2026-06-30); timezone Africa/Cairo; Fri/Sat weekend; Ramadan, Eid and back-to-school seasonality.
+-- **Volume:** ~150k–300k sales lines, enough for meaningful aggregates and small enough for laptop PostgreSQL.
++### 3.1 Company profile (approved design parameters; D-44/Q10.1)
++**Nile Mart** is an explicitly synthetic Egyptian electronics and home-appliances retailer. These are generation targets, not claims about an existing dataset:
++- **Locations:** nine retail branches — Cairo ×3, Giza ×1, Alexandria ×2, Mansoura ×1, Tanta ×1 and Assiut ×1 — plus one central warehouse.
++- **Products:** 400 products across 10 categories, with Arabic and English names and SKUs. Product names may include English business terms to exercise code-switching.
++- **Channels:** in-store and online.
++- **Coverage:** 2024-07-01 through 2026-06-30; evaluation reference date 2026-06-30; timezone `Africa/Cairo`.
++- **Target volume:** 200,000 sales lines.
++- **Currency:** EGP only.
+@@ -67,8 +69,11 @@ calendar(date PK, is_weekend, is_holiday, holiday_name_ar, fiscal_month, fiscal_
+-**Business conventions** (decided in the catalog, frozen before question writing):
+-- **Discounts:** line-level only; `header_discount_amt` is kept but always 0 in MVP data to avoid double counting. Alternatively drop it.
+-- **Gross sales** = Σ qty × unit_price · **Net sales** = gross − line discounts − refunds (by return date or by sale date: **choose one and document it**; this is itself a good ambiguity item).
+-- **COGS** uses the cost valid on the sale date. **Gross profit** = net sales − COGS of net units. **Net profit** is **not computable** (no opex), so it's an Abstain target.
+-- **Cancelled** headers are excluded from all metrics.
+-
+-### 3.3 Generator design
+-- Python, single seed, parameters in a versioned YAML; outputs CSV and a PostgreSQL load script; deterministic (same seed → byte-identical CSV hashes).
++**Approved business conventions (D-44/Q10.2–Q10.4):**
++- Discounts are line-level only. Retain `header_discount_amt`, fixed at zero in the MVP.
++- Refunds are attributed to the actual return date while preserving the original sale reference. Cumulative returned quantities cannot exceed sold quantities; only eligible returns restock inventory.
++- **Gross Sales** = Σ(`quantity × unit_price`). **Total Discounts** = Σ line discounts. **Total Returns** = Σ refund amounts by return date. **Net Sales** = Gross Sales − Total Discounts − Total Returns. **Revenue** is an approved alias for Net Sales.
++- **COGS** uses the product cost valid at the original sale date. Original cost is reversed in the return period only for restockable returns. Consequently, a period may contain refunds and cost reversals for sales made earlier; reports must show the applied period and never silently reattribute returns to the sale period.
++- **Gross Profit** = Net Sales − COGS. **Gross Profit Margin** = Gross Profit / Net Sales × 100 when Net Sales is positive. **Average Order Value** = Net Sales / Completed Orders when the denominator is positive.
++- **Net Profit** is unsupported because operating-expense data is unavailable. Cancelled transactions and taxes are excluded from these approved financial metrics.
++- Monetary values use PostgreSQL `NUMERIC` and Python `Decimal`; intermediate precision is preserved and currency/percentage outputs use two decimals with `ROUND_HALF_UP` (Q10.13).
++
++### 3.3 Generator design (approved under D-44/Q10.17–Q10.18)
++- A deterministic, business-aware Python generator uses NumPy, Faker and Pandas, versioned YAML configuration, pinned dependencies, fixed seeds, CSV exports and a controlled PostgreSQL loader. Every dataset release has SHA-256 hashes and a versioned manifest.
+@@ -77 +82,3 @@ calendar(date PK, is_weekend, is_holiday, holiday_name_ar, fiscal_month, fiscal_
+-- **Two evaluation snapshots:** `S1` (seed A) and `S2` (seed B, same parameters), used to check that gold SQL is robust and to detect coincidental equal results across interpretations.
++- Generate realistic seasonality, branch variation, time-dependent prices and costs, linked Sales/Inventory movements, workforce variation and deliberate linguistic ambiguity while preserving cross-workspace consistency.
++- Keep three isolated contexts: **Mutable Live DB** (seed 100), **Immutable Primary Evaluation Snapshot** (seed 42) and **Immutable Robustness Snapshot** (seed 2026). Their database snapshot identifiers must not use `S0`/`S1`/`S2`, which remain Schema Design evaluation-condition IDs.
++- Freeze and manifest the schema, generator, configuration, dependencies, catalog, reference date, snapshots and benchmark versions. Independently verify gold SQL and results on both evaluation snapshots; keep development/test isolated and never tune prompts on the held-out test set.
+@@ -101,2 +107,0 @@ reorder_thresholds(product_id FK, store_id FK, valid_from, valid_to NULL, reorde
+-purchase_orders(po_id PK, store_id FK, ordered_at, expected_at, received_at NULL, status)        -- optional
+-purchase_order_lines(po_line_id PK, po_id FK, product_id FK, qty_ordered, qty_received)           -- optional
+@@ -107 +112 @@ purchase_order_lines(po_line_id PK, po_id FK, product_id FK, qty_ordered, qty_re
+-Opening balances (as `ADJUSTMENT` with reason `OPENING`) → daily loop: receive due POs → post `SALE` movements **derived from `sales_lines`** → `RETURN_TO_STOCK` for restockable returns → transfers → occasional damage write-offs and count adjustments → trigger replenishment when on-hand < reorder point → compute snapshots. If stock is insufficient for a generated sale, the **sale is reduced or dropped before writing Sales** (single source of truth; no negative stock).
++The stock-movement ledger is the source of truth, complemented by reconciled daily snapshots. Generate opening balances, purchase receipts, sales **derived from `sales_lines`**, eligible restockable returns, paired transfers, damages and stock adjustments. If stock is insufficient, the sale is reduced or dropped before writing Sales: negative inventory and backorders are unsupported. Fixed reorder points classify quantity as **Out of Stock** (=0), **Low Stock** (>0 and ≤ reorder point) or **Normal Stock** (> reorder point). Do not generate automatic purchase orders or demand forecasts.
+@@ -133 +138,2 @@ departments(department_id PK, name_ar, name_en, parent_department_id FK NULL, st
+-job_titles(job_title_id PK, name_ar, name_en, level)
++positions(position_id PK, name_ar, name_en, level)
++work_locations(work_location_id PK, name_ar, name_en, location_type, store_id FK NULL)
+@@ -135 +141 @@ employees(employee_id PK, employee_code UNIQUE, full_name_ar /* invented */, ful
+-          department_id FK, job_title_id FK, manager_id FK NULL, hire_date, termination_date NULL,
++          department_id FK, position_id FK, work_location_id FK, manager_id FK NULL, hire_date, termination_date NULL,
+@@ -137 +143,3 @@ employees(employee_id PK, employee_code UNIQUE, full_name_ar /* invented */, ful
+-leave_types(leave_type_id PK, code {ANNUAL, SICK, CASUAL, UNPAID, MATERNITY}, name_ar, name_en, counts_working_days BOOL)
++employment_events(event_id PK, employee_id FK, event_type {HIRE, TERMINATION, PROMOTION, TRANSFER}, effective_date,
++                  from_department_id FK NULL, to_department_id FK NULL, from_position_id FK NULL, to_position_id FK NULL)
++leave_types(leave_type_id PK, code {ANNUAL, SICK, UNPAID}, name_ar, name_en, counts_working_days BOOL)
+@@ -140,0 +149,2 @@ leave_requests(leave_request_id PK, employee_id FK, leave_type_id FK, start_date
++leave_balances(employee_id FK, leave_type_id FK, calendar_year, entitlement, used, remaining,
++               PK(employee_id, leave_type_id, calendar_year))
+@@ -143 +153 @@ public_holidays(date PK, name_ar)          -- or reuse `calendar`
+-Optional, only if needed: `employment_events` (hire, transfer, termination history) and `leave_balances`.
++The exact physical schema, event payload and balance-maintenance mechanism remain SDD work; the logical entities above are mandatory.
+@@ -149 +159 @@ Optional, only if needed: `employment_events` (hire, transfer, termination histo
+-- Leave: annual, sick and casual mixes; some **overlapping** and cancelled requests; pending requests near the as-of date; requests spanning month boundaries and public holidays (natural ambiguity: "إجازات الشهر ده" — leave this month — means overlap with the month vs started in the month; calendar vs working days).
++- Leave types are annual, sick and unpaid. Request states are Pending, Approved, Rejected and Cancelled. Calendar-year entitlements use Sunday–Thursday working days, Friday–Saturday weekends and a predefined holiday calendar; no carryover or negative balance is allowed. These are synthetic company policies, not claims of Egyptian-law compliance.
+@@ -153 +163 @@ Optional, only if needed: `employment_events` (hire, transfer, termination histo
+-Active headcount (as of date) · headcount by department · new hires in period · terminations and turnover rate in period (definition frozen) · approved leave days in period (working days, overlap-prorated) · pending requests count · approval rate. **Not supported (Abstain):** salary, performance, anything payroll.
++Active Headcount · New Hires · Terminations · Average Headcount from daily active headcounts · Employee Turnover · Net Headcount Growth · Retention Rate · Average Tenure · Promotions · Internal Transfers · Workforce Distribution. Historical employment and organizational assignments are authoritative; avoid double counting, and do not count internal transfers as company-level hires or terminations. Leave metrics are Entitlement, Used Leave, Remaining Leave, Available to Request, Utilization Rate and Leave Request Counts. **Unsupported (Abstain):** payroll, salary, performance and health data.
+@@ -157,0 +168,12 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟"
++### 5.5 Cross-workspace business-rule contract (D-44)
++
++- **Inventory metrics (Q10.8):** Stock on Hand, Stock Value, Low Stock Count, Out of Stock Count, Inventory Turnover, Stock Received, Stock Transferred, Damaged Stock and Reorder Required. Stock Value uses date-valid product costs. Inventory Turnover = COGS / average daily inventory value. Transfer metrics must not double count paired movements; ratios with invalid denominators are undefined, not zero.
++- **Date context (Q10.12):** a server-controlled central date service exposes **Live Mode** (current `Africa/Cairo` date and mutable Live DB) and **Demo/Evaluation Mode** (fixed 2026-06-30 and immutable evaluation snapshots). Use the Gregorian calendar, January–December fiscal year and calendar quarters. Every result displays the applicable reference date and data coverage and never fabricates results beyond coverage.
++- **Missing data (Q10.14):** distinguish actual zero, no matching records, incomplete data, unavailable periods and undefined metrics. Never silently impute. The existing Answer/Clarify/Abstain policy remains authoritative, and server authorization still runs before any model call.
++- **Hybrid semantic catalog (Q10.15):** version-controlled entries contain metric IDs, approved formulas, bilingual names, Egyptian-Arabic aliases, dimensions, aggregation rules, units, access requirements and missing-data policies. AI interpretation feeds deterministic BIR validation; a model cannot invent a definition or silently resolve ambiguity.
++- **Live Database Management:** authorized Admin changes to the mutable Live DB must preserve the approved Sales/Inventory/HR invariants. Evaluation snapshots are immutable and inaccessible to Admin mutation paths.
++
++### 5.6 SDD refinements still required after D-44
++
++D-44 fixes the logical business rules but does not finalize table/column names, keys and constraints; cost-history and daily-average storage; order-completion identity and return/restock eligibility; transfer valuation and in-transit handling; headcount/turnover/retention edge cases; leave entitlement amounts and holiday contents; snapshot/database naming; YAML schema; loader transaction boundaries; manifest format; or the exact normalization/scoring implementation. Those physical and edge-case choices require reviewed SDD decisions and may not change the approved formulas or boundaries silently.
++
+@@ -200,2 +222,3 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟"
+-### 6.4 Transcription and annotation
+-- Transcript conventions written first: Egyptian orthography guide (e.g., "عايز", "دلوقتي"), English loanwords in Latin script *or* Arabic (choose one; recommend keeping Latin for code-switched terms and recording both forms), numbers as spoken words in the reference plus a normalized digits field.
++### 6.4 Transcription, normalization and annotation (D-44/Q10.16)
++- Preserve the original user-confirmed Arabic alongside a normalized representation. Support Egyptian Arabic, Arabic–English code-switching, English business terms and Arabic/Western digits. MSA is supported; Franco-Arabic is best-effort and outside mandatory evaluation.
++- Freeze and document the normalization and ASR-scoring conventions before evaluation. Normalization must preserve negation, meaning and ambiguity and must not automatically rewrite Egyptian Arabic into MSA.
+@@ -219 +242 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟"
+-| Clear answerable | 180 | 45.00% | ANSWER | BIR, question-specific gold SQL, result on S1 and S2 |
++| Clear answerable | 180 | 45.00% | ANSWER | BIR, question-specific gold SQL, result on the Primary and Robustness snapshots |
+@@ -235 +258 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟"
+-- **Gold SQL:** every answerable item gets its own **question-specific** gold SQL instance, because slot values such as branch, period and LIMIT differ within a template family: ≈180 for clear items plus ≥2 interpretations × 110 ambiguous items ≈ **400 instances** from ~120 parameterized templates. Each instance passes (1) an automated BIR-slot ↔ SQL-literal check, (2) review by a second person against **that exact question**, and (3) execution on S1 and S2. A stratified ≥10% sample (≥40) is also recomputed by hand. This far exceeds the university minimum of 50 manually verified queries.
++- **Gold SQL:** every answerable item gets its own **question-specific** gold SQL instance, because slot values such as branch, period and LIMIT differ within a template family: ≈180 for clear items plus ≥2 interpretations × 110 ambiguous items ≈ **400 instances** from ~120 parameterized templates. Each instance passes (1) an automated BIR-slot ↔ SQL-literal check, (2) review by a second person against **that exact question**, and (3) execution on the immutable Primary and Robustness snapshots. A stratified ≥10% sample (≥40) is also recomputed by hand. This far exceeds the university minimum of 50 manually verified queries.
+@@ -252,2 +275,2 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟"
+-     "sql": "...", "result": {"S1": "...", "S2": "..."}},
+-    {"id": "I2", "bir": {"metric": "gross_profit"}, "sql": "...", "result": {"S1": "...", "S2": "..."}}
++     "sql": "...", "result": {"primary": "...", "robustness": "..."}},
++    {"id": "I2", "bir": {"metric": "gross_profit"}, "sql": "...", "result": {"primary": "...", "robustness": "..."}}
+@@ -260 +283 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟"
+-  "interpretations_differ_on": ["S1"]
++  "interpretations_differ_on": ["primary"]
+@@ -269,2 +292,2 @@ Clear (headcount by dept), ambiguous ("مين واخد أجازات أكتر؟"
+-4. **Gold SQL**: written by a third person, executed on S1 and S2, results checked by hand on 10% of items (spreadsheet recomputation).
+-5. **Ambiguity validation**: every ambiguous item must have ≥2 interpretations that are *each* reasonable under the catalog. Record whether they differ numerically on S1/S2. Ambiguity is defined by meaning, not numbers.
++4. **Gold SQL**: written by a third person, executed on the immutable Primary and Robustness snapshots, results checked by hand on 10% of items (spreadsheet recomputation).
++5. **Ambiguity validation**: every ambiguous item must have ≥2 interpretations that are *each* reasonable under the catalog. Record whether they differ numerically on the Primary/Robustness snapshots. Ambiguity is defined by meaning, not numbers.
+@@ -344,0 +368 @@ RSchema (`hnuGraph/LLM4DBdesign`): **email the authors** for reuse permission (t
++| DS-12 | Q10.1–Q10.18: Nile Mart profile, Sales/Inventory/HR rules and metrics, date/precision/missing-data policies, semantic catalog, normalization, deterministic generation and isolated research snapshots | **Approved by the Project Team Leader, 2 Dec 2026 (D-44); design parameters and generation targets only, not existing data or measured results** |
+@@ -350,2 +374,2 @@ All approvals above are **team** decisions, not university committee approval.
+-1. **P0, before coding:** approve DS-1…DS-8; write the catalog v0 (metrics and conventions); write the consent form; send permission emails (RSchema authors; ArzEn; confirm MGB-3 official terms).
+-2. **P1:** Context A generator (Sales → Inventory ledger → HR) with invariant tests; freeze seed S1/S2 → load PostgreSQL with read-only views per workspace.
++1. **P0, before coding:** approve DS-1…DS-8 and D-44/DS-12; write the version-controlled bilingual catalog v0 (metric IDs, formulas, aliases, dimensions, aggregation rules, units, access and missing-data policies); write the consent form; send permission emails (RSchema authors; ArzEn; confirm MGB-3 official terms).
++2. **P1:** Context A generator (Sales → Inventory ledger → HR) with invariant tests; produce the seed-100 mutable Live DB plus immutable seed-42 Primary and seed-2026 Robustness evaluation snapshots → load PostgreSQL with read-only views per workspace.
+diff --git a/docs/EVALUATION_PLAN.md b/docs/EVALUATION_PLAN.md
+index 45ae3e0..3a66c82 100644
+--- a/docs/EVALUATION_PLAN.md
++++ b/docs/EVALUATION_PLAN.md
+@@ -6 +6 @@
+-> - **Part B** is an amended derivative of the registration package's evaluation notes. D-42 only resolves Q14: P3 remains an optional English-only ablation while P2 versus P4 remains the mandatory primary comparison. No evaluation method, input or metric changes.
++> - **Part B** is an amended derivative of the registration package's evaluation notes. D-42 resolves Q14: P3 remains an optional English-only ablation while P2 versus P4 remains the mandatory primary comparison. D-44 replaces the old analytics snapshot labels with the approved immutable Primary/Robustness names; it does not change the matched-comparison method, input or metric rules.
+@@ -29 +29 @@
+-| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** (≈180 Answer · 110 Clarify · 85 Abstain) + **25 security** | Dev ≈25% / test ≈75% by **template family**; two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on snapshots S1 and S2; human-reviewed English equivalent per item (evaluation-only) |
++| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** (≈180 Answer · 110 Clarify · 85 Abstain) + **25 security** | Dev ≈25% / test ≈75% by **template family**; two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on immutable Primary (seed 42) and Robustness (seed 2026) evaluation snapshots; human-reviewed English equivalent per item (evaluation-only) |
+@@ -56 +56 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
+-- **Supporting:** SQL execution accuracy on S1/S2 (does not certify intent); ASR WER, CER and entity error rate; voice-vs-text decision-change and answer-change rates; latency p50/p95; interaction count; model cost.
++- **Supporting:** SQL execution accuracy on the immutable Primary and Robustness evaluation snapshots (does not certify intent); ASR WER, CER and entity error rate; voice-vs-text decision-change and answer-change rates; latency p50/p95; interaction count; model cost.
+@@ -65 +65 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
+-1. Generator parameters, catalog, as-of date and test split are frozen and hashed before any P2/P4 test run; prompts iterate on **dev** only, with the same logged budget for P2 and P4.
++1. Freeze and hash schema, generator, versioned YAML configuration, pinned dependencies, semantic catalog, 2026-06-30 reference date, immutable seed-42 Primary and seed-2026 Robustness snapshots, benchmark versions and the test split before any P2/P4 test run. Prompts iterate on **dev** only, with the same logged budget for P2 and P4. The mutable seed-100 Live DB is isolated and never used as an evaluation snapshot.
+@@ -68,0 +69 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
++5. Independently verify gold SQL and results on both evaluation snapshots. Admin operations and Live Database Management cannot reach either snapshot. Snapshot identifiers never reuse S0/S1/S2, which remain Schema Design evaluation-condition names.
+@@ -74 +75 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
+-<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" source_sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" derivative_sha256="eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634" amendment="D-42" -->
++<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" source_sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" derivative_sha256="86804ecddf767cc56c597e8293c38e8709fc7efa374c0ce72250ed188a66f988" amendment="D-42,D-44" -->
+@@ -104 +105 @@ The TA clarified that the intended pipeline is **Egyptian-Arabic voice → speec
+-| Context | Same catalog text, authorized views, as-of date, DB snapshot (S1/S2) |
++| Context | Same catalog text, authorized views, as-of date and immutable Primary/Robustness DB snapshot |
+diff --git a/docs/README.md b/docs/README.md
+index 39e7deb..615fc7c 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -7,4 +7,4 @@ There is exactly **one canonical document per topic**. Each embeds approved text
+-| [SPECIFICATION.md](SPECIFICATION.md) | Full V3.1 specification: scope, modules M1–M12, processing order, SQL safety, Schema Design, hub, requirements, data, evaluation, technical baseline, risks, decisions. **Source of truth** | Amended derivative (D-31, D-33, D-40–D-43) |
+-| [ARCHITECTURE.md](ARCHITECTURE.md) | v6 overview; three-workspace architecture and demonstration contract; approved technical architecture; RBAC; read-only / Admin governance contract (R1–R5) | Two amended derivatives; Part A through D-43, Part B through D-43 |
+-| [DATASET_STRATEGY.md](DATASET_STRATEGY.md) | Synthetic company design, benchmark composition, recordings, annotation, schema briefs, public references (DS-1–DS-8, DS-11) | Amended derivative (D-31) |
+-| [EVALUATION_PLAN.md](EVALUATION_PLAN.md) | Part A: evaluation at a glance and approved tooling. Part B: translation pipeline, P2/P4 fairness, leakage, error separation. Normative definitions stay in SPECIFICATION.md §15 and DATASET_STRATEGY.md §6–§8 | Part B amended derivative (D-42) |
++| [SPECIFICATION.md](SPECIFICATION.md) | Full V3.1 specification: scope, modules M1–M12, processing order, SQL safety, Schema Design, hub, requirements, data, evaluation, technical baseline, risks, decisions. **Source of truth** | Amended derivative through D-44 |
++| [ARCHITECTURE.md](ARCHITECTURE.md) | v6 overview; three-workspace architecture and demonstration contract; approved technical architecture; RBAC; read-only / Admin governance contract (R1–R5) | Part A through D-44; Part B through D-43 |
++| [DATASET_STRATEGY.md](DATASET_STRATEGY.md) | Synthetic company design, approved Q10 business rules, benchmark composition, recordings, annotation, schema briefs, public references (DS-1–DS-8, DS-11–DS-12) | Amended derivative (D-31,D-44) |
++| [EVALUATION_PLAN.md](EVALUATION_PLAN.md) | Part A: evaluation at a glance and approved tooling. Part B: translation pipeline, P2/P4 fairness, leakage, error separation. Normative definitions stay in SPECIFICATION.md §15 and DATASET_STRATEGY.md §6–§8 | Part B amended derivative (D-42,D-44) |
+@@ -27,0 +28,2 @@ There is exactly **one canonical document per topic**. Each embeds approved text
++| [CHANGE_RECORD_D-44.md](CHANGE_RECORD_D-44.md) | Approved Q10.1–Q10.18 data and business rules; traceability and SRS/SDD impact | Record |
++| [CHANGE_PATCH_D-44.diff](CHANGE_PATCH_D-44.diff) | Complete replayable D-44 patch from the D-42/D-43 baseline | Exact amendment patch |
+@@ -41 +43 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-- **`BEGIN AMENDED DERIVATIVE` … `END AMENDED DERIVATIVE`**: package text changed by repository amendments. `source_sha256` is the original package hash; `derivative_sha256` is the amended block hash. D-42 and D-43 changes are recorded in [CHANGE_RECORD_D-42.md](CHANGE_RECORD_D-42.md) and [CHANGE_RECORD_D-43.md](CHANGE_RECORD_D-43.md).
++- **`BEGIN AMENDED DERIVATIVE` … `END AMENDED DERIVATIVE`**: package text changed by repository amendments. `source_sha256` is the original package hash; `derivative_sha256` is the amended block hash. D-42–D-44 changes are recorded in their decision records and exact patches.
+@@ -45,2 +47,2 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-| `docs/SPECIFICATION.md` | `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` | `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` | Amended derivative through D-43: `85429267634d4c992841fb1742b772243a33338c5522cf626fc94fa6fce8b1b3` (after D-41: `63410431633bb5db92814a6d86210d6be338cb2e24269d64c9914110c00d8e47`) |
+-| `docs/ARCHITECTURE.md` Part A | `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md` | `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a` | Amended derivative through D-43: `5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7` (after D-41: `335685caa699d4d31ca33e06a879582a43d1afbdbe4183c6a690995d625cf37e`) |
++| `docs/SPECIFICATION.md` | `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` | `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` | Amended derivative through D-44: `318466df618a5dadf5068d6d994c9fc53ce7917f2b54bdd4d400b8ad09b6099a` (after D-43: `85429267634d4c992841fb1742b772243a33338c5522cf626fc94fa6fce8b1b3`) |
++| `docs/ARCHITECTURE.md` Part A | `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md` | `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a` | Amended derivative through D-44: `63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff` (after D-43: `5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7`) |
+@@ -48,2 +50,2 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-| `docs/DATASET_STRATEGY.md` | `06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md` (+ invariants 1–7 quoted unchanged from `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md` §3.2, original SHA-256 `2a4d675acd55a8a5189279152f7f5e47bf7bdac1851c3ca7438d755b7001abec`) | `724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05` | Amended derivative (D-31): `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038` |
+-| `docs/EVALUATION_PLAN.md` Part B | `06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md` | `08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c` | Amended derivative (D-42): `eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634` |
++| `docs/DATASET_STRATEGY.md` | `06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md` (+ invariants 1–7 quoted unchanged from `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md` §3.2, original SHA-256 `2a4d675acd55a8a5189279152f7f5e47bf7bdac1851c3ca7438d755b7001abec`) | `724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05` | Amended derivative (D-31,D-44): `29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a` (after D-31: `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038`) |
++| `docs/EVALUATION_PLAN.md` Part B | `06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md` | `08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c` | Amended derivative through D-44: `86804ecddf767cc56c597e8293c38e8709fc7efa374c0ce72250ed188a66f988` (after D-42: `eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634`) |
+@@ -63 +65 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-- **Amended derivatives against the package:** apply the recorded amendments in decision order. D-42 and D-43 exact changes are in their change records. The resulting text must reproduce the current block and hash.
++- **Amended derivatives against the package:** apply the recorded amendments in decision order. D-42–D-44 exact patch artifacts reproduce their respective baselines and current hashes.
+diff --git a/docs/SPECIFICATION.md b/docs/SPECIFICATION.md
+index 1052f9d..2d73cb9 100644
+--- a/docs/SPECIFICATION.md
++++ b/docs/SPECIFICATION.md
+@@ -6 +6 @@
+-> - **This is an amended derivative, not a byte-identical copy.** Six repository amendments apply: **D-31** (23 Oct 2026), **D-33** (24 Oct 2026), **D-40** (29 Nov 2026), **D-41** (1 Dec 2026), **D-42** (2 Dec 2026, Project Team Leader: scope freeze; [CHANGE_RECORD_D-42.md](CHANGE_RECORD_D-42.md)) and **D-43** (2 Dec 2026, Project Team Leader: approved technical baseline; [CHANGE_RECORD_D-43.md](CHANGE_RECORD_D-43.md)). **Derivative SHA-256:** `85429267634d4c992841fb1742b772243a33338c5522cf626fc94fa6fce8b1b3` (after D-41: `63410431633bb5db92814a6d86210d6be338cb2e24269d64c9914110c00d8e47`).
++> - **This is an amended derivative, not a byte-identical copy.** D-44 follows D-42 and D-43 and records the Project Team Leader's approved Q10.1–Q10.18 data and business-rule decisions. Earlier amendments and their provenance remain in the decision index and change records. **Derivative SHA-256:** `318466df618a5dadf5068d6d994c9fc53ce7917f2b54bdd4d400b8ad09b6099a`.
+@@ -11 +11 @@
+-<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="85429267634d4c992841fb1742b772243a33338c5522cf626fc94fa6fce8b1b3" amendment="D-31,D-33,D-40,D-41,D-42,D-43" -->
++<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="318466df618a5dadf5068d6d994c9fc53ce7917f2b54bdd4d400b8ad09b6099a" amendment="D-31,D-33,D-40,D-41,D-42,D-43,D-44" -->
+@@ -642,0 +643,27 @@ There is **no confirmed completed project-specific dataset or collected audio**
++### 14.6 Approved data and business-rule baseline (D-44; Q10.1–Q10.18)
++
++The Project Team Leader approved the following **design parameters and generation targets** on 2 Dec 2026. They are not evidence that datasets, implementations, tests or measurements already exist.
++
++| ID | Approved rule |
++|---|---|
++| Q10.1 | Explicitly synthetic **Nile Mart**, Egyptian electronics/home-appliances retail; nine branches (Cairo 3, Giza 1, Alexandria 2, Mansoura 1, Tanta 1, Assiut 1), one central warehouse, 400 products/10 categories, in-store and online, 2024-07-01–2026-06-30, reference date 2026-06-30, target 200,000 sales lines, EGP, `Africa/Cairo`. |
++| Q10.2 | Line discounts only; retained `header_discount_amt` is zero in the MVP. |
++| Q10.3 | Refunds belong to the actual return date; retain the original sale reference; cumulative returned quantity ≤ sold quantity; restock eligible returns only. |
++| Q10.4 | Gross Sales = Σ(quantity × unit price); Total Discounts = Σ line discounts; Total Returns = Σ refunds by return date; Net Sales = Gross Sales − Discounts − Returns; Revenue aliases Net Sales. COGS uses sale-date cost and reverses original cost in the return period only for restockable returns. Gross Profit = Net Sales − COGS; margin and AOV require positive denominators. Net Profit is unsupported. Exclude cancelled transactions and taxes. Period reports disclose return-period effects. |
++| Q10.5 | Stock-movement ledger is authoritative; reconciled daily snapshots supplement it. Support opening balances, receipts, sales, restockable returns, paired transfers, damages and adjustments. |
++| Q10.6 | No negative inventory or backorders; generation and authorized Live Database Management preserve invariants. |
++| Q10.7 | Fixed product/location reorder point: Out of Stock = 0; Low Stock = positive and ≤ point; Normal = above point. No automatic POs or demand forecasting. |
++| Q10.8 | Stock on Hand/Value, Low/Out-of-Stock Count, Inventory Turnover, Received, Transferred, Damaged and Reorder Required. Date-valid costs; turnover = COGS / average daily inventory value; no transfer double counting or undefined ratios. |
++| Q10.9 | Synthetic employees, departments, positions, employment events, work locations, leave requests and balances. Events include hire, termination, promotion and transfer. No real personal data, payroll, salary, health or performance records. |
++| Q10.10 | Active Headcount, New Hires, Terminations, daily-average Headcount, Turnover, Net Growth, Retention, Average Tenure, Promotions, Internal Transfers and Workforce Distribution, using history without double counting; internal transfers are not company hires/terminations. |
++| Q10.11 | Annual/sick/unpaid leave; Pending/Approved/Rejected/Cancelled; calendar-year entitlement; Sun–Thu workweek, Fri–Sat weekend, predefined holidays; no carryover or negative balances. Synthetic policy, not Egyptian-law compliance. |
++| Q10.12 | Server-controlled Live Mode uses current Cairo date/mutable Live DB; Demo/Evaluation Mode uses 2026-06-30/immutable snapshots. Central date context, Gregorian calendar, Jan–Dec fiscal year, calendar quarters; show reference date and coverage; never fabricate outside coverage. |
++| Q10.13 | PostgreSQL `NUMERIC` and Python `Decimal`; preserve intermediate precision; two-decimal `ROUND_HALF_UP`; EGP only. |
++| Q10.14 | Distinguish zero, no rows, incomplete data, unavailable period and undefined metric; no silent imputation; preserve authorization and Answer/Clarify/Abstain. |
++| Q10.15 | Versioned hybrid semantic catalog: metric IDs, formulas, bilingual names, Egyptian-Arabic aliases, dimensions, aggregation, units, access and missing-data policy. AI interpretation plus deterministic BIR validation; no invented definitions or silent ambiguity resolution. |
++| Q10.16 | Preserve confirmed original Arabic and normalized form; Egyptian Arabic, code-switching, English terms and Arabic/Western digits; MSA supported; Franco-Arabic best-effort/outside mandatory evaluation; preserve negation/meaning/ambiguity; no automatic MSA rewrite; freeze normalization and ASR scoring. |
++| Q10.17 | Deterministic business-aware Python generator with NumPy/Faker/Pandas, versioned YAML, pinned dependencies, fixed seeds, CSV, controlled PostgreSQL loader, invariant tests, SHA-256 manifests, seasonality, branch variation, time-valid price/cost, linked movements/workforce and deliberate linguistic ambiguity. |
++| Q10.18 | Isolated mutable Live DB seed 100, immutable Primary Evaluation Snapshot seed 42 and immutable Robustness Snapshot seed 2026. Snapshot IDs must not conflict with Schema Design S0/S1/S2. Freeze schema/generator/config/dependencies/catalog/date/snapshots/benchmarks; verify gold SQL/results on both snapshots; preserve dev/test and matched P2/P4; Admin cannot modify evaluation snapshots. |
++
++**Still SDD work:** physical tables, keys and constraints; cost and daily-average storage; order/return/restock identity; transfer and in-transit valuation; metric edge cases; exact leave entitlements/holiday contents; snapshot names; YAML/manifest schemas; loader transactions; normalization/scoring implementation. These details may refine implementation but may not silently change the approved Q10 rules.
++
+@@ -921 +948 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
+-| Q10 | Final accepted business metrics and data-generation scheme | Domain review and reproducible source constraints required. |
++| Q10 | Final accepted business metrics and data-generation scheme | **Resolved 2 Dec 2026 (D-44):** Q10.1–Q10.18 are approved in §14.6. Physical schema, metric edge cases and implementation details listed there remain SDD refinements, not permission to change the approved rules. |
+@@ -1021,0 +1049 @@ References are not evidence that full source text or dataset licensing has been
++| 2026-12-02 | **Data and business rules (D-44)** | Project Team Leader approved Q10.1–Q10.18: synthetic company profile, Sales/Inventory/HR rules and metrics, date/precision/missing-data/catalog/normalization policies, deterministic generation and isolated research snapshots (§14.6) | **Approved design parameters and targets only; no dataset, implementation, test or performance result claimed** |
+diff --git a/docs/TEAM_START_HERE.md b/docs/TEAM_START_HERE.md
+index d42bdee..5359412 100644
+--- a/docs/TEAM_START_HERE.md
++++ b/docs/TEAM_START_HERE.md
+@@ -19 +19 @@ Welcome. This page is the onboarding path for the five team members and for any
+-| V3.1 scope and specification | Team-approved planning baseline through D-43; technology selections are approved but not implemented |
++| V3.1 scope and specification | Team-approved planning baseline through D-44; technology and data/business-rule selections are approved but not implemented/generated |
+@@ -23 +23 @@ Welcome. This page is the onboarding path for the five team members and for any
+-| Committee approval of the expanded scope | **Open (Q12)**; the D-40–D-43 additions are not committee-approved |
++| Committee approval of the expanded scope | **Open (Q12)**; the D-40–D-44 additions are not committee-approved |
+diff --git a/docs/CHANGE_RECORD_D-44.md b/docs/CHANGE_RECORD_D-44.md
+new file mode 100644
+index 0000000..8b5e2f0
+--- /dev/null
++++ b/docs/CHANGE_RECORD_D-44.md
+@@ -0,0 +1,64 @@
++# Change Record D-44 — Data and Business Rules
++
++| Item | Value |
++|---|---|
++| Decision ID | D-44 |
++| Date | 2 December 2026 |
++| Authorized by | Project Team Leader |
++| Parent decision | Q10 |
++| Approved mapping | Q10.1–Q10.18 exactly as recorded below |
++| Baseline | D-42/D-43 commit `9a9524e385a7622ac53b697324f7e2848f808138` |
++| Status | Approved documentation amendment; no dataset, implementation, test or result is claimed |
++| Exact replay | [CHANGE_PATCH_D-44.diff](CHANGE_PATCH_D-44.diff) |
++
++## 1. Decision mapping
++
++| ID | Approved decision |
++|---|---|
++| Q10.1 | Synthetic Nile Mart: Egyptian electronics/home-appliances retail; nine specified branches, one warehouse, 400 products/10 categories, in-store/online, 2024-07-01–2026-06-30, 2026-06-30 reference date, 200,000-line target, EGP, Africa/Cairo. |
++| Q10.2 | Line discounts only; retained header discount is zero in MVP. |
++| Q10.3 | Refund by actual return date, original-sale reference, returned quantity cap and eligible-return restocking. |
++| Q10.4 | Approved Sales formulas, Revenue alias, sale-date COGS, restockable return-period cost reversal, unsupported Net Profit and excluded cancelled/tax amounts. |
++| Q10.5 | Stock ledger authoritative; reconciled daily snapshots; approved movement types. |
++| Q10.6 | No negative inventory or backorders. |
++| Q10.7 | Fixed product/location reorder point and three stock states; no automatic POs or forecasting. |
++| Q10.8 | Approved inventory metrics, date-valid costs, daily-average-value turnover and no transfer/ratio errors. |
++| Q10.9 | Approved synthetic HR entities/history; prohibited real personal/payroll/salary/health/performance data. |
++| Q10.10 | Approved HR metrics using historical assignments, daily headcounts and no double counting. |
++| Q10.11 | Approved leave types/statuses, calendar policy, no carryover/negative balance and no Egyptian-law-compliance claim. |
++| Q10.12 | Server-controlled Live and Demo/Evaluation date modes, Cairo/Gregorian/Jan–Dec context, displayed coverage and no fabrication outside coverage. |
++| Q10.13 | PostgreSQL NUMERIC/Python Decimal, preserved precision, two-decimal ROUND_HALF_UP, EGP only. |
++| Q10.14 | Distinct zero/no rows/incomplete/unavailable/undefined outcomes; no imputation; existing authorization and decision policy preserved. |
++| Q10.15 | Versioned bilingual hybrid semantic catalog plus deterministic BIR validation; no model-invented definitions or silent ambiguity resolution. |
++| Q10.16 | Original and normalized Arabic, dialect/code-switch/digit support, MSA support, best-effort Franco-Arabic, meaning-preserving frozen normalization/scoring. |
++| Q10.17 | Deterministic Python/NumPy/Faker/Pandas/YAML generator, pinned dependencies/seeds, CSV/controlled loader, invariants, hashes/manifests and realistic linked variation. |
++| Q10.18 | Isolated seed-100 mutable Live, seed-42 immutable Primary and seed-2026 immutable Robustness contexts; distinct from S0/S1/S2; complete research freeze, dual-snapshot gold verification, dev/test and P2/P4 controls, no Admin mutation of snapshots. |
++
++## 2. Canonical synchronization
++
++- `docs/SPECIFICATION.md`: normative Q10.1–Q10.18 table, Q10 resolution, SDD remainder and D-44 change-log entry.
++- `docs/DATASET_STRATEGY.md`: fixed company parameters, Sales/Inventory/HR rules, normalization, generation, freeze contexts and DS-12.
++- `docs/ARCHITECTURE.md`: runtime date/catalog/context boundaries and immutable-snapshot isolation.
++- `docs/EVALUATION_PLAN.md`: Primary/Robustness names, seeds, freeze and gold verification; no change to Q08 counts.
++- `PROJECT_STATUS.md`, `PROJECT_EVOLUTION.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/TEAM_START_HERE.md` and `docs/README.md`: status, baseline, provenance and indexes.
++
++## 3. Preserved boundaries
++
++- FR-01 through FR-24 are unchanged.
++- The frozen Abstract and approved v6 diagram are unchanged.
++- D-41 read-only Ask Data, credential isolation, deterministic Admin SQL compilation, parameterized values, preview/confirmation binding, backup, rollback and audit remain.
++- D-42 MVP/deferred boundaries and D-43 technology selections remain.
++- Q08 counts remain targets and are not changed by D-44.
++- No data-generation, implementation, testing or measured performance is claimed.
++
++## 4. SRS synchronization
++
++Synchronize Chapter 3 data definitions and external-interface constraints; Sales, Inventory and HR functional requirements; date and precision rules; missing-data outcomes; normalization; semantic-catalog requirements; Live/Evaluation isolation; and acceptance criteria for invariants and immutable snapshots. Preserve existing requirement IDs; add traceability to D-44 rather than renumbering.
++
++## 5. SDD synchronization and remaining refinements
++
++The SDD must define physical tables/keys/constraints and indexes; cost history and daily-average storage; completed-order identity; return/restock eligibility; transfer and in-transit valuation; HR metric edge cases; leave entitlement amounts and holiday contents; centralized date-context interfaces; database/snapshot identifiers; YAML and manifest schemas; loader transaction boundaries; normalization/ASR scoring algorithms; and invariant-test implementation. These refinements cannot silently alter the approved formulas or boundaries.
++
++## 6. Exact amendment reproducibility
++
++`CHANGE_PATCH_D-44.diff` contains the complete replayable zero-context amendment from commit `9a9524e385a7622ac53b697324f7e2848f808138`. The patch excludes itself and the review-only package to avoid recursion. Apply it with `git apply --unidiff-zero docs/CHANGE_PATCH_D-44.diff`; this must reproduce every planned D-44 commit file exactly.

@@ -1,6 +1,6 @@
 # V3.1 Architecture and Governance Contract — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository note (updated 2 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline while preserving all D-41 security boundaries. See [CHANGE_RECORD_D-42.md](CHANGE_RECORD_D-42.md) and [CHANGE_RECORD_D-43.md](CHANGE_RECORD_D-43.md).
+> **Repository note (updated 2 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
 >
 > - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7` (after D-41: `335685caa699d4d31ca33e06a879582a43d1afbdbe4183c6a690995d625cf37e`).
 > - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722` (after D-41: `5f1d32b849289d10e4c19e8453b92d8b47b587f2d667ca343963d5ce30fe6df5`).
@@ -17,7 +17,7 @@
 
 ## Part A — System architecture and demonstration contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7" amendment="D-31,D-40,D-41,D-42,D-43" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff" amendment="D-31,D-40,D-41,D-42,D-43,D-44" -->
 # V3.1 System Architecture and Demonstration Contract
 
 **State:** planned/approved by team as the target architecture; **not implemented**.
@@ -74,11 +74,14 @@ These are approved design selections, not evidence of installed dependencies, im
 
 ## Data readiness requirements
 
-- Generate one fictional company with 3 clearly documented departments. Sales and Inventory relationships should be coherent, not automatically assume matching sales and stock without tested rules.
+- Generate the explicitly synthetic **Nile Mart** company under D-44: nine retail branches, one central warehouse, 400 products/10 categories, 2024-07-01–2026-06-30 coverage, 2026-06-30 evaluation reference date, 200,000-sales-line target, EGP and `Africa/Cairo`. These are approved parameters and targets, not existing-data statistics.
+- The stock ledger is authoritative and daily snapshots reconcile to it. Generation and authorized mutable-Live-DB Admin operations preserve no-negative-stock, returns, paired-transfer and date-valid-cost invariants. There are no backorders, automatic purchase orders or demand forecasting.
+- A central date-context service selects Live Mode (current Cairo date/mutable DB) or Demo/Evaluation Mode (fixed 2026-06-30/immutable snapshots). Every result exposes the reference date and coverage.
+- The versioned hybrid semantic catalog owns metric IDs, approved formulas, bilingual names and Egyptian-Arabic aliases, dimensions, aggregation, units, access and missing-data policies. Model interpretation cannot override deterministic BIR validation.
+- Three isolated contexts use distinct identifiers: mutable Live DB seed 100, immutable Primary Evaluation Snapshot seed 42 and immutable Robustness Snapshot seed 2026. They must not be named S0/S1/S2, which are Schema Design evaluation conditions. Admin mutation credentials cannot reach evaluation snapshots.
 - Keep UCI Online Retail II, if used, in a separate evidence/experiment track; do not misrepresent it as fictional-company stock/HR data.
-- Catalog versioning distinguishes approved metric definitions and aliases in all three workspaces.
-- HR uses **synthetic-only data**, no real staff/personnel records, and limited fields.
-- Evaluations on specific queries require a frozen seed and DB snapshot.
+- HR uses **synthetic-only** employees, departments, positions, events, work locations, leave requests and balances; never real staff/personnel records, salary/payroll, health or performance data.
+- Evaluations freeze the schema, generator, YAML configuration, dependencies, catalog, date context, snapshots and benchmark versions. P2/P4 stay matched, and gold SQL/results are independently verified on both evaluation snapshots.
 
 ## Diagram requirements
 
