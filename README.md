@@ -2,16 +2,16 @@
 
 **Misr International University (MIU) · Software Engineering graduation project · V3.1 team-approved planning baseline**
 
-| Item | Status (1 December 2026) |
+| Item | Status (2 December 2026) |
 |---|---|
 | Official title: *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* | **TA approved** (D-33, recorded 24 Oct 2026; replaces *Voice-to-SQL in Egyptian Arabic*, D-29) |
 | Abstract | **Student-confirmed final** |
 | Six registration form fields | **Finalized** |
 | University registration form | **SUBMITTED** (25 Oct 2026) **and ACCEPTED** (Project Team Leader) |
-| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40/D-41 additions are not committee-approved |
-| Implementation | **Full system NOT STARTED**; the minimal 10% PoC was submitted for the Proposal Discussion |
-| Custom datasets and recordings | **PLANNED, not collected** (dataset generation NOT STARTED) |
-| Evaluation | **NOT STARTED** (no results exist) |
+| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-43 additions are not committee-approved |
+| Implementation | **10% PoC submitted; completed full system not independently verified.** D-43 selects the full-system stack and does not establish the historical PoC stack |
+| Full-system datasets and recordings | Completed artifacts have **not been independently verified**; planned targets remain in the canonical documents |
+| Evaluation | Completed project evaluation results have **not been independently verified** |
 | Proposal phase (Sprint 0, Jira `CQP`) | **COMPLETED**: Proposal Document, 15-slide Presentation and 10% PoC submitted; Proposal Discussion passed ([docs/SPRINT_0.md](docs/SPRINT_0.md), history) |
 | Current phase | **SRS & SDD, in progress** |
 
@@ -21,7 +21,7 @@ Details and approvals: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 **New team member or AI agent? Read [docs/TEAM_START_HERE.md](docs/TEAM_START_HERE.md) first.**
 
-- **Current phase:** SRS & SDD: prepare, review and finalize the SRS & SDD from the canonical specification ([docs/SPECIFICATION.md](docs/SPECIFICATION.md), including D-41).
+- **Current phase:** SRS & SDD: prepare, review and finalize the SRS & SDD from the canonical specification ([docs/SPECIFICATION.md](docs/SPECIFICATION.md), including D-42 and D-43).
 - **Proposal phase deliverables (completed):** (1) the Proposal Document, an IEEE-style Systematic Literature Review with RQ1–RQ5 and a Proposed Solution ([docs/proposal/](docs/proposal/README.md)); (2) a mandatory **15-slide English** presentation ([docs/presentation/](docs/presentation/README.md)); (3) a minimal working **10% implementation / Proof of Concept** ([docs/poc/POC_KICKOFF.md](docs/poc/POC_KICKOFF.md)). All three were submitted and the Proposal Discussion was passed; these pages are kept as the record of that phase.
 - **Proposal-phase tasks (history):** the private Jira project `CQP`, Workstream `CQP-1`. Each issue names the part of the university template it produces and gives the steps and when it is done; no issue contains a ready-made AI prompt. Task map and owners: [docs/SPRINT_0.md](docs/SPRINT_0.md).
 - **Workflow:** feature branch → draft pull request → independent human review → merge only with the owner's explicit authorization ([CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -67,9 +67,10 @@ One **AI Central Hub** for a single, explicitly **synthetic** demonstration comp
 - **AI Schema Design with Admin approval:** a developer submits incomplete requirements and receives proposed tables, attributes, keys, relationships, assumptions and open questions. An Admin approves, revises or rejects versioned drafts. **Approval publishes metadata only and never executes DDL**; any database setup is a separate, operator-controlled step in an isolated demo environment.
 - **Admin Live Database Management (D-40, D-41):** a separate Admin-only mode. The Admin sees how the live demo-company database is built (tables, relations, ERD) and its records, describes a structural change or a record change (insert, update, delete), and the AI proposes it with a before/after diff or a record-level preview and the exact SQL; it runs only after the Admin confirms, with a backup first and a second confirmation for destructive changes. Ask Data stays read-only for everyone, including the Admin.
 - **Suggested clarification, guided abstention and refinement (D-40):** an ambiguous request gets a suggested completed question to confirm or correct; an Abstain never ends the conversation, it explains what is missing and offers a suggestion or a question; a delivered answer can be refined (for example, net sales instead of revenue) without starting over.
-- **Chat hub and personal archive (D-40):** a chat-style interface where each user keeps his conversations and saves the reports he wants, with versions, retrieval and a sidebar. Report templates are optional.
-- **Hybrid storage (D-40):** PostgreSQL for department business data; a non-relational document store for the archive, schema-design artifacts and audit logs.
+- **Chat hub and personal archive (D-40, D-42):** a chat-style interface where each user keeps his conversations and saves the reports he wants, with versions, retrieval and a sidebar. Reusable report templates are deferred beyond the MVP.
+- **Hybrid storage (D-40, D-43):** PostgreSQL for department business data; MongoDB Community Edition for control-plane documents.
 - Authentication, server-side department authorization and audit logging, with three authorization levels (D-40): **User** (chat and own reports), **Designer** (plus Schema Design; proposes, never approves, publishes or runs live changes) and **Admin** (everything, including direct design editing and Live Database Management of structure and records).
+- **Approved technical baseline (D-43; not implementation evidence):** Python/FastAPI/Pydantic backend; React/TypeScript/Vite frontend; PostgreSQL and MongoDB Community Edition; the approved AI, visualization, test, API and local Docker Compose selections in [SPECIFICATION.md §17](docs/SPECIFICATION.md#17-approved-technical-implementation-baseline--selected-not-implemented-d-43). Final evaluation LLM version and detailed SDD decisions remain open.
 
 **Excluded from the MVP:** complete ERP, HR or payroll systems; automatic production DDL; autonomous application generation; real personal data; multi-company deployment; live ERP/POS connectors; training or fine-tuning foundation models.
 
@@ -111,6 +112,8 @@ Egyptian-Arabic voice or text
 | [docs/CHANGE_RECORD_D-37.md](docs/CHANGE_RECORD_D-37.md) | D-37 registration-form submission confirmed; proposal Sprint 0 planning in the old Jira `SCRUM` project (superseded by D-38) and `docs/proposal/` |
 | [docs/CHANGE_RECORD_D-38.md](docs/CHANGE_RECORD_D-38.md) | D-38 repository aligned with the current Jira `CQP` Sprint 0 and the three Proposal Discussion deliverables; team onboarding |
 | [docs/CHANGE_RECORD_D-39.md](docs/CHANGE_RECORD_D-39.md) | D-39 Jira `CQP` tasks aligned with the university template, AI prompts removed from Jira, repository guides aligned |
+| [docs/CHANGE_RECORD_D-42.md](docs/CHANGE_RECORD_D-42.md) | D-42 scope freeze: Q06, Q07, Q14, Q18 and Q19 resolved; requirement IDs preserved |
+| [docs/CHANGE_RECORD_D-43.md](docs/CHANGE_RECORD_D-43.md) | D-43 approved technical selections Q09.1–Q09.13 and Q17; no implementation claim |
 | [docs/proposal/](docs/proposal/README.md) | Deliverable 1, Proposal Document: requirements, research questions, document workflow, SLR protocol draft, optional gap-to-solution template, CSV templates |
 | [docs/presentation/](docs/presentation/README.md) | Deliverable 2, Presentation: the 15 prescribed slides and their owners |
 | [docs/poc/](docs/poc/POC_KICKOFF.md) | Deliverable 3, Proof of Concept: proposed scope, scenarios, component owners, draft interface contract (not implemented) |

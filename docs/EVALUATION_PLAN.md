@@ -3,9 +3,9 @@
 > **Repository note (staging, 23 Oct 2026).** This file has two parts.
 >
 > - **Part A — Evaluation at a glance** is a navigation summary written for this repository. It adds **no new decisions**: every count and definition is taken from the documents it cites, and **those documents win** if anything here ever disagrees.
-> - **Part B** is the registration package's evaluation notes on the translation pipeline, P2/P4 fairness and error separation, copied byte-for-byte between `BEGIN VERBATIM` / `END VERBATIM` markers.
+> - **Part B** is an amended derivative of the registration package's evaluation notes. D-42 only resolves Q14: P3 remains an optional English-only ablation while P2 versus P4 remains the mandatory primary comparison. No evaluation method, input or metric changes.
 >
-> **Normative definitions** live in [SPECIFICATION.md](SPECIFICATION.md) §15.1–§15.5 and [DATASET_STRATEGY.md](DATASET_STRATEGY.md) §6–§8. **Nothing has been run, collected or measured.** All counts are planned targets. Numeric pass/fail thresholds from V2 are not approved for V3.1 (SPECIFICATION.md §15.2, last paragraph).
+> **Normative definitions** live in [SPECIFICATION.md](SPECIFICATION.md) §15.1–§15.5 and [DATASET_STRATEGY.md](DATASET_STRATEGY.md) §6–§8. Completed project-specific datasets, recording sets and evaluation results have **not been independently verified**. All listed counts remain planned targets unless separately evidenced. Numeric pass/fail thresholds from V2 are not approved for V3.1 (SPECIFICATION.md §15.2, last paragraph).
 
 ## Part A — Evaluation at a glance
 
@@ -41,10 +41,14 @@
 | P0 | `q_ar` + cached `q_en` + schema → LLM SQL directly (weak transparency baseline) |
 | P1 | P0 + full sanctioned glossary, aliases, time policy and schema context |
 | **P2** | P1 + explicit clarify/abstain instructions, same one-turn limit — **strong primary baseline** |
-| P3 | *Optional, redefined 23 Oct 2026, team confirmation pending (Q14):* P2 given only `q_en` |
+| P3 | *Optional, redefined 23 Oct 2026 and approved under D-42:* P2 given only `q_en`; it does not replace the mandatory P2-versus-P4 primary comparison |
 | **P4** | Arabic-anchored BIR/resolvers + deterministic policy + English-to-SQL from `q_en` and resolved BIR + BIR↔SQL consistency guard — **proposed method** |
 
 **Matched inputs:** every pipeline receives byte-identical frozen inputs: the same confirmed Arabic text (or the same frozen ASR transcript), the same cached translation, catalog, views, as-of date, snapshot, LLM and settings, clarification budget and simulated user. The authorization gate and SQL guard are shared infrastructure credited to neither method.
+
+For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact model version and relevant configuration for both pipelines; never switch providers within that comparison. Final model/version selection and free-tier availability remain unverified until the pilot is reviewed.
+
+**Approved evaluation tooling (D-43; not implementation evidence):** Pytest, HTTPX, Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook. The final research-evaluation LLM model/version remains subject to pilot benchmarking and free-tier availability; every run must record the exact provider, model, version and configuration.
 
 ### A.4 Metrics (definitions: SPEC §15.2 and DATA §7.4)
 
@@ -67,7 +71,7 @@
 
 ## Part B — Evaluation notes: translation pipeline, P2/P4 fairness and error separation
 
-<!-- BEGIN VERBATIM source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" -->
+<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" source_sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" derivative_sha256="eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634" amendment="D-42" -->
 # V3.1 Evaluation Notes — Translation Pipeline, P2/P4 Fairness and Error Separation
 
 **Date:** 23 October 2026 · **Status:** evaluation **plan** synchronized with the TA-clarified pipeline; nothing has been run, collected or measured. The normative definitions stay in spec §15.1–§15.2 and dataset strategy §7.4–§7.6. This note explains them in one place and does not override them.
@@ -105,7 +109,7 @@ The TA clarified that the intended pipeline is **Egyptian-Arabic voice → speec
 **Method-specific (what is being tested):** P4's Arabic-anchored BIR, deterministic resolvers and policy, and the BIR↔SQL consistency guard. P2 is a single strong LLM prompt that sees **both** `q_ar` and `q_en`, the full glossary and explicit clarify/abstain instructions.
 
 **Optional ablations (do not replace the primary comparison):**
-- **P3 (redefined; team confirmation pending, spec Q14):** P2 given only `q_en`. It measures how much ambiguity handling degrades when the Arabic original is discarded.
+- **P3 (redefined; approved as optional under D-42, spec Q14):** P2 given only `q_en`. It measures how much ambiguity handling degrades when the Arabic original is discarded and does not replace the mandatory P2-versus-P4 primary comparison.
 - **Oracle translation:** P2/P4 given the human-reviewed English reference instead of `q_en`. This is an upper-bound diagnostic only.
 - **ASR oracle:** the voice condition with manual transcripts. It separates ASR from downstream errors (this was already implied by the voice-vs-text delta).
 
@@ -146,7 +150,7 @@ The counts (375 semantic + 25 security Sales items; Inventory and HR ≈60 typed
 
 ## 8. Open items
 
-- Q14: confirm the P3 redefinition (optional).
+- Q14: **resolved under D-42**; P3 is an optional English-only translation ablation, and P2 versus P4 remains the mandatory primary comparison.
 - Choice of translation model or prompt is made on dev data during implementation (not now).
 - No public Egyptian-Arabic→English business-question corpus was verified; ArzEn access remains unverified and is not required.
-<!-- END VERBATIM source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" -->
+<!-- END AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" -->
