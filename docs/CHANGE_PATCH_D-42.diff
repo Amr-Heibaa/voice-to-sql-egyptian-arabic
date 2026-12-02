@@ -1,0 +1,261 @@
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 11c9c83..ff2623c 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -1,8 +1,8 @@
+ # V3.1 Architecture and Governance Contract — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
+ 
+-> **Repository note (23 Oct 2026; updated 29 Nov 2026).** This file joins two current architecture documents from the final registration package. Both are **D-31 amended derivatives** (references and one misleading table heading changed; no architecture decision changed; see [CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)), further amended by **D-40** (29 Nov 2026), which adds a chat-style hub with three authorization levels and personal saved reports, Admin direct editing of schema designs, an Admin-only Live Database Management mode, suggested clarification, guided abstention, refinement and hybrid storage. **D-41** (1 Dec 2026) extends Live Database Management to business records (DML), keeps the Designer proposal-only and keeps Ask Data read-only for every level ([CHANGE_RECORD_D-41.md](CHANGE_RECORD_D-41.md)). The original Schema Design workflow is kept. The D-40 before/after text is the D-40 commit diff.
++> **Repository note (updated 2 Dec 2026).** D-42 freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. See [CHANGE_RECORD_D-42.md](CHANGE_RECORD_D-42.md). Earlier D-31, D-40 and D-41 provenance is preserved.
+ >
+-> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `335685caa699d4d31ca33e06a879582a43d1afbdbe4183c6a690995d625cf37e` (after D-31 and D-40: `df6d038a1c9306059c61b7c738848953bcb393b6ddda9388407e6032aa030a79`; after D-31 only: `b7e3d2ca37670a5121e7f5635619f3628f2426a60f875b3d596b9fa73678aba8`).
++> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `25c0440098e192af4a5bcabcfebecc63f1e3e6fbefe871dcafc2d0d862260468` (after D-41: `335685caa699d4d31ca33e06a879582a43d1afbdbe4183c6a690995d625cf37e`).
+ > - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `5f1d32b849289d10e4c19e8453b92d8b47b587f2d667ca343963d5ce30fe6df5` (after D-31 and D-40: `91395cb22bc7ade639c50c74f23dce90d1fd7d97e6d574fd773a46cee925c952`; after D-31 only: `aacf664ed7eb2af4d1adb6d4c544e707e0a997f70c291fd6b8b2c71ad6745c9d`).
+ >
+ > The normative processing order is [SPECIFICATION.md §8.1](SPECIFICATION.md); the conceptual architecture is SPECIFICATION.md §7.
+@@ -17,7 +17,7 @@
+ 
+ ## Part A — System architecture and demonstration contract
+ 
+-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="335685caa699d4d31ca33e06a879582a43d1afbdbe4183c6a690995d625cf37e" amendment="D-31,D-40,D-41" -->
++<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="25c0440098e192af4a5bcabcfebecc63f1e3e6fbefe871dcafc2d0d862260468" amendment="D-31,D-40,D-41,D-42" -->
+ # V3.1 System Architecture and Demonstration Contract
+ 
+ **State:** planned/approved by team as the target architecture; **not implemented**.
+@@ -34,11 +34,11 @@
+ 
+ **Analytics (TA-clarified pipeline, synchronized 23 Oct 2026; normative order in spec §8.1):** Authenticated user -> server resolves authorized workspace and permissions -> Voice/Text -> pretrained ASR -> editable, user-confirmed **Arabic transcript** (authoritative, retained throughout) -> **BIR + ambiguity detection on the original Arabic** with the workspace semantic catalog -> **Answer / Clarify / Abstain** (Clarify and Abstain execute no SQL). In parallel, Arabic transcript -> ambiguity-preserving **Arabic-to-English translation** (derived; an audit logs any collapsed ambiguity, e.g. "كسبان" -> "most profitable", and never changes the decision). After **Answer** only: English question + resolved BIR -> **English-to-SQL** -> AST / allowlist / department authorization / BIR↔SQL consistency guards -> SELECT via read-only role -> DB-grounded result/chart/trace. All models are pretrained; no mandatory fine-tuning.
+ 
+-**Schema Design:** Authorized designer -> incomplete natural-language application description -> SRR and explicit/inferred/unknown requirements -> proposed tables/columns/PK/FK/relationships + ERD -> validators -> human Admin approve/revise/reject -> versioned design artifact/registry. **Approval is not SQL DDL execution.**
++**Schema Design:** Authorized designer -> incomplete **typed** natural-language application description -> SRR and explicit/inferred/unknown requirements -> proposed tables/columns/PK/FK/relationships + ERD -> validators -> human Admin approve/revise/reject -> versioned design artifact/registry. Schema Design voice input is deferred beyond the MVP (D-42); Ask Data voice and text remain mandatory. **Approval is not SQL DDL execution.**
+ 
+ **Suggested clarification and refinement (D-40):** Clarify proposes a completed question for the user to confirm or correct; after an Answer, the user can refine the result (metric, filter, period, chart) as a linked request that re-runs the policy and guards (spec §8.1, §8.6). An Abstain always explains what is missing and offers a suggestion or a question (guided abstention); nothing runs until the user chooses.
+ 
+-**Chat hub, personal archive and hybrid storage (D-40):** the hub is chat-style for every level; each user's conversations and the reports he saves (with versions) are stored in a non-relational document store and listed in a sidebar; department business data stays in PostgreSQL behind the read-only guards (spec §7.1, §12.4).
++**Chat hub, personal archive and hybrid storage (D-40, D-42):** the hub is chat-style for every level; each user's conversations and the reports he saves (with versions) are stored in a non-relational document store and listed in a sidebar; department business data stays in PostgreSQL behind the read-only guards (spec §7.1, §12.4). Reusable report templates are deferred beyond the MVP.
+ 
+ **Admin Live Database Management (D-40, D-41):** a separate Admin-only mode, not part of Schema Design. The Admin sees how the live demo-company database is built (tables, relations, ERD) and its records, describes a structural change or a record change (insert, update, delete), receives an AI-proposed structured change that the system compiles into SQL (record values as parameters) and checks, reviews the before/after diff or record-level preview, and confirms that exact operation; a backup is taken first, destructive changes need a second confirmation, and the change runs in one audited transaction with rollback (spec §11.6). Ask Data stays read-only for every level, including the Admin; dataset imports stay with the operator's controlled loader.
+ 
+@@ -59,7 +59,7 @@
+ 
+ Roles can be combined by explicit backend authorization, but no user is allowed to choose a new role by merely switching a UI card.
+ 
+-**D-40 authorization levels:** **User** = `sales_analyst`, `inventory_analyst`, `hr_analyst` (chat, own history and saved reports; no Schema Design); **Designer** = `designer` (everything a User has, plus Schema Design; the team's interpretation of the intermediate technical role suggested by the company representative, helping with Business Owner requirements through the existing capabilities; approval, publishing and live DDL or DML stay outside it, D-41); **Admin** = `admin` (everything, including every user's saved items, direct editing of any schema design through the AI, and **Live Database Management** of structure and records, `db.manage`, spec §11.6, D-41). Each level includes the level below. `operator` stays a separate human duty, not a fourth level. A Business Owner is a business persona, not a role (D-41).
++**D-40 authorization levels:** **User** = `sales_analyst`, `inventory_analyst`, `hr_analyst` (chat, own history and saved reports; no Schema Design); **Designer** = `designer` (everything a User has, plus Schema Design; approval, publishing, live DDL, live DML and Live Database Management stay outside it). D-42 confirms this proposal-only boundary as an internal team decision and does not claim company-representative confirmation. **Admin** = `admin` (everything, including every user's saved items, direct editing of any schema design through the AI, and **Live Database Management** of structure and records, `db.manage`, spec §11.6, D-41). Each level includes the level below. `operator` stays a separate human duty, not a fourth level. A Business Owner is a business persona, not a role (D-41).
+ 
+ ## Data readiness requirements
+ 
+diff --git a/docs/EVALUATION_PLAN.md b/docs/EVALUATION_PLAN.md
+index e05d20f..c22ac2e 100644
+--- a/docs/EVALUATION_PLAN.md
++++ b/docs/EVALUATION_PLAN.md
+@@ -3,7 +3,7 @@
+ > **Repository note (staging, 23 Oct 2026).** This file has two parts.
+ >
+ > - **Part A — Evaluation at a glance** is a navigation summary written for this repository. It adds **no new decisions**: every count and definition is taken from the documents it cites, and **those documents win** if anything here ever disagrees.
+-> - **Part B** is the registration package's evaluation notes on the translation pipeline, P2/P4 fairness and error separation, copied byte-for-byte between `BEGIN VERBATIM` / `END VERBATIM` markers.
++> - **Part B** is an amended derivative of the registration package's evaluation notes. D-42 only resolves Q14: P3 remains an optional English-only ablation while P2 versus P4 remains the mandatory primary comparison. No evaluation method, input or metric changes.
+ >
+ > **Normative definitions** live in [SPECIFICATION.md](SPECIFICATION.md) §15.1–§15.5 and [DATASET_STRATEGY.md](DATASET_STRATEGY.md) §6–§8. **Nothing has been run, collected or measured.** All counts are planned targets. Numeric pass/fail thresholds from V2 are not approved for V3.1 (SPECIFICATION.md §15.2, last paragraph).
+ 
+@@ -41,7 +41,7 @@
+ | P0 | `q_ar` + cached `q_en` + schema → LLM SQL directly (weak transparency baseline) |
+ | P1 | P0 + full sanctioned glossary, aliases, time policy and schema context |
+ | **P2** | P1 + explicit clarify/abstain instructions, same one-turn limit — **strong primary baseline** |
+-| P3 | *Optional, redefined 23 Oct 2026, team confirmation pending (Q14):* P2 given only `q_en` |
++| P3 | *Optional, redefined 23 Oct 2026 and approved under D-42:* P2 given only `q_en`; it does not replace the mandatory P2-versus-P4 primary comparison |
+ | **P4** | Arabic-anchored BIR/resolvers + deterministic policy + English-to-SQL from `q_en` and resolved BIR + BIR↔SQL consistency guard — **proposed method** |
+ 
+ **Matched inputs:** every pipeline receives byte-identical frozen inputs: the same confirmed Arabic text (or the same frozen ASR transcript), the same cached translation, catalog, views, as-of date, snapshot, LLM and settings, clarification budget and simulated user. The authorization gate and SQL guard are shared infrastructure credited to neither method.
+@@ -67,7 +67,7 @@
+ 
+ ## Part B — Evaluation notes: translation pipeline, P2/P4 fairness and error separation
+ 
+-<!-- BEGIN VERBATIM source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" -->
++<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" source_sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" derivative_sha256="eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634" amendment="D-42" -->
+ # V3.1 Evaluation Notes — Translation Pipeline, P2/P4 Fairness and Error Separation
+ 
+ **Date:** 23 October 2026 · **Status:** evaluation **plan** synchronized with the TA-clarified pipeline; nothing has been run, collected or measured. The normative definitions stay in spec §15.1–§15.2 and dataset strategy §7.4–§7.6. This note explains them in one place and does not override them.
+@@ -105,7 +105,7 @@ The TA clarified that the intended pipeline is **Egyptian-Arabic voice → speec
+ **Method-specific (what is being tested):** P4's Arabic-anchored BIR, deterministic resolvers and policy, and the BIR↔SQL consistency guard. P2 is a single strong LLM prompt that sees **both** `q_ar` and `q_en`, the full glossary and explicit clarify/abstain instructions.
+ 
+ **Optional ablations (do not replace the primary comparison):**
+-- **P3 (redefined; team confirmation pending, spec Q14):** P2 given only `q_en`. It measures how much ambiguity handling degrades when the Arabic original is discarded.
++- **P3 (redefined; approved as optional under D-42, spec Q14):** P2 given only `q_en`. It measures how much ambiguity handling degrades when the Arabic original is discarded and does not replace the mandatory P2-versus-P4 primary comparison.
+ - **Oracle translation:** P2/P4 given the human-reviewed English reference instead of `q_en`. This is an upper-bound diagnostic only.
+ - **ASR oracle:** the voice condition with manual transcripts. It separates ASR from downstream errors (this was already implied by the voice-vs-text delta).
+ 
+@@ -146,7 +146,7 @@ The counts (375 semantic + 25 security Sales items; Inventory and HR ≈60 typed
+ 
+ ## 8. Open items
+ 
+-- Q14: confirm the P3 redefinition (optional).
++- Q14: **resolved under D-42**; P3 is an optional English-only translation ablation, and P2 versus P4 remains the mandatory primary comparison.
+ - Choice of translation model or prompt is made on dev data during implementation (not now).
+ - No public Egyptian-Arabic→English business-question corpus was verified; ArzEn access remains unverified and is not required.
+-<!-- END VERBATIM source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" -->
++<!-- END AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" -->
+diff --git a/docs/SPECIFICATION.md b/docs/SPECIFICATION.md
+index d5c1553..6db69b0 100644
+--- a/docs/SPECIFICATION.md
++++ b/docs/SPECIFICATION.md
+@@ -3,12 +3,12 @@
+ > **Repository note (updated 24 Oct 2026).** The block between the `BEGIN AMENDED DERIVATIVE` and `END AMENDED DERIVATIVE` markers is the **team-approved V3.1 specification**, the project's **canonical source of truth**.
+ >
+ > - **Source:** `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` in `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip`. **Original source SHA-256:** `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` (kept for provenance).
+-> - **This is an amended derivative, not a byte-identical copy.** Four repository amendments apply: **D-31** (23 Oct 2026) changed only references and stale status wording ([CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md)); **D-33** (24 Oct 2026) recorded the TA-approved official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* ([CHANGE_RECORD_D-33.md](CHANGE_RECORD_D-33.md)); **D-40** (29 Nov 2026) added the feedback from the first academic discussion and a company representative to the scope (a chat-style hub with three authorization levels and personal saved reports, Admin direct editing of schema designs, an Admin-only Live Database Management mode, suggested clarification, guided abstention, post-answer refinement and hybrid storage), keeping the original Schema Design workflow; its before/after text is the D-40 commit diff; **D-41** (1 Dec 2026, Project Team Leader) extended Admin Live Database Management from structure (DDL) to business records (DML), clarified the Designer as the proposal-only intermediate technical role and confirmed that saving a personal report is the user's own acceptance ([CHANGE_RECORD_D-41.md](CHANGE_RECORD_D-41.md)). **Derivative SHA-256:** `63410431633bb5db92814a6d86210d6be338cb2e24269d64c9914110c00d8e47` (after D-31, D-33 and D-40: `26cadb9455d10c623406fa1bf55fff8c4df1ae4435194547b96212c77920989b`; after D-31 and D-33 only: `ce28cdbff729b1d38bb69ce296efc572f492d406368ed8a507cd666ccc48a1f0`).
+-> - Scope, design, architecture decisions, datasets, the evaluation methodology, the Abstract and the v6 diagram are unchanged by D-31 and D-33. D-40 changes scope and design as listed above; the Abstract, the datasets and the v6 diagram stay unchanged. Earlier titles appear only as dated history. D-41 changes only the permission boundaries listed above; the Abstract, datasets, evaluation and the v6 diagram stay unchanged.
++> - **This is an amended derivative, not a byte-identical copy.** Five repository amendments apply through **D-42** (2 Dec 2026, Project Team Leader: scope freeze; [CHANGE_RECORD_D-42.md](CHANGE_RECORD_D-42.md)). **Derivative SHA-256:** `6eb71481dffabd13d272208a232c920c8fe3c3957a7c049f92ffbd4ce00764a4` (after D-41: `63410431633bb5db92814a6d86210d6be338cb2e24269d64c9914110c00d8e47`).
++> - D-42 does not change the frozen Abstract, datasets, approved v6 diagram, requirement IDs, research methodology or D-41 security boundaries. It changes only the named MVP/deferred boundaries and decision status.
+ > - Status statements inside the block are dated 22–24 Oct 2026; the live status is [PROJECT_STATUS.md](../PROJECT_STATUS.md). Paths written as `docs/…`, `assets/…`, `README.md`, `PROJECT_STATUS.md`, `PROJECT_EVOLUTION.md` or `AGENTS.md` are repository paths; any `0x_…` path is explicitly labelled as part of the registration package and is not in this repository.
+ > - Do **not** edit the block casually; follow the change protocol in [AGENTS.md](../AGENTS.md#5-change-protocol).
+ 
+-<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="63410431633bb5db92814a6d86210d6be338cb2e24269d64c9914110c00d8e47" amendment="D-31,D-33,D-40,D-41" -->
++<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="6eb71481dffabd13d272208a232c920c8fe3c3957a7c049f92ffbd4ce00764a4" amendment="D-31,D-33,D-40,D-41,D-42" -->
+ # MIU Graduation Project — V3.1 Team-Approved Scope Specification and AI Agent Handover
+ 
+ **Working project name:** Voice-to-SQL in Egyptian Arabic with Ambiguity-Aware Selective Answering: A Multi-Department AI Data Hub with Admin-Reviewed Schema Design  
+@@ -132,7 +132,7 @@ The central hub is **a shared AI application layer across departments**, **not**
+ 
+ ## 4. Users, roles, access, and department model
+ 
+-**Three authorization levels (D-40).** The hub is a **chat-style interface** (similar to ChatGPT or Claude) for every level, and each level has everything the level below has. **User** (the business analyst/manager and the department lead): chats with the hub to ask, refine and get reports in assigned workspaces, saves the results he wants, and sees his own conversations and saved reports; no Schema Design. **Designer** (the developer / database designer; the team's interpretation of the intermediate technical role suggested by the company representative, D-41): everything a User has in the assigned workspaces, plus Schema Design. The Designer helps with requirements from a Business Owner using the existing capabilities (queries, saved reports and schema design proposals): describes applications, receives proposed designs, and creates, revises and submits proposals, including proposed additions, changes and removals of tables, columns, keys, constraints and relationships, also for the existing database. These stay design artifacts: the Designer cannot approve or publish a proposal, run any structure (DDL) or record (DML) change against the live database, or open Live Database Management. Whether the company representative intended the role to have either of those live rights is unconfirmed (Q19); until it is clarified, the Designer stays proposal-only. **Admin**: everything: all workspaces and every user's saved items, review and approval, direct editing of any schema design through the AI (§11.1), publishing, and Live Database Management of both the structure and the business records of the demo-company database (§11.6, D-41). The **operator** stays a separate human duty, not a fourth authorization level, and the controlled data loader stays the path for dataset imports (§7.3, §10.1). A **Business Owner** is a business persona who supplies requirements, not a fourth authorization level (D-41). The roles in the table keep their original rights; D-40 adds the chat history, personal saving and the Admin rights named here.
++**Three authorization levels (D-40).** The hub is a **chat-style interface** (similar to ChatGPT or Claude) for every level, and each level has everything the level below has. **User** (the business analyst/manager and the department lead): chats with the hub to ask, refine and get reports in assigned workspaces, saves the results he wants, and sees his own conversations and saved reports; no Schema Design. **Designer** (the developer / database designer): everything a User has in the assigned workspaces, plus Schema Design. Under the internal team decision confirmed by the Project Team Leader (D-42), the Designer helps with requirements from a Business Owner using the existing capabilities (queries, saved reports and schema design proposals): describes applications, receives proposed designs, and creates, revises and submits proposals, including proposed additions, changes and removals of tables, columns, keys, constraints and relationships, also for the existing database. These stay design artifacts: the Designer cannot approve or publish a proposal, run any structure (DDL) or record (DML) change against the live database, or open Live Database Management. This proposal-only boundary is an internal team decision; it does not claim confirmation of the company representative's intended permissions. **Admin**: everything: all workspaces and every user's saved items, review and approval, direct editing of any schema design through the AI (§11.1), publishing, and Live Database Management of both the structure and the business records of the demo-company database (§11.6, D-41). The **operator** stays a separate human duty, not a fourth authorization level, and the controlled data loader stays the path for dataset imports (§7.3, §10.1). A **Business Owner** is a business persona who supplies requirements, not a fourth authorization level (D-41). The roles in the table keep their original rights; D-40 adds the chat history, personal saving and the Admin rights named here.
+ 
+ | Persona | Intended action | Access boundary |
+ |---|---|---|
+@@ -175,7 +175,7 @@ The central hub is **a shared AI application layer across departments**, **not**
+ | Read-only SQL + dashboard | Retained | Mandatory DB permission controls, AST checks, result/chart/SQL trace | V2 baseline; retained |
+ | Data import + benchmarks | Retained | Mandatory retail CSV/XLSX pipeline and P2-vs-P4 evaluation | V2 baseline; retained |
+ | Central Hub shell | New | Shared interface, **three functioning department contexts (Sales, Inventory, HR)** and server-enforced role-aware routing | Mandatory team-selected V3.1 scope |
+-| AI-assisted schema design | New | Requirements brief → draft tables/relations → validated preview → Admin review | TA-requested, implementation proposed |
++| AI-assisted schema design | New | **Typed natural-language requirements brief in the MVP** → draft tables/relations → validated preview → Admin review. Voice input is deferred beyond the MVP; this does not weaken mandatory voice and text in Ask Data | Mandatory MVP mode; text input only under D-42 |
+ | Schema/Business Metadata Registry | New shared infrastructure | Versioned approved snapshots usable by both modes | V3 proposed |
+ | Automatic DDL execution | Not in V2 | **Exclude from ordinary app path**; optional sandbox-only later under explicit approval | DEFERRED |
+ | Admin Live Database Management | New (D-40) | Admin-only mode: inspect the live demo-company database (tables, relations, ERD and records), describe a structural change (DDL) or a record change (insert, update, delete; D-41), receive an AI-proposed change with a before/after diff or record-level preview and compiled SQL, automatic checks, backup and explicit confirmation (a second one for destructive changes) (§11.6). Ask Data stays read-only for every level. The Schema Design workflow is unchanged | Mandatory, D-40 (academic discussion); records added by D-41 (Project Team Leader) |
+@@ -184,7 +184,7 @@ The central hub is **a shared AI application layer across departments**, **not**
+ | Admin direct design editing | New (D-40) | The Admin can edit any schema design directly through the AI; each edit is a new version (§11.1) | Mandatory, D-40 (academic discussion) |
+ | Post-answer refinement | New (D-40) | Follow-up changes to a delivered answer (metric, filter, period, grouping, chart) without restating the question (§8.6) | Mandatory, D-40 (company representative) |
+ | Personal saved reports, version retrieval and sidebar | New (D-40) | Each user saves the results he accepts; saved reports keep versions; users retrieve and reference earlier or latest versions, with confirmation where needed; a chat-style sidebar lists own conversations and saved items (§12.4) | Mandatory, D-40 (company representative) |
+-| Report templates | New (D-40) | Reusable parameterized reports | **Optional** stretch goal; only if it adds no unnecessary complexity |
++| Report templates | New (D-40) | Reusable parameterized reports | **DEFERRED BEYOND MVP** under D-42; reactivation requires an approved change request |
+ | Hybrid storage | New (D-40) | PostgreSQL for department business data; a non-relational document store for control-plane documents (§7.1, §17) | Mandatory design decision, D-40 (company representative); product unselected (Q17) |
+ | Three authorization levels + chat hub | New (D-40) | User / Designer / Admin, each including the level below, in a chat-style hub (§4) | Mandatory, D-40 (company representative) |
+ | Production ERP/live application generation | Not in V2 | Excluded | DEFERRED |
+@@ -211,7 +211,7 @@ The central hub is **a shared AI application layer across departments**, **not**
+ | **M8** | Evaluation & V&V harness | P0–P4 controlled baselines, annotated data, reproducible reporting | Fixed-run config and risk-coverage results, not just demo screenshots. |
+ | **M9** | AI Schema Design & Admin Review | Requirements intake, proposed tables/columns/keys/FKs, assumptions, ERD/diff, review states | Admin can accept/reject; draft never executes DDL. |
+ | **M10** | Department-Aware Registry & Governance | **Three functioning workspaces** with department-specific approved schemas/catalogs, access policy, provenance and audit | Sales, Inventory and HR queries work using one shared engine; unauthorized cross-department queries are denied. |
+-| **M11** | Personal Report Archive (D-40) | Chat-style conversation history; user-saved reports and versions in the document store; version retrieval and referencing; sidebar; optional templates | Users see only their own saved items (the Admin sees all); an ambiguous version reference triggers confirmation. |
++| **M11** | Personal Report Archive (D-40, D-42) | Chat-style conversation history; user-saved reports and versions in the document store; version retrieval and referencing; sidebar. Reusable templates are deferred beyond the MVP | Users see only their own saved items (the Admin sees all); an ambiguous version reference triggers confirmation. |
+ | **M12** | Admin Live Database Management (D-40) | Admin-only view of the live demo-company database structure (tables, columns, keys, relationships, ERD) and records; natural-language change request; AI-proposed structured change, deterministically compiled DDL or parameterized DML, before/after diff or record-level preview; checks; backup; confirmed execution; audit (D-41: records) | Only the Admin can open it; nothing runs without confirmation; analytics credentials never gain write access; Ask Data rejects every mutation, also from the Admin (D-41). |
+ 
+ **Status of every module M1–M12:** Planned/design only, not marked implemented or tested. IDs M9–M12 are new planning identifiers, not official faculty numbering.
+@@ -417,7 +417,7 @@ The Admin's **approval of a schema design** is not an exemption from runtime rea
+ ### 11.1 Intake and structured representation
+ 
+ 1. Authorized designer selects `Schema Design` mode and a destination workspace/domain, or proposes a new sandbox domain for admin review.
+-2. Accept high-level description typed in natural language; Egyptian Arabic text support is desired, but whether voice also applies to schema design is **PENDING**. Voice is mandatory for analytics only until further approval.
++2. Accept a high-level description typed in natural language. The MVP supports **text input only** in Schema Design; its voice input is deferred beyond the MVP (D-42). Egyptian-Arabic voice and text remain mandatory in Ask Data.
+ 3. LLM extracts a proposed `SRR` (*Schema Requirements Representation*) with entities, workflows, actors, cardinality assumptions, retention/privacy concerns, essential required fields, ambiguous concepts, missing requirements, and stated versus inferred requirements.
+ 4. Classify each requirement or proposed entity as `EXPLICIT`, `INFERRED_REQUIRES_CONFIRMATION`, or `UNKNOWN`. Do **not** present model assumptions as user requirements.
+ 5. Ask focused clarification on high-impact uncertainties (e.g., multiple doctors per appointment? stock transfers? shared ownership?) rather than requiring a full specification up front.
+@@ -538,10 +538,10 @@ The actual view names, limits and policies must be chosen after the data schema
+ ### 12.4 Personal report archive, version retrieval and sidebar (D-40)
+ 
+ - **Saved by the user.** In the chat, a user can **save** a delivered result he accepts (table, chart, interpretation, SQL trace, BIR, catalog version and data snapshot time). Only saved results enter the archive; everything else stays in the conversation history. Saving needs no one else's approval.
+-- **Versions.** Saving an updated report (for example, after a refinement) creates a new version; earlier versions stay retrievable. Schema-design versions (§11.3) and templates follow the same rule.
++- **Versions.** Saving an updated report (for example, after a refinement) creates a new version; earlier versions stay retrievable. Schema-design versions (§11.3) follow the same rule.
+ - **Retrieval and reference.** A user can open the latest or an earlier saved version, or refer to one in a new request (*"نفس تقرير الشهر اللي فات بس للفرع ده"*). The saved BIR becomes the starting point, and the request is re-run against current data through the full §8.1 pipeline unless the user asks for the stored snapshot. When the reference matches more than one version, or the latest and the requested version differ materially, the system asks the user to **confirm** which version.
+ - **Sidebar.** Like the conversation list in ChatGPT or Claude: the user's own conversations and saved reports, grouped by workspace and type, with search. A Designer also sees his schema designs; the Admin sees everyone's. It never shows documents from unassigned workspaces.
+-- **Templates (optional).** A template is a parameterized saved report (saved BIR + chart specification with parameters such as period or branch). Build it only if it adds no unnecessary complexity.
++- **Templates (deferred beyond the MVP, D-42).** A reusable parameterized saved-report template is not an MVP requirement. Reactivating it requires an approved change request; saved reports, versioning, retrieval, the sidebar and answer refinement remain mandatory.
+ - **Storage.** Archive documents live in the document store (§7.1); access always passes through server-side authorization.
+ 
+ ---
+@@ -556,7 +556,7 @@ The actual view names, limits and policies must be chosen after the data schema
+ | FR-04 | Ambiguous or unanswerable questions produce justified Clarify or Abstain. | Annotated ambiguity/answerability decision suite. |
+ | FR-05 | Answerable questions use safe, read-only, allowlisted SQL. | AST and PostgreSQL negative security tests. |
+ | FR-06 | Answer includes the used metric/timeframe, result/chart and a non-sensitive SQL trace. | Human inspection and automated result comparison. |
+-| FR-07 | Designer can submit an incomplete natural-language app brief. | Scenario tests incl. missing requirement cases. |
++| FR-07 | Designer can submit an incomplete natural-language app brief as typed text in the MVP; Schema Design voice input is deferred beyond the MVP (D-42). | Text-input scenario tests incl. missing requirement cases; no MVP voice-input acceptance obligation for Schema Design. |
+ | FR-08 | Schema proposal includes tables, attributes, PK/FK, relationship cardinalities, assumptions and questions. | Structured-schema validator and expert review. |
+ | FR-09 | Admin can accept/reject/request revision on a specific draft version. | Role tests, state-machine transitions and audit. |
+ | FR-10 | Schema proposal cannot execute SQL DDL or alter the production database. | Privilege tests, API negative tests. |
+@@ -569,8 +569,8 @@ The actual view names, limits and policies must be chosen after the data schema
+ | FR-17 | Users save the results they accept; saving is the user's own acceptance and needs no manager, Designer or Admin approval; only saved results enter the archive, and saving a revised result adds a new version while earlier versions stay (D-40, D-41). | Unsaved results never listed; a save completes without anyone else's approval; users see only their own items, the Admin sees all. |
+ | FR-18 | User can retrieve and reference the latest or an earlier saved version, with confirmation when the reference is ambiguous (D-40, D-41). | Version-reference tests. |
+ | FR-19 | A chat-style sidebar lists the user's own conversations and saved items (D-40). | UI test; no items of other users (except for the Admin) or of unassigned workspaces. |
+-| FR-20 | Three authorization levels (User, Designer, Admin), each including the level below, are enforced by the server (D-40); the Designer can propose schema changes but never approve or publish them or run live DDL or DML, and a Business Owner is a persona, not a level (D-41). | Role tests incl. forged level claims; Designer approve/publish/Live Database Management attempts denied. |
+-| FR-21 | *(Optional)* User can create a report from a saved template (D-40, D-41). | Template parameter tests, if built. |
++| FR-20 | Three authorization levels (User, Designer, Admin), each including the level below, are enforced by the server (D-40); under the internal team decision D-42, the Designer can propose schema changes but never approve or publish them, run live DDL or DML, or open Live Database Management, and a Business Owner is a persona, not a level. No company-representative confirmation of these permissions is claimed. | Role tests incl. forged level claims; Designer approve/publish/Live Database Management attempts denied. |
++| FR-21 | **Deferred beyond the MVP; ID retained.** Reusable parameterized report templates are not an MVP requirement (D-42). Reactivation requires an approved change request. | No MVP acceptance obligation. If reactivated, define and approve template-parameter, authorization and versioning tests before implementation. |
+ | FR-22 | Of the three authorization levels, only the Admin can interactively change the live demo-company database, both its structure (DDL) and its business records (insert, update, delete), through Live Database Management: AI-proposed structured changes, deterministically compiled and checked (record values as parameters), previewed, backed up and explicitly confirmed for the exact previewed operation. The operator's controlled data loader stays a separate import path, and Ask Data stays read-only for every level, including the Admin (D-40, D-41). | User, Designer, operator and forged Admin claims denied; Ask Data rejects every mutation, also from the Admin; no execution without confirmation; a confirmation does not cover a changed operation; second confirmation for destructive changes; invalid values and constraint violations rejected; rollback on failure; model-written SQL never executed directly in Live Database Management; every action audited; HR sensitive fields blocked; Schema Design approval changes nothing in the live database. |
+ | FR-23 | Every Abstain explains what is missing and offers a suggestion or a question; nothing runs until the user chooses (D-40). | Abstain suite: reason + suggestion/question present; no SQL executed; suggestions stay inside authorized workspaces. |
+ | FR-24 | The Admin can edit any schema design directly through the AI, each edit creating a new version (D-40). | Version and diff tests; non-Admin direct edits rejected. |
+@@ -651,7 +651,7 @@ There is **no confirmed completed project-specific dataset or collected audio**
+ | **P0** | Egyptian-Arabic question `q_ar` + its cached English translation `q_en` + schema → LLM SQL directly | Weak transparency baseline |
+ | **P1** | P0 plus the complete sanctioned business glossary, aliases, time policy and schema context | Context-enhanced baseline |
+ | **P2** | P1 plus explicit instructions to **clarify and abstain**, same one-turn limit; one LLM decides and writes the English-to-SQL query | **Strong primary baseline** |
+-| **P3** | *Redefined 23 Oct 2026 (translation is now part of every pipeline):* **English-only translation ablation**: P2 receives only `q_en`, not `q_ar` | Optional ablation; measures how much ambiguity is lost when the Arabic original is discarded (team confirmation pending, Q14) |
++| **P3** | *Redefined 23 Oct 2026 (translation is now part of every pipeline):* **English-only translation ablation**: P2 receives only `q_en`, not `q_ar` | **Optional ablation, approved under D-42**; measures how much ambiguity is lost when the Arabic original is discarded. It does not replace the mandatory primary P2-versus-P4 comparison |
+ | **P4** | Arabic-anchored BIR/resolvers + deterministic Answer/Clarify/Abstain + English-to-SQL from `q_en` and resolved BIR + BIR↔SQL consistency guard (§8.1) | **Proposed method** |
+ 
+ **Matched inputs (P2/P4 fairness, 23 Oct 2026).** For every item and condition, all pipelines receive **byte-identical, frozen inputs**:
+@@ -794,10 +794,10 @@ This is a **logical decomposition**, not a mandate to build distributed microser
+ 
+ 1. **Hub Home / Department Selector:** displays only authorized departments and available modes.
+ 2. **Ask Data:** voice button, transcript preview/edit, typed input, suggested completed question with confirm/correct and alternative buttons, answer/chart/SQL, 'how the question was understood', a refinement input and a save button, all in a chat-style conversation (D-40).
+-3. **Schema Design:** text requirements brief, suggested entities/tables/columns/FKs, assumptions, high-impact questions, ERD preview, submit-for-review and revision diff.
++3. **Schema Design:** text requirements brief (text-only input in the MVP; voice deferred under D-42), suggested entities/tables/columns/FKs, assumptions, high-impact questions, ERD preview, submit-for-review and revision diff.
+ 4. **Admin Review:** proposal version, diff, uncertainty and missing requirements, accept/request changes/reject with reason, approval audit. Also direct editing of any design through the AI (D-40).
+ 5. **Minimal Run/QA View** for team only: dataset status, test results, configured workspace and policy version.
+-6. **Sidebar** (D-40): the user's own conversations and saved reports, templates and versions, grouped by workspace, with search; Designers also see their designs; the Admin sees all.
++6. **Sidebar** (D-40, D-42): the user's own conversations and saved reports and versions, grouped by workspace, with search; Designers also see their designs; the Admin sees all. Reusable report templates are deferred beyond the MVP.
+ 7. **Manage Live Database** (Admin only, D-40, D-41): live structure, ERD and records, change request, AI proposal with before/after diff or record-level preview and SQL, checks, confirmation.
+ 
+ ### 18.2 High-level diagram — team- and supervisor-approved v6
+@@ -897,7 +897,7 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
+ | Up-to-date competitor functions underestimated | False novelty claims | Inspect official documentation and evaluate baseline; dated source register. |
+ | Admin Live Database change breaks data or analytics (D-40, D-41) | Lost or corrupted demo data, broken views | Admin only; compiled SQL with checks and diff or record-level preview; record values as parameters with type and constraint validation; backup; second confirmation for destructive changes; transaction with rollback; dependent views flagged for republishing; frozen evaluation snapshots never changed; audit. |
+ | Guided-abstention suggestions read as answers (D-40) | Silent errors come back through suggestions | Suggestions are offers, never results; nothing runs before the user chooses; a chosen suggestion goes through the full pipeline. |
+-| D-40 additions grow the scope (D-40) | Late delivery of the core research path | Sales P2-vs-P4 path first; archive, sidebar and refinement after it; templates optional. |
++| D-40 additions grow the scope (D-40, D-42) | Late delivery of the core research path | Sales P2-vs-P4 path first; archive, sidebar and refinement after it; templates deferred beyond the MVP. |
+ | Refinement chains blur the evaluation (D-40) | Unfair or unclear P2/P4 results | Primary benchmark keeps single-request items; refinement tested separately. |
+ 
+ ---
+@@ -911,20 +911,20 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
+ | Q03 | Initial department combination | **TEAM DECISION LOCKED: Sales + Inventory + HR** mandatory working MVP workspaces; formal form approval pending. |
+ | Q04 | Breadth of non-retail proof | **HR analytics is mandatory working non-retail domain**; additional clinic/library schema briefs optional for secondary evaluation. |
+ | Q05 | Admin approval scope | **TEAM WORKING DECISION:** Admin reviews/approves design artifact. Separate operator-controlled isolated sandbox provisioning may support the integrated Inventory demo. Never automatic production DDL. |
+-| Q06 | Does schema-design mode require voice? | Text mandatory; voice optional pending decision, without weakening analytics voice. |
+-| Q07 | Does TA's 'SQL' phrase require DDL preview or another tool? | Cannot infer from recording; ask if it affects form scope. *23 Oct 2026:* the TA's pipeline clarification (English-to-SQL) may cover it; not confirmed, so no new feature is added. |
++| Q06 | Does schema-design mode require voice? | **Resolved 2 Dec 2026 (D-42):** Schema Design is text-only in the MVP; its voice input is deferred. Egyptian-Arabic voice and text remain mandatory in Ask Data. |
++| Q07 | Does TA's 'SQL' phrase require DDL preview or another tool? | **Resolved 2 Dec 2026 (D-42):** the existing D-41 SQL capabilities close the question; no additional feature is required. Any future TA request follows the change-request process. This does not claim that the original TA intention was independently confirmed. |
+ | Q08 | Exact Inventory/HR/schema evaluation counts | Determine feasible small acceptance suites for **both Inventory and HR** during planning; all counts remain targets until verified. |
+ | Q09 | Models, libraries, hosting, exact API contracts | Choose after small spike and security design. |
+ | Q10 | Final accepted business metrics and data-generation scheme | Domain review and reproducible source constraints required. |
+ | Q11 | Admin vs developer permissions; approval audit retention | Levels settled by D-40 and D-41 (Designer proposal-only; Admin structure and records); audit retention and the threat model are still to be frozen before coding. |
+ | Q12 | Formal committee approval of expanded V3 | Pending; TA acceptance is not committee registration. |
+ | Q13 | Exact text of the TA-approved short Abstract | **Resolved 23 Oct 2026:** the student supplied the exact text and confirmed it as the FINAL student-approved Abstract (TA approval of the revised short Abstract as reported by the student). It is in Form Field 2 verbatim (213 words). Do not rewrite it or restore the 253-word version. |
+-| Q14 | P3 redefinition as an English-only translation ablation | Proposed in the 23 Oct 2026 sync because translation is now in every pipeline. It is optional and does not affect the primary P2-vs-P4 comparison. Team confirmation pending. |
++| Q14 | P3 redefinition as an English-only translation ablation | **Resolved 2 Dec 2026 (D-42):** P3 remains an optional English-only translation ablation. P2 versus P4 remains the mandatory primary comparison. |
+ | Q15 | Should the translation stage appear in the high-level diagram? | v6 is unchanged and consistent at its level of abstraction (§18.2). Raise it with the supervisor only if the TA or supervisor asks. Never edit the approved image without new supervisor approval. |
+ | Q16 | Names of the three authorization levels (D-40) | **Resolved 29 Nov 2026 (Sayed):** User, Designer, Admin; each includes the level below (§4). |
+ | Q17 | Document-store product for hybrid storage (D-40) | Unselected (e.g., MongoDB); choose with Q09. |
+-| Q18 | Report templates (D-40) | Optional; build only if feasible without unnecessary complexity. |
+-| Q19 | Did the company representative intend the intermediate (Designer) role to have live rights: (a) direct live schema changes (DDL), and/or (b) direct live business record changes (DML)? (D-41) | Unconfirmed for both. Under the current baseline neither is permitted: the Designer stays proposal-only, and only the Admin uses Live Database Management. |
++| Q18 | Report templates (D-40) | **Resolved 2 Dec 2026 (D-42):** reusable report templates are deferred beyond the MVP. Personal saved reports, versioning, retrieval, sidebar and answer refinement remain mandatory. |
++| Q19 | Designer live rights (D-41) | **Resolved 2 Dec 2026 as an internal team decision (D-42):** the Designer remains proposal-only, with no approval, publishing, live DDL, live DML or Live Database Management permissions. This does not claim confirmation from the company representative. |
+ | Q20 | Live Database Management implementation details (D-41) | Open SDD decisions: record identification rules and bulk-change limits; which record changes count as destructive; backup scope and restore procedure for record changes; editable tables and columns per workspace; concurrency control, stale-preview detection and the transaction strategy that keep a confirmation tied to the previewed operation and data; how the admin credential is isolated from `analyst_ro` and `loader_rw`; keeping evaluation snapshots separate from the live demo database; sensitive-value masking in previews, prompts and audit records; audit-data minimization; audit retention. |
+ 
+ ---
+@@ -1014,6 +1014,7 @@ References are not evidence that full source text or dataset licensing has been
+ | 2026-10-24 | **Official title update (D-33)** | TA explicitly approved the new official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* (as reported by the student); header, §2, §19, §20, §22 Q01 and §26 updated; Form Field 1 updated; earlier titles kept as history; see `docs/CHANGE_RECORD_D-33.md` | **Abstract, Fields 2–6, scope, architecture, datasets, evaluation and v6 unchanged; GitHub repository name unchanged; form NOT submitted** |
+ | 2026-11-29 | **Feedback additions (D-40)** | Requested in the first academic discussion and by a company representative; adopted by the student (Sayed): chat-style hub with three authorization levels, each including the level below (§4); Admin direct editing of schema designs (§11.1) and Admin-only Live Database Management (§11.6, M12); suggested completed question on Clarify (§8.1, §8.4); guided abstention (§8.1, §8.4); post-answer refinement (§8.6); personal saved reports, version retrieval, sidebar, optional templates (§12.4, M11); hybrid storage (§7.1, §17); FR-15–FR-24; Q16–Q18. The original Schema Design workflow is kept. Set aside for now, not part of D-40: the tools-pipeline slide (presentation only) and the unified SLR search string | **Planned only; not implemented; not committee-approved; Abstract, registration form fields and v6 unchanged** |
+ | 2026-12-01 | **Admin permissions and Designer role (D-41)** | Confirmed by the Project Team Leader: Admin Live Database Management extended from structure (DDL) to business records (insert, update, delete) of the synthetic demo company, with parameterized compilation, record-level preview, confirmation tied to the previewed operation, backup, rollback and audit (§3.1 O5, §4, §5, §6 M12, §10.3, §11.6, §15.4, §17.1, §18.1, §21); Ask Data read-only for every level; the operator's controlled loader unchanged; Designer described as the team's interpretation of the intermediate technical role suggested by the company representative, proposal-only, Business Owner a persona not a level (§4, FR-20); saving a personal report is the user's own acceptance (FR-17, FR-18, FR-21); FR-22 updated; Q11 updated, Q19–Q20 added; see `docs/CHANGE_RECORD_D-41.md` | **Planned only; not implemented; not separately committee-approved; Abstract, registration form fields, datasets, evaluation and v6 unchanged** |
++| 2026-12-02 | **Scope freeze (D-42)** | Project Team Leader resolved Q06, Q07, Q14, Q18 and Q19: Schema Design text-only in MVP; existing D-41 SQL capabilities sufficient; P3 optional while P2/P4 remains primary; report templates deferred; Designer proposal-only as an internal team decision | **Requirements baseline only; not implemented; requirement IDs, Abstract, v6, datasets and unrelated scope unchanged** |
+ 
+ **End of the V3.1 team-approved planning specification.**
+ <!-- END AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" -->
+
