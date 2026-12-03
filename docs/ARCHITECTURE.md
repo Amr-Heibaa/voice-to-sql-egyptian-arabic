@@ -1,13 +1,15 @@
 # V3.1 Architecture and Governance Contract — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository note (updated 3 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
+> **Repository note (updated 3 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31 and D-40–D-46 are documented in the earlier change records. **D-47** adds the approved policy architecture for backup/restore, versioned analytical views, conditional e-mail, evaluation privacy and held-out-gold separation. All preserve D-41 security boundaries.
 >
-> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5` (after D-45: `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0`).
-> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430` (after D-43: `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722`).
+> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `8ff1cecf1f5a0b63d1b700c4c330bff95c33ebd248220475f6aaefd7c1845d50` (after D-46: `a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5`; after D-45: `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0`).
+> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `2a48b6c1d26dfd2d305a1ff3dc1227c4b2cde09ea7e3b66543b83343103acd75` (after D-45: `57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430`; after D-43: `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722`).
 >
 > **D-45** (3 Dec 2026) adds the approved security, Live Database Management and operations architecture (Part A) and rules R6–R8 with tests 16–27 (Part B). It preserves every D-41–D-44 boundary and is not implementation evidence.
 >
 > **D-46** (3 Dec 2026) adds the research evaluation architecture (Part A: experiment runner, instrumentation, benchmark isolation, execution safeguards and research result protection) for the approved Q08.1–Q08.12 protocol. Part B is unchanged. It is not implementation evidence.
+>
+> **D-47** (3 Dec 2026) adds the policy architecture and verification obligations described above. It records planning decisions, not implementation or test evidence.
 >
 > The normative processing order is [SPECIFICATION.md §8.1](SPECIFICATION.md); the conceptual architecture is SPECIFICATION.md §7.
 
@@ -21,7 +23,7 @@
 
 ## Part A — System architecture and demonstration contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45,D-46" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="8ff1cecf1f5a0b63d1b700c4c330bff95c33ebd248220475f6aaefd7c1845d50" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45,D-46,D-47" -->
 # V3.1 System Architecture and Demonstration Contract
 
 **State:** planned/approved by team as the target architecture; **not implemented**.
@@ -80,7 +82,7 @@ These are approved design selections, not evidence of installed dependencies, im
 
 Normative requirements: spec §13.2 (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR.7). Verification plan: [SECURITY_AND_NFR_VERIFICATION.md](SECURITY_AND_NFR_VERIFICATION.md).
 
-- **Trust boundaries:** browser → controlled reverse proxy (TLS 1.3 preferred, 1.2 minimum; CSP, HSTS, CORS, CSRF) → Modular Monolith API. PostgreSQL, MongoDB, Ollama and ASR sit on restricted internal networks; the only planned external egress is controlled HTTPS to Gemini. User input, retrieved content, database text and model output are untrusted at every boundary (Q11.9, Q11.10).
+- **Trust boundaries:** browser → controlled reverse proxy (TLS 1.3 preferred, 1.2 minimum; CSP, HSTS, CORS, CSRF) → Modular Monolith API. PostgreSQL, MongoDB, Ollama and ASR sit on restricted internal networks. Planned egress is controlled HTTPS to Gemini plus the D-47.4 conditional, component-restricted TLS SMTP path to Brevo after activation prerequisites; Research/Offline profiles disable external mail. User input, retrieved content, database text and model output are untrusted at every boundary (Q11.9, Q11.10, D-47.4).
 - **Identity and sessions:** short-lived access tokens held in frontend memory; rotating refresh tokens in HttpOnly, Secure, SameSite cookies, hashed server-side with reuse detection and family revocation; server-side sessions checked on every protected request; mandatory TOTP MFA and step-up for the Admin (Q11.4–Q11.7).
 - **Authorization layers:** deny-by-default server RBAC and workspace authorization before any model call; backend-selected technical database identities (`sales_ro`, `inventory_ro`, `hr_ro`, `loader_rw`, `db_manager`, `auth_service`, plus separate audit and backup identities); approved views and columns only for analytics; MongoDB object-level checks in deterministic code (Q11.8, Q20.8). These identities are not application roles.
 - **Administrative execution path:** Admin request → LLM structured proposal (Pydantic-validated) → deterministic record resolution, allowlist, limit and risk checks → server-stored proposal and preview → confirmation bound to operation ID, versions, canonical hash, Admin session and affected records (5-minute single use; double for destructive) → verified pre-operation recovery artifact → isolated administrative worker with its own credential and pool → one `SERIALIZABLE` PostgreSQL transaction that revalidates and writes the audit outbox atomically → idempotent outbox delivery to MongoDB (Q20.1–Q20.8). One administrative mutation per live database at a time (NFR.2).
@@ -100,9 +102,20 @@ Normative research design: spec §15.6 (Q08.1–Q08.12). Protocol, traceability 
 - **Benchmark isolation:** Development, Validation and Held-out sets are separate versioned artifacts split by semantic intent family. Held-out cases, gold annotations, gold SQL and expected results stay in restricted access-controlled storage outside this public repository; Git holds only non-sensitive assets, hashes and versions. Pipelines and prompts never receive gold data (Q08.1, Q08.12).
 - **Execution safeguards:** research runs use the read-only research identities against the immutable Primary (seed 42) and Robustness (seed 2026) instances only (Q20.9); no Live Database Management, no administrative worker and no model-generated DDL on any live database; the shared authorization gate and SQL guards stay active, so no unsafe SQL executes for evaluation (Q08.4, Q08.8).
 - **Research result protection:** raw outputs are append-only JSONL/CSV with hashes, kept separate from operational, conversation and audit stores; failed, interrupted and rerun attempts are retained with reasons; scoring and statistics (Pandas, NumPy, SciPy, scikit-learn, JiWER, Matplotlib, Jupyter) read raw outputs and never modify them (Q08.11).
-- **Voice research data:** held-out recordings are processed only by local Faster-Whisper; frozen transcripts are the matched input for P2 and P4; raw audio and the speaker identity mapping stay in restricted encrypted storage and never reach GitHub or a cloud LLM provider (Q08.10, Q11.12).
+- **Voice research data:** held-out recordings are processed only by local Faster-Whisper; frozen transcripts are the matched input for P2 and P4; raw audio and the speaker identity mapping stay in separate restricted encrypted storage and never reach GitHub or a cloud LLM provider. Participant-derived transcripts use the local LLM by default and cross the hosted-provider gate only under every D-47.8 authorization condition (Q08.10, Q11.12).
 
-All of the above is approved design. The storage location and access control for held-out and participant data, the runner command contract and the manifest schema remain SDD work.
+All of the above is approved design. D-47.9 now fixes the held-out storage/access architecture; exact vault paths, keys, OS permissions, mount policy, logs, runner command contract and manifest schema remain SDD work.
+
+## Detailed policy architecture (D-47; not implemented)
+
+- **Retention-aware recovery:** backup expiration and audit-event expiration remain independent. Restore into an isolated environment; evaluate original event timestamps; exclude expired audit events before operational exposure; preserve newer valid history; reconcile HMAC chains/checkpoints without concealing gaps; verify cross-store consistency and authorized scope; audit retention deletion and recovery. Exact keys, checkpoints and cross-store procedures remain SDD work (D-47.1).
+- **Performance measurement:** load profiles are 1 baseline, 5 normal, 10 target, 20 stress and beyond-capacity overload. NFR.1 acceptance is measured at 10 active users with queue wait included; cold/warm, provider, failures/rejections/timeouts and stress/overload are separate reports. Exact workload mix, duration, samples, timing boundaries and percentile method remain SDD/test-plan work (D-47.2).
+- **View and catalog publication:** create a denied-by-default proposed view version; compute the metric/report/permission dependency graph; validate D-44 semantics; keep database-operation confirmation separate from semantic publication; atomically activate a validated catalog-to-view mapping; preserve a compatible prior mapping and report provenance; reject the breaking database change or explicitly suspend affected metrics if no compatible mapping exists (D-47.3).
+- **Conditional e-mail adapter:** a backend SMTP port uses Mailpit in Development/Test and, only after activation prerequisites, Brevo at `smtp-relay.brevo.com:465` with implicit TLS, certificate validation, verified sender, dedicated protected key and component-scoped egress; TCP 25 blocked. Research and offline profiles disable external mail. Admin-assisted recovery remains independent (D-47.4).
+- **Participant transcript gate:** local Faster-Whisper and the local LLM are the default. A policy gate blocks hosted processing of participant-derived transcripts unless an approved ethics/consent/provider/redaction/Team-Leader authorization record is present; raw audio is always denied. Matched experiments pin the same exact provider/model (D-47.8).
+- **Research vault and runner separation:** held-out questions/gold use a VeraCrypt-encrypted vault outside GitHub with SHA-256 manifests, dedicated OS identities/permissions and encrypted offline backup. Participant audio and identity/consent data use separate encrypted stores. Experiment Runner receives input only; Evaluation Runner receives predictions and authorized gold. Two Benchmark Custodians are assigned before freeze (D-47.9).
+
+These are approved designs only. No provider account, vault, OS identity, runner, dependency graph, benchmark or test result is claimed to exist.
 
 ## Data readiness requirements
 
@@ -124,7 +137,7 @@ The professor favors a brief, visual **high-level overview**, not the detailed f
 
 ## Part B — Read-only SQL, schema approval and department governance contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430" amendment="D-31,D-40,D-41,D-43,D-45" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="2a48b6c1d26dfd2d305a1ff3dc1227c4b2cde09ea7e3b66543b83343103acd75" amendment="D-31,D-40,D-41,D-43,D-45,D-47" -->
 # Read-Only SQL, Schema Approval, and Department Governance Contract
 
 **Purpose:** This document prevents the most dangerous misunderstanding in the combined project: *a system that proposes database schemas is not allowed to execute unrestricted SQL through its Analytics endpoint*.
@@ -194,10 +207,16 @@ Every answer and proposed schema should refer to `company_id`, `workspace_id`, `
 25. *(D-45)* Rate, size, duration, concurrency and queue limits answer with HTTP 429 and `Retry-After` where appropriate and never retry an administrative mutation automatically (Q11.11, NFR.2).
 26. *(D-45)* User and Designer cannot read security audit records; Admin audit reads are read-only and themselves audited (Q11.3).
 27. *(D-45)* Metrics, logs, traces and cloud-LLM requests contain no credentials, tokens, raw audio, secrets or unauthorized workspace data (Q11.10, Q20.10, NFR.6).
+28. *(D-47)* An isolated restore excludes audit events expired by original event timestamp before operational availability, preserves newer valid history and records chain/checkpoint reconciliation and any integrity gap (D-47.1).
+29. *(D-47)* NFR.1 P95 acceptance is calculated at 10 active users with queue wait and failed/rejected/timed-out outcomes reported; 20-user stress and overload results are separate (D-47.2).
+30. *(D-47)* An invalid proposed analytical view cannot receive an active catalog mapping; a breaking dependency is rejected or its affected metric explicitly suspended; frozen snapshots remain unchanged (D-47.3).
+31. *(D-47)* Recovery e-mail is disabled by default; only the authorized SMTP component can reach the approved TLS endpoint, and Admin MFA is never bypassed (D-47.4).
+32. *(D-47)* Development/Validation and held-out speaker IDs are disjoint; hosted transcript processing without every authorization record is denied; matched text/voice manifests pin the same model (D-47.6, D-47.8).
+33. *(D-47)* Held-out gold is absent from all GitHub surfaces; Experiment Runner cannot read gold; Evaluation Runner and custodian vault access are restricted and logged (D-47.9).
 
 ## Rule R6: security audit is minimized, separate and tamper-evident (D-45)
 
-Security audit events follow Q11.2: structured, classified and minimized before persistence, separate from operational monitoring, conversation history and research records. Writers are append-only; integrity uses an HMAC chain with protected, versioned keys and external checkpoints; retention follows Q11.3 and also governs corresponding backups. The Admin reads audit records through `audit.read` only, and that access is itself audited. Mandatory administrative audit that cannot be persisted blocks the mutation (fail closed). The store is tamper-evident, not tamper-proof.
+Security audit events follow Q11.2: structured, classified and minimized before persistence, separate from operational monitoring, conversation history and research records. Writers are append-only; integrity uses an HMAC chain with protected, versioned keys and external checkpoints. Under D-47.1, backup and event lifecycles are independent: an expired event may remain inaccessible inside a retained encrypted backup, but isolated restore processing removes or excludes it by original timestamp before operational availability and reconciles the chain without concealing gaps. The Admin reads audit records through `audit.read` only, and that access is itself audited. Mandatory administrative audit that cannot be persisted blocks the mutation (fail closed). The store is tamper-evident, not tamper-proof.
 
 ## Rule R7: administrative mutations are bound, isolated and transactional (D-45)
 
@@ -205,13 +224,13 @@ Live Database Management executes only a server-stored, validated structured pro
 
 ## Rule R8: recovery and research isolation are verified (D-45)
 
-Every permitted operation is preceded by a verified recovery artifact bound to its operation ID and versions (Q20.7). Restores go first to an isolated environment and run as new controlled operations. Live and research PostgreSQL instances, networks, credentials and Compose profiles are separate; research snapshots are immutable and their integrity is checked before and after experiments (Q20.9). Independent PostgreSQL and MongoDB backups do not by themselves form a common recovery point; cross-store coordination is defined in the SDD.
+Every permitted operation is preceded by a verified recovery artifact bound to its operation ID and versions (Q20.7). Restores go first to an isolated environment and run as new controlled operations. D-47.1 additionally requires retention filtering by original timestamps, preservation of newer audit history, chain/checkpoint reconciliation and an audited deletion/recovery record before operational release. Live and research PostgreSQL instances, networks, credentials and Compose profiles are separate; research snapshots are immutable and their integrity is checked before and after experiments (Q20.9). Independent PostgreSQL and MongoDB backups do not by themselves form a common recovery point; cross-store coordination is defined in the SDD.
 
 ## Two meanings of the term 'read-only' in this project
 
 **Archived baseline:** The historical V2 and V3-draft snapshots in the registration package (`01_READ_ONLY_V2_BASELINE/`, `01B_READ_ONLY_V3_DRAFT_BASELINE/`; not part of this repository) are preserved without editing. **Database mode:** All user-facing analytics queries must be safe **read-only SQL**. These are independent requirements, and both apply.
 
-**Status:** Proposed engineering contract, not yet proven by implementation or tests. *D-45:* R6–R8 and tests 16–27 are approved requirements; every test is planned and not executed.
+**Status:** Proposed engineering contract, not yet proven by implementation or tests. D-45 R6–R8/tests 16–27 and D-47 tests 28–33 are approved requirements; every test is planned and not executed.
 
 
 ## V3.1 additional three-department security gates

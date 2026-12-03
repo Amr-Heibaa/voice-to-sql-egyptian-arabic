@@ -1,6 +1,6 @@
-# Security and NFR Verification Plan — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
+# Security, NFR and D-47 Policy Verification Plan — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository-authored planning document (D-45, 3 Dec 2026).** It holds the initial threat register, the security verification matrix, the NFR verification plan, release gates and D-45 traceability. The normative requirements are [SPECIFICATION.md §13.2](SPECIFICATION.md) (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR.7); the architecture rules are [ARCHITECTURE.md](ARCHITECTURE.md) Part B, R1–R8 and tests 1–27. If this file and those documents ever disagree, they win and the conflict must be reported (AGENTS.md §1).
+> **Repository-authored planning document (D-45, refined by D-47, 3 Dec 2026).** It holds the threat register, security/NFR verification, release gates, D-45 traceability and D-47 policy verification. Normative requirements: [SPECIFICATION.md §13.2–§13.3 and §15.7](SPECIFICATION.md); architecture: [ARCHITECTURE.md](ARCHITECTURE.md) R1–R8 and tests 1–33. If they disagree, the canonical documents win and the conflict must be reported.
 >
 > **Status:** every test, scenario and gate below is **PLANNED — NOT EXECUTED**. Nothing here is evidence of implementation, deployment, a passed test, a measured value or security certification. No Jira issue is referenced, because no verified Jira mapping for D-45 work exists.
 
@@ -63,7 +63,7 @@ Status of every row: **PLANNED — NOT EXECUTED.** "Method" names the planned te
 
 | ID | Requirement | Planned verification | Status |
 |---|---|---|---|
-| NV-01 | NFR.1 performance | Pilot benchmark with defined measurement boundaries (incl. recording-duration treatment), cold/warm starts, Gemini and Qwen separately, recorded hardware and model configuration | Planned; boundaries pending SDD |
+| NV-01 | NFR.1 performance | D-47.2 target-load benchmark at 10 active users; queue wait included; representative mix, timing boundaries, duration/sample count and failure/percentile method predefined; cold/warm and provider results separate; 1/5/20/overload reported separately | Planned; exact workload and boundaries pending SDD |
 | NV-02 | NFR.2 scalability | Baseline/normal/target/stress loads at 1, 5, 10 and 20 users plus overload; queue wait included end to end | Planned |
 | NV-03 | NFR.3 reliability | Defined operational test window for availability; restore drills for RPO/RTO; ASR-failure and LLM-failure degradation tests | Planned; test window pending SDD |
 | NV-04 | NFR.4 usability and accessibility | Pilot usability study of User, Designer and Admin workflows (task completion, SUS, comprehension); WCAG 2.2 AA review incl. keyboard, screen reader, contrast, zoom | Planned; protocol pending; no certification claimed |
@@ -121,3 +121,43 @@ Columns: decision → normative location → architecture → SDD logical compon
 | NFR.7 ★ | §13.2, §22 Q08 | — | `evaluation_runner` | — | NV-07, SV-01–SV-21 | G1–G6 |
 
 Implementation planning references: spec §20 phases (Phase 1 already requires read-only privilege tests before any LLM is connected). No Jira issue is mapped.
+
+## 6. D-47 policy verification and traceability
+
+Every row is **PLANNED — NOT EXECUTED**.
+
+| ID | Planned scenario and pass condition | Decision | Related requirements/design |
+|---|---|---|---|
+| D47-V01 | Restore a backup containing expired and valid audit events; expired events are unavailable before operational release | D-47.1 | Q11.3, Q20.7, R6, R8 |
+| D47-V02 | Existing newer operational audit history remains intact; restore cannot overwrite it | D-47.1 | Q20.7, NFR.3 |
+| D47-V03 | HMAC segments/checkpoints verify after permitted expiry; gaps are preserved and reported, never hidden by silent regeneration | D-47.1 | Q11.3, SV-17 |
+| D47-V04 | NFR.1 P95 values are calculated at 10 concurrent active users with queue time and predefined failures included/reported | D-47.2 | NFR.1, NFR.2, NV-01 |
+| D47-V05 | 20-user stress and overload results are separate; integrity/security hold, queues stay bounded and recovery succeeds after load reduction | D-47.2 | NFR.2, NFR.3, SV-20 |
+| D47-V06 | Structurally or semantically invalid proposed analytical view is denied publication | D-47.3 | Q20.4, FR-11 |
+| D47-V07 | Catalog mapping activation is atomic and version-consistent; no request mixes incompatible view/catalog versions | D-47.3 | FR-11, Q20.5 |
+| D47-V08 | Only the mail component can reach `smtp-relay.brevo.com:465` with validated TLS; TCP 25 and all other component SMTP egress are blocked | D-47.4 | Q11.9, SV-21 |
+| D47-V09 | Recovery e-mail is disabled by default and in Research/Offline profiles; reset flow preserves 15-minute single use, rate limits and Admin MFA | D-47.4 | Q11.6, Q11.7, SV-06 |
+| D47-V10 | Inventory and HR each sum to 7/4/1 + 7/4/1 + 22/11/3 = 60; combined totals 72/38/10 = 120; family IDs never cross splits | D-47.5 | Q08.1–Q08.3, RV-01 |
+| D47-V11 | At least 5 Development/Validation and 10 held-out speaker IDs exist with empty intersection; the formal set remains 96 intents/192 recordings | D-47.6 | Q08.2, Q08.10, RV-12–RV-14 |
+| D47-V12 | Frozen labelled fixtures give identical SSER root-cause classification under P2/P4; pure numerical and technical failures remain in auxiliary/applicable metrics | D-47.7 | Q08.5, RV-08–RV-09 |
+| D47-V13 | Hosted transcript request without any required ethics/consent/provider/redaction/Team-Leader authorization fails closed; raw audio always fails | D-47.8 | Q11.10, Q20.10, Q08.10 |
+| D47-V14 | Matched P2/P4 and text/voice manifests pin one exact provider/model/configuration; privacy-blocked hosted runs use the same selected local LLM | D-47.8 | Q08.4, RV-06–RV-07 |
+| D47-V15 | Repository, branches, PR artifacts, issues and CI logs contain no held-out questions or gold; only approved non-sensitive hashes/manifests may appear | D-47.9 | Q08.11–Q08.12, RV-02 |
+| D47-V16 | Experiment Runner can read held-out inputs but not gold; Evaluation Runner can read only predictions and required gold; attempts are logged | D-47.9 | Q08.12, RV-02 |
+| D47-V17 | Unauthorized OS account cannot mount/read the VeraCrypt vault or encrypted backup; authorized custodian access is logged and manifest-verified | D-47.9 | Q11.12, Q08.11, RV-04/RV-16 |
+| D47-V18 | Configuration review confirms v6 unchanged, full observability retained, 225-case primary sample retained and mandatory experiments not reduced absent a new approved decision | Conditional boundaries | Q15, NFR.6, Q08.6, Q08.12 |
+
+### D-47 decision-to-verification summary
+
+| Decision | Verification | Status |
+|---|---|---|
+| D-47.1 | D47-V01–V03 | Planned |
+| D-47.2 | D47-V04–V05 | Planned |
+| D-47.3 | D47-V06–V07 | Planned |
+| D-47.4 | D47-V08–V09 | Planned |
+| D-47.5 | D47-V10 | Planned |
+| D-47.6 | D47-V11 | Planned |
+| D-47.7 | D47-V12 | Planned |
+| D-47.8 | D47-V13–V14 | Planned |
+| D-47.9 | D47-V15–V17 | Planned |
+| Conditional matters | D47-V18 | Planned |
