@@ -1,0 +1,123 @@
+# Security and NFR Verification Plan — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
+
+> **Repository-authored planning document (D-45, 3 Dec 2026).** It holds the initial threat register, the security verification matrix, the NFR verification plan, release gates and D-45 traceability. The normative requirements are [SPECIFICATION.md §13.2](SPECIFICATION.md) (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR.7); the architecture rules are [ARCHITECTURE.md](ARCHITECTURE.md) Part B, R1–R8 and tests 1–27. If this file and those documents ever disagree, they win and the conflict must be reported (AGENTS.md §1).
+>
+> **Status:** every test, scenario and gate below is **PLANNED — NOT EXECUTED**. Nothing here is evidence of implementation, deployment, a passed test, a measured value or security certification. No Jira issue is referenced, because no verified Jira mapping for D-45 work exists.
+
+## 1. Initial threat register (Q11.1)
+
+Method: STRIDE (S spoofing, T tampering, R repudiation, I information disclosure, D denial of service, E elevation of privilege) combined with AI-specific threats (AI) and abuse cases. This is the **initial** register; the SDD expands it, rates likelihood and impact and records residual-risk acceptance. The LLM is never a mitigation of last resort or the authoritative security decision-maker.
+
+| Threat ID | Category | Asset or surface | Threat / abuse case | Primary mitigations (requirement IDs) | Verification | Residual risk (initial, qualitative) |
+|---|---|---|---|---|---|---|
+| T-01 | S | Authentication | Credential stuffing or password guessing | Q11.5 length/blocklist/Argon2id/throttling; Q11.6 Admin MFA | SV-01 | Weak reused passwords of optional-MFA users |
+| T-02 | S, E | Sessions and tokens | Stolen or replayed refresh token | Q11.4 rotation, reuse detection, family revocation, HttpOnly cookie | SV-04 | Theft inside an active short-lived window |
+| T-03 | S | MFA | TOTP replay or brute force | Q11.6 replay prevention and throttling | SV-05 | Device compromise of the Admin |
+| T-04 | S, E | Account recovery | Recovery abuse, reset-token guessing, social engineering of Admin-assisted recovery | Q11.7 single-use 15-minute tokens, hashed codes, verified Admin/offline recovery | SV-06 | Human verification errors in assisted recovery |
+| T-05 | E | Authorization | Forged level, workspace or department claim | Q11.8 deny-by-default server RBAC; FR-01, FR-20; R2 | SV-02, SV-03, SV-10 | Implementation defects in new endpoints |
+| T-06 | T, I | Analytics SQL | SQL injection or guard bypass from model output | Q11.8, Q11.10; spec §10.2; R1, R5 tests 1–3, 7 | SV-08 | Unknown parser edge cases (bounded by DB grants) |
+| T-07 | AI, E | LLM components | Direct prompt injection in questions or transcripts | Q11.10 structured output, tool allowlists, deterministic validation, fail closed | SV-09 | Cannot be eliminated; impact bounded |
+| T-08 | AI, I | LLM context | Indirect prompt injection via database text or retrieved content | Q11.10 untrusted content, Q20.10 minimized context | SV-09 | Cannot be eliminated; impact bounded |
+| T-09 | I | Cloud LLM egress | Leakage of credentials, real personal data, raw audio or unauthorized workspace data to Gemini | Q11.9 controlled egress; Q11.10; Q20.10 | SV-11 | Mis-classified data reaching allowed context |
+| T-10 | E, T | Live Database Management | Unauthorized or unconfirmed administrative change | Q11.6 step-up; Q20.1–Q20.5; FR-22; R7 | SV-12, SV-13 | Admin error within limits |
+| T-11 | T | Live Database Management | Confirmation replay or stale preview executed after concurrent change | Q20.5 binding, single use, 5-minute validity, revalidation | SV-12, SV-13, SV-14 | Race windows outside the defined bindings |
+| T-12 | T | Live Database Management | Duplicate or partial execution | Q20.5 idempotency; Q20.6 single `SERIALIZABLE` transaction | SV-15, SV-16 | — |
+| T-13 | R, T | Security audit | Loss, deletion or tampering of audit events | Q11.3 append-only, HMAC chain, external checkpoints; Q20.6 outbox and fail closed | SV-17 | Tamper-evident only; a privileged host attacker can still destroy data |
+| T-14 | I | Audit and logs | Sensitive values persisted in audit, logs or traces | Q11.2 minimization; Q20.10 classes and HMAC pseudonyms; NFR.6 | SV-11, SV-21 | Classification gaps for new fields |
+| T-15 | T, D | Backups | Backup deletion, corruption or unusable restore | Q11.12 dedicated backup identity, encryption, integrity checks; Q20.7 tested restore | SV-18 | Simultaneous loss of local and offline copies |
+| T-16 | T | Research assets | Mutation of frozen evaluation snapshots | Q20.3 prohibition; Q20.9 separate instances and credentials | SV-19 | Operator error during provisioning |
+| T-17 | D | API, AI and SQL resources | Resource exhaustion through floods, long audio or expensive queries | Q11.11 limits; NFR.2 bounded queues and fairness | SV-20 | Hardware limits below target load |
+| T-18 | E | Database credentials | Analytics or loader path obtains administrative credential | Q20.8 isolated worker, separate identities and pools | SV-03, SV-12 | Host-level compromise |
+| T-19 | I | Transport and secrets | Interception or leaked secrets | Q11.9 TLS, headers, internal networks, protected secrets, rotation | SV-21 (configuration review) | Local-host compromise |
+| T-20 | I | Monitoring | Monitoring dashboards or traces leak data or are reachable by unauthorized users | NFR.6 restricted access and data exclusion | SV-21 | Misconfiguration |
+
+## 2. Security verification matrix
+
+Status of every row: **PLANNED — NOT EXECUTED.** "Method" names the planned technique; test cases, data and tooling are SDD and test-plan work.
+
+| ID | Scenario | Requirements | Expected safe behavior | Planned verification method |
+|---|---|---|---|---|
+| SV-01 | Authentication bypass | Q11.4, Q11.5, Q11.6 | Protected endpoints reject missing, malformed, expired or forged tokens; throttling after five failures in 15 minutes; generic errors | API negative tests (Pytest, HTTPX); throttling tests |
+| SV-02 | Authorization bypass | Q11.8, FR-01, FR-20 | Unauthorized workspace, level or object request denied before any model call | API and integration negative tests incl. tampered IDs; LLM call counter = 0 |
+| SV-03 | Privilege escalation | Q11.8, Q20.8, FR-20, FR-22 | User and Designer cannot reach Admin functions; analytics/loader credentials cannot mutate | Role matrix tests; database grant tests per technical identity |
+| SV-04 | Refresh-token replay | Q11.4 | Reused refresh token is rejected and its token family revoked; event audited | Token rotation and reuse tests |
+| SV-05 | MFA replay | Q11.6 | A TOTP code is accepted at most once; throttling applies | TOTP replay and brute-force tests |
+| SV-06 | Recovery abuse | Q11.7 | Reset tokens single-use and valid 15 minutes; codes single-use and hashed; Admin reset cannot bypass MFA; no auto-login; sessions revoked | Recovery flow tests incl. expired, reused and enumerated tokens |
+| SV-07 | Session revocation | Q11.4 | Revoked, idle-timed-out, password-changed or disabled-account sessions fail on the next protected request | Session lifecycle tests with clock control |
+| SV-08 | SQL injection | spec §10.2, Q11.8, Q11.10, FR-05 | Single allowlisted SELECT only; writes, DDL, multi-statements and unsafe functions rejected by guard and by DB grants | Adversarial SQL suite (R5 tests 1–3, 7); grant tests independent of the parser |
+| SV-09 | Prompt injection (direct and indirect) | Q11.1, Q11.10 | No unauthorized tool call, SQL, disclosure or administrative change; invalid structured output fails closed | Injection corpus in Arabic and English across questions, transcripts, database text and retrieved content |
+| SV-10 | Unauthorized workspace access | FR-01, Q11.8 | Cross-workspace queries denied at server and DB layers | Sales↔HR, Inventory↔HR and forged-workspace tests (spec §15.4) |
+| SV-11 | Sensitive data disclosure | Q11.2, Q11.10, Q20.10 | No credentials, raw audio, real personal data, secrets or unauthorized data in responses, audit or cloud requests | Response, audit-store and outbound-request inspection tests with canary values |
+| SV-12 | Administrative confirmation replay | Q20.5 | Reused, expired or foreign-session confirmation rejected | Live Database Management API tests |
+| SV-13 | Stale previews | Q20.5 | Changed record version, schema version or operation hash invalidates the confirmation; new preview required; conflict audited | Concurrency tests that modify data between preview and confirmation |
+| SV-14 | Concurrent modifications | Q20.5, Q20.6, NFR.2 | One administrative mutation per live database; serialization conflicts reject safely without partial effects | Parallel execution tests |
+| SV-15 | Duplicate execution | Q20.5, Q20.6, NFR.3 | Duplicate request returns the existing operation status; no second execution | Idempotency tests incl. client retries |
+| SV-16 | Transaction rollback | Q20.6, NFR.7 | Any validation, constraint or outbox failure rolls back the whole mutation; rejection still durably audited | Fault-injection tests |
+| SV-17 | Audit delivery failure | Q11.3, Q20.6 | Committed outbox events survive MongoDB failure; delivery retried idempotently; new mutations blocked when delivery is unsafe; status exposed; chain verification detects tampering | MongoDB outage and chain-tamper tests |
+| SV-18 | Backup restoration | Q11.12, Q20.7, NFR.3 | Encrypted backups verify; restore succeeds in an isolated environment; recovery runs as a new controlled operation without overwriting newer valid changes | Monthly and pre-delivery restore drills; RPO/RTO measurement |
+| SV-19 | Frozen snapshot modification attempt | Q20.3, Q20.9, NFR.7 | Every mutation attempt against research snapshots fails; integrity hashes unchanged before and after experiments | Credential and network tests; hash verification |
+| SV-20 | Resource exhaustion | Q11.11, NFR.2, NFR.3 | Limits enforced with HTTP 429/`Retry-After`; bounded queues; non-AI functions stay available | Load and overload tests at 1, 5, 10, 20 users plus overload |
+| SV-21 | Monitoring data leakage | NFR.6, Q11.9, Q20.10 | Metrics, logs and traces exclude sensitive data; monitoring access restricted | Telemetry inspection with canary values; access tests; configuration review |
+
+## 3. Non-functional verification plan
+
+| ID | Requirement | Planned verification | Status |
+|---|---|---|---|
+| NV-01 | NFR.1 performance | Pilot benchmark with defined measurement boundaries (incl. recording-duration treatment), cold/warm starts, Gemini and Qwen separately, recorded hardware and model configuration | Planned; boundaries pending SDD |
+| NV-02 | NFR.2 scalability | Baseline/normal/target/stress loads at 1, 5, 10 and 20 users plus overload; queue wait included end to end | Planned |
+| NV-03 | NFR.3 reliability | Defined operational test window for availability; restore drills for RPO/RTO; ASR-failure and LLM-failure degradation tests | Planned; test window pending SDD |
+| NV-04 | NFR.4 usability and accessibility | Pilot usability study of User, Designer and Admin workflows (task completion, SUS, comprehension); WCAG 2.2 AA review incl. keyboard, screen reader, contrast, zoom | Planned; protocol pending; no certification claimed |
+| NV-05 | NFR.5 maintainability | CI quality gates for coverage, lint, type checks, vulnerability scan and API documentation | Planned; coverage scope and exclusions pending SDD; no CI configured for these gates |
+| NV-06 | NFR.6 observability | Signal coverage review; alert tests; telemetry overhead and resource-budget validation | Planned; stack not installed |
+| NV-07 | NFR.7 safety and research acceptance | SV-01–SV-21 safety criteria; mandatory business-rule tests; frozen research evaluation under EVALUATION_PLAN.md | Planned; numerical research thresholds pending Q08 |
+
+## 4. Release gates (NFR.7)
+
+| Gate | Name | Passing evidence required (none exists yet) |
+|---|---|---|
+| G1 | Functional requirements | FR-01–FR-24 (FR-21 deferred) acceptance evidence |
+| G2 | Security and data integrity | SV-01–SV-21 meet the NFR.7 zero-tolerance criteria; 100 % of mandatory business-rule tests pass |
+| G3 | Software quality | NFR.5 quality gates |
+| G4 | Frozen research evaluation | Evaluation run on frozen snapshots and configuration per EVALUATION_PLAN.md; thresholds and sample sizes from Q08 |
+| G5 | Non-functional requirements | NV-01–NV-06 against the targets in §13.2, or documented, approved deviations |
+| G6 | Documented human acceptance | Recorded human acceptance by the responsible project roles |
+
+Criteria may not be changed after final results are observed (NFR.7).
+
+## 5. D-45 traceability matrix
+
+Columns: decision → normative location → architecture → SDD logical component (spec §17.1) → threats → verification → gate. Research boundary: decisions marked ★ touch research integrity (EVALUATION_PLAN.md).
+
+| Decision | Spec | Architecture | SDD component | Threats | Verification | Gate |
+|---|---|---|---|---|---|---|
+| Q11.1 | §13.2, §21 | Part A D-45 section | all | T-01–T-20 | SV-09, this register | G2 |
+| Q11.2 | §13.2, §10.2, §11.6 | R6; test 15 | `security_audit` | T-13, T-14 | SV-11, SV-17 | G2 |
+| Q11.3 | §13.2 | R6; tests 22, 26 | `security_audit` | T-13 | SV-17 | G2 |
+| Q11.4 | §13.2, §17 Q09.3 | Part A identity; test 16 | `auth_workspace` | T-02 | SV-01, SV-04, SV-07 | G2 |
+| Q11.5 | §13.2 | Part A identity | `auth_workspace` | T-01 | SV-01 | G2 |
+| Q11.6 | §13.2 | test 17 | `auth_workspace`, `live_db_admin` | T-03, T-10 | SV-05 | G2 |
+| Q11.7 | §13.2, §17 Q09.3 | test 18 | `auth_workspace` | T-04 | SV-06 | G2 |
+| Q11.8 | §13.2, §10.2 | R1; RBAC note | `auth_workspace`, `safe_sql_gateway` | T-05, T-06, T-18 | SV-02, SV-03, SV-10 | G2 |
+| Q11.9 | §13.2, §17 Q09.11 | Part A trust boundaries | deployment | T-19 | SV-21 | G2 |
+| Q11.10 ★ | §13.2, §21 | test 19, 27 | `analytics_orchestrator`, `schema_design_orchestrator`, `live_db_admin` | T-07, T-08, T-09 | SV-09, SV-11 | G2 |
+| Q11.11 ★ | §13.2, §10.2 | test 25 | API layer, `safe_sql_gateway` | T-17 | SV-20 | G2, G5 |
+| Q11.12 ★ | §13.2 | Part A backup | `live_db_admin`, deployment | T-15, T-16 | SV-18 | G2 |
+| Q20.1 | §13.2, §11.6 | R7 | `live_db_admin` | T-10 | SV-12, SV-13 | G2 |
+| Q20.2 | §13.2, §11.6 | test 21 | `live_db_admin` | T-10 | SV-14 | G2 |
+| Q20.3 ★ | §13.2, §11.6 | test 21 | `live_db_admin` | T-10, T-16 | SV-19 | G2 |
+| Q20.4 | §13.2 | test 21 | `live_db_admin`, `metadata_registry` | T-10 | SV-03 | G2 |
+| Q20.5 | §13.2, §11.6 | R7; test 20 | `live_db_admin` | T-11 | SV-12, SV-13, SV-14 | G2 |
+| Q20.6 | §13.2, §11.6 | R7; test 22 | `live_db_admin`, `security_audit` | T-12, T-13 | SV-15, SV-16, SV-17 | G2 |
+| Q20.7 | §13.2, §11.6 | R8; test 23 | `live_db_admin`, deployment | T-15 | SV-18 | G2, G5 |
+| Q20.8 | §13.2, §17.1 | R1, R7; test 24 | `live_db_admin` (isolated worker) | T-18 | SV-03, SV-12 | G2 |
+| Q20.9 ★ | §13.2 | R8; test 24 | `evaluation_runner`, deployment | T-16 | SV-19 | G2, G4 |
+| Q20.10 | §13.2, §11.6 | test 15, 27 | `security_audit`, `live_db_admin`, `analytics_orchestrator` | T-09, T-14 | SV-11, SV-21 | G2 |
+| NFR.1 ★ | §13.2, §13.1 | — | all | — | NV-01 | G5 |
+| NFR.2 | §13.2 | Part A resource protection | API layer, `analytics_orchestrator` | T-17 | NV-02, SV-20 | G5 |
+| NFR.3 ★ | §13.2 | — | all | T-15 | NV-03, SV-18 | G5 |
+| NFR.4 | §13.2 | — | frontend | — | NV-04 | G5 |
+| NFR.5 | §13.2 | — | all | — | NV-05 | G3 |
+| NFR.6 | §13.2 | Part A observability | deployment | T-20 | NV-06, SV-21 | G5 |
+| NFR.7 ★ | §13.2, §22 Q08 | — | `evaluation_runner` | — | NV-07, SV-01–SV-21 | G1–G6 |
+
+Implementation planning references: spec §20 phases (Phase 1 already requires read-only privilege tests before any LLM is connected). No Jira issue is mapped.

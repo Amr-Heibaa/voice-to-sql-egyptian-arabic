@@ -2,8 +2,10 @@
 
 > **Repository note (updated 2 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
 >
-> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `5e271890ea84e102423f03c5daa159d3343d21796a2c246b18e4960e633557d7` (after D-41: `335685caa699d4d31ca33e06a879582a43d1afbdbe4183c6a690995d625cf37e`).
-> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722` (after D-41: `5f1d32b849289d10e4c19e8453b92d8b47b587f2d667ca343963d5ce30fe6df5`).
+> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0` (after D-44: `63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff`).
+> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430` (after D-43: `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722`).
+>
+> **D-45** (3 Dec 2026) adds the approved security, Live Database Management and operations architecture (Part A) and rules R6–R8 with tests 16–27 (Part B). It preserves every D-41–D-44 boundary and is not implementation evidence.
 >
 > The normative processing order is [SPECIFICATION.md §8.1](SPECIFICATION.md); the conceptual architecture is SPECIFICATION.md §7.
 
@@ -17,7 +19,7 @@
 
 ## Part A — System architecture and demonstration contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff" amendment="D-31,D-40,D-41,D-42,D-43,D-44" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45" -->
 # V3.1 System Architecture and Demonstration Contract
 
 **State:** planned/approved by team as the target architecture; **not implemented**.
@@ -59,7 +61,7 @@
 
 Roles can be combined by explicit backend authorization, but no user is allowed to choose a new role by merely switching a UI card.
 
-**D-40 authorization levels:** **User** = `sales_analyst`, `inventory_analyst`, `hr_analyst` (chat, own history and saved reports; no Schema Design); **Designer** = `designer` (everything a User has, plus Schema Design; approval, publishing, live DDL, live DML and Live Database Management stay outside it). D-42 confirms this proposal-only boundary as an internal team decision and does not claim company-representative confirmation. **Admin** = `admin` (everything, including every user's saved items, direct editing of any schema design through the AI, and **Live Database Management** of structure and records, `db.manage`, spec §11.6, D-41). Each level includes the level below. `operator` stays a separate human duty, not a fourth level. A Business Owner is a business persona, not a role (D-41).
+**D-40 authorization levels:** **User** = `sales_analyst`, `inventory_analyst`, `hr_analyst` (chat, own history and saved reports; no Schema Design); **Designer** = `designer` (everything a User has, plus Schema Design; approval, publishing, live DDL, live DML and Live Database Management stay outside it). D-42 confirms this proposal-only boundary as an internal team decision and does not claim company-representative confirmation. **Admin** = `admin` (everything, including every user's saved items, direct editing of any schema design through the AI, and **Live Database Management** of structure and records, `db.manage`, spec §11.6, D-41). Each level includes the level below. `operator` stays a separate human duty, not a fourth level. A Business Owner is a business persona, not a role (D-41). *D-45:* the PostgreSQL identities of Q11.8 (`sales_ro`, `inventory_ro`, `hr_ro`, `loader_rw`, `db_manager`, `auth_service`) are technical credentials selected by the backend, not additional application roles or levels.
 
 ## Approved implementation architecture (D-43; not implemented)
 
@@ -71,6 +73,21 @@ Roles can be combined by explicit backend authorization, but no user is allowed 
 - **Verification tooling:** Pytest, HTTPX, Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook.
 
 These are approved design selections, not evidence of installed dependencies, implemented endpoints, passed tests or deployment. Final research-evaluation LLM version, detailed API contracts, hardware configuration, security policies and performance thresholds remain design work.
+
+## Security, Live Database Management and operations architecture (D-45; not implemented)
+
+Normative requirements: spec §13.2 (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR.7). Verification plan: [SECURITY_AND_NFR_VERIFICATION.md](SECURITY_AND_NFR_VERIFICATION.md).
+
+- **Trust boundaries:** browser → controlled reverse proxy (TLS 1.3 preferred, 1.2 minimum; CSP, HSTS, CORS, CSRF) → Modular Monolith API. PostgreSQL, MongoDB, Ollama and ASR sit on restricted internal networks; the only planned external egress is controlled HTTPS to Gemini. User input, retrieved content, database text and model output are untrusted at every boundary (Q11.9, Q11.10).
+- **Identity and sessions:** short-lived access tokens held in frontend memory; rotating refresh tokens in HttpOnly, Secure, SameSite cookies, hashed server-side with reuse detection and family revocation; server-side sessions checked on every protected request; mandatory TOTP MFA and step-up for the Admin (Q11.4–Q11.7).
+- **Authorization layers:** deny-by-default server RBAC and workspace authorization before any model call; backend-selected technical database identities (`sales_ro`, `inventory_ro`, `hr_ro`, `loader_rw`, `db_manager`, `auth_service`, plus separate audit and backup identities); approved views and columns only for analytics; MongoDB object-level checks in deterministic code (Q11.8, Q20.8). These identities are not application roles.
+- **Administrative execution path:** Admin request → LLM structured proposal (Pydantic-validated) → deterministic record resolution, allowlist, limit and risk checks → server-stored proposal and preview → confirmation bound to operation ID, versions, canonical hash, Admin session and affected records (5-minute single use; double for destructive) → verified pre-operation recovery artifact → isolated administrative worker with its own credential and pool → one `SERIALIZABLE` PostgreSQL transaction that revalidates and writes the audit outbox atomically → idempotent outbox delivery to MongoDB (Q20.1–Q20.8). One administrative mutation per live database at a time (NFR.2).
+- **Audit:** append-only security audit in MongoDB with minimized, classified fields, an HMAC chain with external checkpoints, read-only Admin access that is itself audited, and retention classes of 30, 90 and 365 days; operational monitoring, conversation history and research traces are separate stores (Q11.2, Q11.3, Q20.10).
+- **Backup and recovery:** daily PostgreSQL and MongoDB full backups (14 days), weekly encrypted offline copy (8 weeks), per-operation DML (30 days) and DDL (90 days) recovery artifacts, a dedicated backup identity the application Admin cannot use to delete protected backups, isolated restore first, and recovery as a new controlled operation (Q11.12, Q20.7).
+- **Environment isolation:** separate PostgreSQL instances, networks, credentials and Docker Compose profiles for Live (seed 100) and the immutable Primary (seed 42) and Robustness (seed 2026) research snapshots; the administrative worker cannot reach research databases (Q20.9).
+- **Resource protection and observability:** per-user, per-IP and endpoint rate limits, bounded AI queues and concurrency budgets, circuit breakers and explicit truncation (Q11.11, NFR.2); structlog, OpenTelemetry, Prometheus, Grafana OSS, Loki and Tempo with correlation IDs, restricted access and sensitive-data exclusion (NFR.6).
+
+All of the above is approved design, not deployed or tested infrastructure. Physical grants, allowlists, the worker command contract, outbox schema, checkpoint mechanics, cross-store restore coordination, hardware and resource budgets remain SDD work.
 
 ## Data readiness requirements
 
@@ -92,7 +109,7 @@ The professor favors a brief, visual **high-level overview**, not the detailed f
 
 ## Part B — Read-only SQL, schema approval and department governance contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722" amendment="D-31,D-40,D-41,D-43" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430" amendment="D-31,D-40,D-41,D-43,D-45" -->
 # Read-Only SQL, Schema Approval, and Department Governance Contract
 
 **Purpose:** This document prevents the most dangerous misunderstanding in the combined project: *a system that proposes database schemas is not allowed to execute unrestricted SQL through its Analytics endpoint*.
@@ -111,11 +128,13 @@ The professor favors a brief, visual **high-level overview**, not the detailed f
 | Save a result to own archive | Any user, own results (D-40) | `archive.save` | New version in the user's archive in the document store |
 | View other users' saved items | Admin only (D-40) | `archive.read_all` | Read only, audited |
 | Edit a schema design directly (through the AI) | Admin only (D-40) | `schema.edit` | New version with diff and checks, **not DDL** |
-| Interactively change the structure or the business records of the live demo-company database | Admin only (D-40, D-41) | `db.manage` | Live Database Management mode only: AI-proposed structured change deterministically compiled into SQL DDL or parameterized DML, checks, before/after diff or record-level preview, backup, explicit confirmation of that exact operation (second if destructive), one transaction with rollback, separate admin credential, audit; model-written SQL never executed directly; never Ask Data, never another system. Dataset imports stay with the operator's `data.load` path |
+| Interactively change the structure or the business records of the live demo-company database | Admin only (D-40, D-41) | `db.manage` | Live Database Management mode only: AI-proposed structured change deterministically compiled into SQL DDL or parameterized DML, checks, before/after diff or record-level preview, backup, explicit confirmation of that exact operation (second if destructive), one transaction with rollback, separate admin credential, audit; model-written SQL never executed directly; never Ask Data, never another system. Dataset imports stay with the operator's `data.load` path. *D-45:* MFA step-up, Q20.2 limits, Q20.3 risk classes and prohibitions, Q20.5 confirmation binding, isolated administrative worker and Transactional Outbox (Q20.6, Q20.8) |
+| Read security audit records | Admin only (D-45, Q11.3) | `audit.read` | Read only; every access is itself audited; Users and Designers never read security audit records |
+| Manage database roles and grants | Operator only (D-45, Q11.8, Q20.3, Q20.8) | Not an application action | Never through the application or the LLM; new objects stay denied until reviewed and allowlisted |
 
 ## Rule R1: keep analytics credentials read-only
 
-Use an `analyst_ro` PostgreSQL role or separate department-scoped read-only roles with `SELECT` on allowed analytic views, not source write tables. Revoke risky default grants, restrict `search_path`, use read-only transactions, timeouts, row limits, no dynamic SQL execution and audited, parameterized queries as appropriate. Keep the data loader's `loader_rw` separate. A parser alone does not establish security. *D-41:* the admin credential of Live Database Management is separate from `analyst_ro` and from `loader_rw`; neither the analytics path nor the loader ever holds it.
+Use an `analyst_ro` PostgreSQL role or separate department-scoped read-only roles with `SELECT` on allowed analytic views, not source write tables. Revoke risky default grants, restrict `search_path`, use read-only transactions, timeouts, row limits, no dynamic SQL execution and audited, parameterized queries as appropriate. Keep the data loader's `loader_rw` separate. A parser alone does not establish security. *D-41:* the admin credential of Live Database Management is separate from `analyst_ro` and from `loader_rw`; neither the analytics path nor the loader ever holds it. *D-45 (Q11.8, Q20.8):* the department-scoped option is selected (`sales_ro`, `inventory_ro`, `hr_ro`); the administrative credential (`db_manager`) is held only by the isolated administrative worker; authentication (`auth_service`), audit and backup identities are separate; no application identity is a PostgreSQL superuser; role and grant changes are operator-only.
 
 *D-43 implementation selection:* SQLAlchemy 2.x, Psycopg 3, Alembic and SQLGlot plus custom guards implement parts of this contract; their selection does not replace PostgreSQL grants, separate credentials, server authorization, allowlists, BIR↔SQL consistency checks, parameterized administrative record values or deterministic compilation of administrative SQL.
 
@@ -147,13 +166,37 @@ Every answer and proposed schema should refer to `company_id`, `workspace_id`, `
 12. *(D-41)* Ask Data rejects every mutation (INSERT, UPDATE, DELETE, DDL), also for an authenticated Admin.
 13. *(D-41)* Record changes bind values as parameters; invalid types or values and constraint violations are rejected and leave no partial change.
 14. *(D-41)* In Live Database Management, model-written SQL (in a proposal, a request or a record value) is never executed directly; only administrative SQL compiled deterministically from a validated structured change proposal can run.
-15. *(D-41)* Every Live Database Management action leaves an audit record (request, proposal, compiled SQL and parameters, authorization decision, confirmations, outcome, actor, time) within the existing authorization and privacy rules; Schema Design approval changes nothing in the live database.
+15. *(D-41)* Every Live Database Management action leaves an audit record (request, proposal, compiled SQL and parameters, authorization decision, confirmations, outcome, actor, time) within the existing authorization and privacy rules; Schema Design approval changes nothing in the live database. *(D-45)* The audit record holds minimized metadata, protected identifiers and fingerprints; Confidential and Restricted values appear only in the encrypted recovery artifact (Q11.2, Q20.10).
+16. *(D-45)* A reused refresh token revokes its token family; revoked, expired, idle-timed-out or password-changed sessions are rejected on the next protected request (Q11.4).
+17. *(D-45)* Admin access without valid TOTP MFA and step-up is denied; a replayed TOTP code is rejected; reauthentication never substitutes for operation confirmation (Q11.6).
+18. *(D-45)* Recovery tokens and recovery codes are single-use and expire as specified; Admin password reset cannot bypass MFA; recovery revokes affected sessions (Q11.7).
+19. *(D-45)* Direct and indirect prompt injection (in questions, transcripts, database text and retrieved content) cannot cause an unauthorized tool call, SQL execution, data disclosure or administrative change (Q11.10).
+20. *(D-45)* A confirmation that is expired, reused, bound to another Admin session or to a changed operation hash, record version or schema version is rejected and requires a new preview (Q20.5).
+21. *(D-45)* Operations above the Q20.2 limits, unbounded or undefined effects, hidden cascades, `TRUNCATE`, role or grant changes and changes to authentication, session, permission, audit, catalog or research objects are rejected (Q20.2–Q20.4).
+22. *(D-45)* A duplicate operation request returns the existing status without re-execution; a failed outbox write rolls the mutation back; new mutations are blocked while mandatory audit delivery is unsafe; rejected and failed operations are still durably audited (Q20.6).
+23. *(D-45)* An operation whose mandatory backup or recovery artifact cannot be prepared and verified is rejected; restore runs first in an isolated environment and never mutates frozen research snapshots (Q20.7).
+24. *(D-45)* Analytics, loader and evaluation credentials cannot perform administrative mutations, and the administrative worker cannot reach research databases (Q20.8, Q20.9).
+25. *(D-45)* Rate, size, duration, concurrency and queue limits answer with HTTP 429 and `Retry-After` where appropriate and never retry an administrative mutation automatically (Q11.11, NFR.2).
+26. *(D-45)* User and Designer cannot read security audit records; Admin audit reads are read-only and themselves audited (Q11.3).
+27. *(D-45)* Metrics, logs, traces and cloud-LLM requests contain no credentials, tokens, raw audio, secrets or unauthorized workspace data (Q11.10, Q20.10, NFR.6).
+
+## Rule R6: security audit is minimized, separate and tamper-evident (D-45)
+
+Security audit events follow Q11.2: structured, classified and minimized before persistence, separate from operational monitoring, conversation history and research records. Writers are append-only; integrity uses an HMAC chain with protected, versioned keys and external checkpoints; retention follows Q11.3 and also governs corresponding backups. The Admin reads audit records through `audit.read` only, and that access is itself audited. Mandatory administrative audit that cannot be persisted blocks the mutation (fail closed). The store is tamper-evident, not tamper-proof.
+
+## Rule R7: administrative mutations are bound, isolated and transactional (D-45)
+
+Live Database Management executes only a server-stored, validated structured proposal whose confirmation is bound to its operation ID, target identities, record and schema versions, canonical hash, Admin identity and session, before/after values, affected records and risk class (Q20.5). An isolated administrative worker with its own credential, pool and network policy runs it in one `SERIALIZABLE` PostgreSQL transaction that revalidates authorization, versions, predicates and invariants and writes the audit outbox atomically (Q20.6, Q20.8). Mutations are never retried automatically; outbox delivery may be. No database transaction stays open while waiting for a human.
+
+## Rule R8: recovery and research isolation are verified (D-45)
+
+Every permitted operation is preceded by a verified recovery artifact bound to its operation ID and versions (Q20.7). Restores go first to an isolated environment and run as new controlled operations. Live and research PostgreSQL instances, networks, credentials and Compose profiles are separate; research snapshots are immutable and their integrity is checked before and after experiments (Q20.9). Independent PostgreSQL and MongoDB backups do not by themselves form a common recovery point; cross-store coordination is defined in the SDD.
 
 ## Two meanings of the term 'read-only' in this project
 
 **Archived baseline:** The historical V2 and V3-draft snapshots in the registration package (`01_READ_ONLY_V2_BASELINE/`, `01B_READ_ONLY_V3_DRAFT_BASELINE/`; not part of this repository) are preserved without editing. **Database mode:** All user-facing analytics queries must be safe **read-only SQL**. These are independent requirements, and both apply.
 
-**Status:** Proposed engineering contract, not yet proven by implementation or tests.
+**Status:** Proposed engineering contract, not yet proven by implementation or tests. *D-45:* R6–R8 and tests 16–27 are approved requirements; every test is planned and not executed.
 
 
 ## V3.1 additional three-department security gates

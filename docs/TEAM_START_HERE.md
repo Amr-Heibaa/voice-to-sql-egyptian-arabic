@@ -16,11 +16,11 @@ Welcome. This page is the onboarding path for the five team members and for any 
 | Item | State |
 |---|---|
 | Official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* | TA approved (D-33) |
-| V3.1 scope and specification | Team-approved planning baseline through D-44; technology and data/business-rule selections are approved but not implemented/generated |
+| V3.1 scope and specification | Team-approved planning baseline through D-45; technology, data/business-rule, security and non-functional selections are approved but not implemented, generated or measured |
 | System Overview v6 diagram | Approved by the team and the academic supervisor; frozen |
 | University registration form | Submitted 25 Oct 2026 and accepted (Project Team Leader) |
 | Proposal Discussion | **Passed** (Project Team Leader, 1 Dec 2026) |
-| Committee approval of the expanded scope | **Open (Q12)**; the D-40–D-44 additions are not committee-approved |
+| Committee approval of the expanded scope | **Open (Q12)**; the D-40–D-45 additions are not committee-approved |
 | Proposal Document, Presentation, 10% PoC | **Submitted** (Proposal phase completed) |
 | Full application, full-system datasets/recordings and evaluation results | **Completion not independently verified**; keep distinct from the submitted 10% PoC |
 | Current phase | **SRS & SDD, in progress** |
@@ -35,7 +35,7 @@ The live status is always [PROJECT_STATUS.md](../PROJECT_STATUS.md).
 | 2 | [PROJECT_STATUS.md](../PROJECT_STATUS.md) | What is done, approved and pending today | 10 min |
 | 3 | [SPRINT_0.md](SPRINT_0.md) | The three deliverables, milestones, your Jira tasks | 10 min |
 | 4 | [SPECIFICATION.md](SPECIFICATION.md) §1, §3, §5, §8, §10, §15 | The canonical scope and design (read it completely before proposing design changes) | 45 min |
-| 5 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture and the read-only / Admin governance rules R1–R5 | 15 min |
+| 5 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture and the read-only / Admin governance rules R1–R8 (D-45 verification plan: [SECURITY_AND_NFR_VERIFICATION.md](SECURITY_AND_NFR_VERIFICATION.md)) | 15 min |
 | 6 | The guide for your track: [proposal/README.md](proposal/README.md), [presentation/README.md](presentation/README.md) or [poc/POC_KICKOFF.md](poc/POC_KICKOFF.md) | How your deliverable is built | 15 min |
 | 7 | [CONTRIBUTING.md](../CONTRIBUTING.md) and [AGENTS.md](../AGENTS.md) | GitHub workflow and the rules every human and AI agent follows | 15 min |
 
