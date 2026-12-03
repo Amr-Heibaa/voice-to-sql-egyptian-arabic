@@ -8,12 +8,12 @@
 | Abstract | **Student-confirmed final** |
 | Six registration form fields | **Finalized** |
 | University registration form | **SUBMITTED** (25 Oct 2026) **and ACCEPTED** (Project Team Leader) |
-| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-45 additions are not committee-approved |
+| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-46 additions are not committee-approved |
 | Implementation | **10% PoC submitted; completed full system not independently verified.** D-43 selects the full-system stack and does not establish the historical PoC stack |
 | Full-system datasets and recordings | Completed artifacts have **not been independently verified**; planned targets remain in the canonical documents |
 | Evaluation | Completed project evaluation results have **not been independently verified** |
 | Proposal phase (Sprint 0, Jira `CQP`) | **COMPLETED**: Proposal Document, 15-slide Presentation and 10% PoC submitted; Proposal Discussion passed ([docs/SPRINT_0.md](docs/SPRINT_0.md), history) |
-| Current phase | **SRS & SDD, in progress** on the D-42/D-43/D-44/D-45 baseline |
+| Current phase | **SRS & SDD, in progress** on the D-42/D-43/D-44/D-45/D-46 baseline |
 
 Details and approvals: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
@@ -121,6 +121,7 @@ Egyptian-Arabic voice or text
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, demonstration contract and read-only/Admin governance contract |
 | [docs/DATASET_STRATEGY.md](docs/DATASET_STRATEGY.md) | Team-approved dataset strategy (DS-1–DS-8, DS-11) |
 | [docs/EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md) | Evaluation plan: tracks, metrics, fairness and leakage controls |
+| [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) | D-46 research evaluation protocol: benchmark, experiments, metrics, statistics, targets, ethics, reproducibility, traceability and planned verification (nothing collected or run) |
 | [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md) | Final text of the six registration-form fields (form submitted on 25 Oct 2026; text unchanged) |
 | [assets/System-Overview-3840x2160-v6.png](assets/System-Overview-3840x2160-v6.png) | Approved high-level system overview (3840 × 2160) |
 
