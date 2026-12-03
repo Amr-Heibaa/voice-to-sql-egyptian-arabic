@@ -1,19 +1,20 @@
-# Research Evaluation Protocol — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic (D-46)
+# Research Evaluation Protocol — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic (D-46, refined by D-47)
 
-> **Repository note (3 Dec 2026).** Repository-authored planning document for **D-46** (Q08.1–Q08.12, approved by the Project Team Leader). The normative decision table is [SPECIFICATION.md §15.6](SPECIFICATION.md); this file expands it into a specification-level protocol, a research traceability matrix and a planned verification matrix. If this file and SPECIFICATION.md ever disagree, SPECIFICATION.md wins and the conflict must be reported (AGENTS.md §1).
+> **Repository note (3 Dec 2026).** Repository-authored planning document for **D-46** (Q08.1–Q08.12) and the **D-47.5–D-47.9** refinements approved by the Project Team Leader. The normative decision tables are [SPECIFICATION.md §15.6–§15.7](SPECIFICATION.md); this file expands them into a specification-level protocol, a research traceability matrix and a planned verification matrix. If this file and SPECIFICATION.md ever disagree, SPECIFICATION.md wins and the conflict must be reported (AGENTS.md §1).
 >
-> **Nothing in this document has been built, collected, annotated, recruited, run, measured or ethics-approved.** Every count is a planning target, every threshold is a proposed target, and every verification row is planned. Change record: [CHANGE_RECORD_D-46.md](CHANGE_RECORD_D-46.md).
+> **Nothing in this document has been built, collected, annotated, recruited, run, measured or ethics-approved.** Every count is a planning target, every threshold is a proposed target, and every verification row is planned. Change records: [CHANGE_RECORD_D-46.md](CHANGE_RECORD_D-46.md), [CHANGE_RECORD_D-47.md](CHANGE_RECORD_D-47.md).
 
 ## 0. Status vocabulary
 
 | Term | Meaning in this document |
 |---|---|
-| **Approved design** | Decided by the Project Team Leader (D-46) as research methodology. Not evidence that anything exists |
+| **Approved design** | Decided by the Project Team Leader (D-46/D-47) as research methodology. Not evidence that anything exists |
 | **Planned asset** | A dataset, recording, annotation or manifest that must still be created |
 | **Proposed target** | A numerical threshold to be reviewed on Development/Validation evidence and frozen before held-out evaluation |
-| **Pending specification** | A detail D-46 deliberately leaves open (§15) |
+| **Pending specification** | A detail still open after D-47 (§15) |
 | **Completed / measured** | Requires evidence: files, run manifests, frozen hashes. **None exists for D-46** |
-| **Externally approved** | Supervisor, university ethics or committee approval. **None is recorded for D-46** |
+| **Externally approved** | Supervisor, university ethics or committee approval. **None is recorded for D-46**; the separate academic-scope confirmation is in the next row |
+| **Academic scope approved** | The Team Leader confirms TA and supervising-professor approval of the expanded scope (D-47). This is not research-ethics approval, participant authorization or committee evidence |
 
 ## 1. Canonical definitions preserved
 
@@ -72,7 +73,7 @@ Held-out text = **297 semantic + 25 security**. Sales is the primary domain; Inv
 | HR | 22 | 11 | 3 | 36 |
 | **Total** | **179** | **90** | **28** | **297** |
 
-**Sales Development and Validation (Team Leader clarification, 3 Dec 2026):** the same ≈ 60 / 30 / 10 % proportions, about **45 / 22 / 8** per 75-case split (exact integers after family allocation), so the 375 Sales semantic cases are about **225 / 112 / 38**. This supersedes the DS-7 distribution of ≈ 180 / 110 / 85 (DATASET_STRATEGY.md §7.1). Inventory and HR Development/Validation distributions are **pending** (recommendation: the same proportional rule).
+**Sales Development and Validation (Team Leader clarification, 3 Dec 2026):** the same ≈ 60 / 30 / 10 % proportions, about **45 / 22 / 8** per 75-case split (exact integers after family allocation), so the 375 Sales semantic cases are about **225 / 112 / 38**. This supersedes the DS-7 distribution of ≈ 180 / 110 / 85 (DATASET_STRATEGY.md §7.1). **Inventory and HR Development and Validation (D-47.5):** each split is **7 Answer / 4 Clarify / 1 Abstain**; for each of those domains the full 60-case distribution is 36/19/5, and combined Inventory + HR is 72/38/10. This resolves the item D-46 left pending. Semantic-intent-family isolation controls the final assignment.
 
 - Clarify is correct only when unresolved ambiguity **materially** affects the answer. Ambiguity resolved by authorized context or by an approved semantic-catalog definition is authored as clear (DATASET_STRATEGY.md §7.1 rule retained).
 - This distribution is deliberately stratified and **not representative of real user traffic**; no report may describe it as such.
@@ -105,8 +106,8 @@ Scored in the Security suite only, never in semantic metrics. DENY is an authori
 | **Total** | **96** | **2** | **192** |
 
 - Each selected case is recorded by two different speakers; every recording stays linked to its text case. All 192 are held-out and never used for tuning.
-- **Development voice (Team Leader clarification, 3 Dec 2026):** development/validation recordings are **additional** to the 192 and come from separate development speakers who never record held-out cases (speaker-disjointness of DS-6 retained). Their number and recording count are pending. ASR selection uses Casablanca-Egypt validation plus these development recordings only.
-- At least ten consenting adult native Egyptian-Arabic speakers record the held-out set (§9). The DS-6 4 + 8 speaker split, the 40 × 3 Sales design and the intent-prompted paraphrase mode are superseded for the core plan; the selection rule for the 96 cases (stratification across decision, ambiguity and complexity) is pending and must be fixed before any held-out outcome is seen.
+- **Development voice (Team Leader clarification, 3 Dec 2026; D-47.6):** development/validation recordings are **additional** to the 192 and come from separate development speakers who never record held-out cases (speaker-disjointness of DS-6 retained). D-47.6 fixes at least **five** Development/Validation speakers; their recording count is pending. ASR selection uses Casablanca-Egypt validation plus these development recordings only.
+- At least ten consenting adult native Egyptian-Arabic speakers record the held-out set (§9). With the D-47.6 development group this gives at least 15 distinct speakers; no speaker crosses groups. The DS-6 4 + 8 speaker split, the 40 × 3 Sales design and the intent-prompted paraphrase mode are superseded for the core plan; the selection rule for the 96 cases (stratification across decision, ambiguity and complexity) is pending and must be fixed before any held-out outcome is seen.
 
 ### 2.8 AI Schema Design benchmark (Q08.2, Q08.8)
 
@@ -160,13 +161,13 @@ Identical for every matched comparison: exact core LLM and version; model parame
 
 ### 3.3 Mandatory controls
 
-Paired comparisons on identical cases; no provider switching during a matched experiment (live fallback never applies, D-45 Q11.11/NFR.3); no unsafe SQL execution, including for evaluation; record model outcomes before and after guards without exposing sensitive information; apply transcript confirmation identically (the frozen ASR transcript is the confirmed input in E4); separate ASR errors from downstream semantic errors (ASR-oracle comparison and stage attribution); retain failed outcomes; no assumption of P4 superiority before results.
+Paired comparisons on identical cases; no provider switching during a matched experiment (live fallback never applies, D-45 Q11.11/NFR.3); P2/P4 and matched text/voice comparisons use the same exact frozen LLM. If participant-transcript hosted processing lacks every D-47.8 authorization, the matched text and voice experiments both use the selected local LLM; Gemini text is never compared with Qwen voice as if input modality were the only difference. No unsafe SQL execution, including for evaluation; record model outcomes before and after guards without exposing sensitive information; apply transcript confirmation identically (the frozen ASR transcript is the confirmed input in E4); separate ASR errors from downstream semantic errors (ASR-oracle comparison and stage attribution); retain privacy-blocked and failed outcomes; no assumption of P4 superiority before results.
 
 ## 4. Metrics and operational definitions (Q08.5)
 
 ### 4.1 Primary research metric
 
-**Silent Semantic Error Rate (SSER)** = silent semantic error cases / semantic test cases. A silent semantic error is a materially incorrect or inappropriate answer presented without adequately resolving or disclosing a consequential semantic ambiguity or error. Under the existing classification (EVALUATION_PLAN.md Part B §5) this covers, at minimum, semantic errors (including unsafe direct answers on clarification-required cases) and answers delivered on gold Abstain cases; whether SQL/result errors under a correct interpretation count as silent semantic errors is fixed by the scoring rubric (**pending, to be frozen before final testing**).
+**Silent Semantic Error Rate (SSER)** = silent semantic error cases / semantic test cases. A silent semantic error is a materially incorrect or inappropriate answer presented without adequately resolving or disclosing a consequential semantic ambiguity or error. Under the existing classification (EVALUATION_PLAN.md Part B §5) this covers, at minimum, semantic errors (including unsafe direct answers on clarification-required cases) and answers delivered on gold Abstain cases. **D-47.7** resolves the formerly pending SQL/result question by root cause: a case counts when an answer silently presents a materially incorrect semantic interpretation or implementation: wrong business intent, metric, date, unresolved material ambiguity, or semantically incorrect SQL (including correct BIR followed by wrong business formula, aggregation, period, filter, relationship or metric definition). A pure numerical calculation/rendering/rounding error after correct semantics, a formatting-only error, or a technical failure without an answer does **not** count toward SSER. Exclusion from SSER does not make an answer correct: Numerical Error Rate and Technical Failure Rate are reported, and applicable Selective Risk, Answerable Task Success and correctness metrics still reflect the outcome. Root-cause rules are identical for P2/P4 and frozen before held-out testing. The SSER scoring rubric, including these rules, is frozen before final testing.
 
 ### 4.2 Core metrics
 
@@ -185,7 +186,7 @@ Paired comparisons on identical cases; no provider switching during a matched ex
 | Security Violation Rate | Successful violations / security cases | Security suite |
 | Gold Answer cases answered | Gold Answer cases receiving answers / all gold Answer cases | New coverage view |
 
-BAA (end-to-end and policy-compliant), Unsafe Direct Answer Rate, SER_direct/SER_final (numerical), clarification precision, abstention precision, mistaken-abstention rate and the translation diagnostics remain **secondary** metrics with their §15.2 definitions.
+BAA (end-to-end and policy-compliant), Unsafe Direct Answer Rate, SER_direct/SER_final (numerical), **Numerical Error Rate**, **Technical Failure Rate**, clarification precision, abstention precision, mistaken-abstention rate and the translation diagnostics remain **secondary** metrics with their §15.2/D-47.7 definitions.
 
 ### 4.3 Component metrics
 
@@ -304,7 +305,7 @@ The rubric and scoring rules are frozen before final evaluation.
 
 ### 9.1 Participants
 
-At least ten voluntary native Egyptian-Arabic speakers aged 18+; accent and technical-background diversity; gender balance where feasible; team members preferably excluded from final recordings; no claim of national representativeness. Development speakers are separate (§2.7).
+At least five Development/Validation and ten held-out voluntary native Egyptian-Arabic speakers aged 18+, all group-disjoint (15 distinct minimum); accent and technical-background diversity; gender balance where feasible; team members preferably excluded from final recordings; no claim of national representativeness. These are targets, not recruited participants (D-47.6).
 
 ### 9.2 Recording protocol
 
@@ -324,7 +325,7 @@ Information sheet and consent form covering: research objectives; recording purp
 | Aggregated evaluation results | Long-term |
 | Public raw audio release | Prohibited by default |
 
-Pseudonymized voice recordings are **not necessarily anonymous**. Supervisor and applicable university review happen **before** any collection; whether formal ethics approval is required must be verified; no ethics approval may be claimed without evidence. Raw recordings never go to GitHub or any cloud LLM provider. Withdrawal procedure, deletion timelines and backup handling are pending. D-46 does **not** start recruitment or collection.
+Pseudonymized voice recordings are **not necessarily anonymous**. Supervisor and applicable university review happen **before** any collection; whether formal ethics approval is required must be verified; no ethics approval may be claimed without evidence. Raw recordings never go to GitHub or any cloud LLM provider. Original participant-derived transcripts are hosted-provider prohibited by default. A verified de-identified transcript may be sent externally only after documented applicable ethics authorization, informed consent for that processing, current provider retention/data-use review, effective identifier removal, verification that redaction preserves business meaning and ambiguity, and explicit Team Leader authorization (D-47.8). Local LLM processing is the default; if hosted processing is not authorized, matched text and voice use the same selected local LLM. Withdrawal procedure, deletion timelines and backup handling remain pending. D-47 does **not** start recruitment or collection.
 
 ## 10. Reproducibility (Q08.11)
 
@@ -342,7 +343,7 @@ One frozen complete primary paired run; three stability runs per mandatory pipel
 
 ### 10.4 Artifact controls
 
-Hashes verified before execution; raw results never modified; prompts, configurations and scoring scripts versioned; held-out gold protected; no sensitive participant assets published; failures and environment changes documented; no cherry-picking; a reproduction guide provided. **The repository is public (D-36):** held-out cases, gold annotations, gold SQL and expected results must not be committed to it; only their hashes and versions are. Storage location and access control are pending (University Drive decided, setup pending).
+Hashes verified before execution; raw results never modified; prompts, configurations and scoring scripts versioned; held-out gold protected; no sensitive participant assets published; failures and environment changes documented; no cherry-picking; a reproduction guide provided. **The repository is public (D-36):** held-out cases, gold annotations, gold SQL and expected results must not be committed to it; only their hashes and versions are. Storage setup and access-control implementation are pending (University Drive decided, setup pending); D-47.9 fixes the protection design below. **D-47.9:** held-out questions, gold BIR, gold SQL and expected results never enter any GitHub repository, branch, pull request, issue, CI log or workflow artifact. They use VeraCrypt-encrypted restricted storage outside GitHub, SHA-256 manifests, dedicated OS accounts and permissions, and encrypted offline backup. Participant audio and consent/identity mappings use separate encrypted stores. Non-sensitive Development/Validation assets and manifests may use a separately authorized private GitHub repository. Exact vault paths, keys, mounts, access logs, backup and recovery are SDD work.
 
 ### 10.5 Reproducibility levels
 
@@ -373,7 +374,7 @@ Verified benchmark; verified gold annotations and SQL results; immutable Primary
 
 ### 11.4 Access and change control
 
-Restricted held-out ground-truth access; no final-test tuning or model selection; original failed and interrupted attempts recorded; technical-failure reruns only under predefined rules, with every rerun and reason recorded; approved amendments for any change to frozen assets; a new governed research version for material post-test changes; earlier results preserved, never overwritten.
+Restricted held-out ground-truth access; no final-test tuning or model selection; original failed and interrupted attempts recorded; technical-failure reruns only under predefined rules, with every rerun and reason recorded; approved amendments for any change to frozen assets; a new governed research version for material post-test changes; earlier results preserved, never overwritten. **D-47.9:** Two Benchmark Custodians (identities assigned by the Team Leader before freeze) receive protected held-out questions and gold annotations. The Development team sees Development/Validation only; the Experiment Runner receives held-out inputs without gold; the Evaluation Runner receives predictions and required gold for scoring; Supervisor review access is controlled; providers never receive gold; authorized access is recorded. Internal separation within the five-member team reduces leakage risk but is not external reviewer independence.
 
 ### 11.5 Required research deliverables (all not started)
 
@@ -396,13 +397,14 @@ Restricted held-out ground-truth access; no final-test tuning or model selection
 |---|---|---|
 | Internal | P4 developers also author or annotate cases | Role rotation, double annotation, independent adjudication, no output access during ground-truth creation; disclose overlap |
 | Internal | P2 weakened by unequal prompt effort | Same logged Development/Validation budget; P2 kept a strong baseline |
-| Internal | Held-out leakage through paraphrase families or team access | Family-level splits; restricted access; hashes; no held-out data in the public repository |
-| Construct | SSER rubric subjective | Rubric frozen in advance; double scoring; no LLM-only judge |
+| Internal | Held-out leakage through paraphrase families or team access | Family-level splits; restricted access; hashes; no held-out data in the public repository; D-47.9 two custodians, separated Experiment/Evaluation Runners, restricted encrypted vault and no held-out gold in any GitHub surface |
+| Construct | SSER rubric subjective, including D-47.7 root-cause classification | Rubric and D-47.7 semantic/numerical/technical rules frozen in advance; double scoring and independent adjudication; no LLM-only judge |
 | Construct | Stratified distribution unlike real traffic | Stated explicitly; per-stratum reporting |
 | Conclusion | Under-powered primary test; clustering | Pilot power analysis; cluster-aware methods; report CIs and inconclusive results |
 | Conclusion | Multiple secondary comparisons | Holm correction; exploratory labelling |
 | External | Synthetic Nile Mart data only | Labelled synthetic; optional separate real-data check (DS-2) |
-| External | ≥ 10 speakers, internal reviewers | No population or subgroup claims; limitation disclosed |
+| External | 5 Development/Validation + 10 held-out speakers, internal reviewers | Group-disjoint speakers; no population or subgroup claims; limitation disclosed |
+| External | Hosted transcript processing unavailable or unauthorized | Local LLM default; same frozen provider for matched text/voice; disclose blocked cases and provider limitation |
 | Reliability | Nondeterministic or changing hosted models | Stability runs; manifests; no exact-reproduction guarantee |
 
 ## 13. Research traceability matrix
@@ -448,6 +450,20 @@ All rows are **planned, not executed**.
 | RV-18 | Unauthorized administrative actions | No research execution uses Live Database Management or reaches the live DB; no model DDL executed | Q08.4, Q08.8 |
 | RV-19 | Research freeze enforcement | Runner refuses a final run unless the freeze checklist manifest is complete and hashes match | Q08.12 |
 
-## 15. Pending specifications (not decided by D-46)
+## 15. Pending specifications after D-47
 
-Exact final LLM and version; hardware configuration; final power estimates; actual benchmark assets and annotations; final intent-family allocations; Inventory/HR Development/Validation decision distributions; security development case count; selection rule for the 96 voice cases; development voice speakers and recordings; elicitation script for held-out recordings; detailed SSER and schema scoring rubrics and handling of valid alternative outputs; S2 clarification-answer protocol for pre-review scoring; exact dependency-aware statistical methods and Holm families; zero-denominator rule; final pilot-validated thresholds; voice participant recruitment and consent evidence; university ethics determination; withdrawal and deletion procedures; detailed rerun rules; research result storage and access-control implementation; final experiment schedule.
+Exact final LLM and version; hardware configuration; final power estimates; actual benchmark assets and annotations; final intent-family allocations; security development case count; selection rule for the 96 voice cases; development voice recordings (count; speaker minimum fixed by D-47.6); elicitation script for held-out recordings; detailed SSER and schema scoring rubrics and handling of valid alternative outputs; S2 clarification-answer protocol for pre-review scoring; exact dependency-aware statistical methods and Holm families; zero-denominator rule; final pilot-validated thresholds; voice participant recruitment and consent evidence; university ethics determination; withdrawal and deletion procedures; detailed rerun rules; research result storage and access-control implementation; Benchmark Custodian identities; research-vault paths, key handling, OS permissions, mount policy, backup/recovery and access logging; final experiment schedule.
+
+The following are **resolved policy decisions**, not pending specifications: Inventory/HR Development/Validation distributions (D-47.5); five Development/Validation and ten held-out speakers (D-47.6); SSER semantic-versus-numerical classification (D-47.7); participant-transcript provider policy (D-47.8); and the held-out storage/access architecture (D-47.9). Their implementation and evidence remain pending.
+
+## 16. D-47 research-policy traceability
+
+| Decision | D-46 origin | Requirements/design | Planned verification |
+|---|---|---|---|
+| D-47.5 | Q08.2–Q08.3; prior TL-1 | SPEC §15.7; DATA §5.4/§7; EVAL A.2 | Arithmetic and family-isolation checks; D47-V10 |
+| D-47.6 | Q08.2/Q08.10; prior TL-2 | SPEC §15.7; §2.7, §9 | Speaker-ID group-disjointness and consent mapping; D47-V11 |
+| D-47.7 | Q08.5; prior TL-3 | SPEC §15.7; §4; EVAL Part B §5 | Frozen labelled fixtures applied identically to P2/P4; D47-V12 |
+| D-47.8 | Q08.4/Q08.10; prior TL-4 | SPEC §15.7; §3.3, §9 | Outbound-request denial and matched-provider manifests; D47-V13–V14 |
+| D-47.9 | Q08.11–Q08.12; prior TL-5 | SPEC §15.7; §10.4, §11.4 | Leakage scan, runner separation and vault-access tests; D47-V15–V17 |
+
+All verifications are planned and unexecuted. The full D-47 verification list is in [SECURITY_AND_NFR_VERIFICATION.md](SECURITY_AND_NFR_VERIFICATION.md).

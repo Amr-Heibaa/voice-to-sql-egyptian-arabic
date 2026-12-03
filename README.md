@@ -2,18 +2,18 @@
 
 **Misr International University (MIU) · Software Engineering graduation project · V3.1 team-approved planning baseline**
 
-| Item | Status (2 December 2026) |
+| Item | Status (3 December 2026) |
 |---|---|
 | Official title: *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* | **TA approved** (D-33, recorded 24 Oct 2026; replaces *Voice-to-SQL in Egyptian Arabic*, D-29) |
 | Abstract | **Student-confirmed final** |
 | Six registration form fields | **Finalized** |
 | University registration form | **SUBMITTED** (25 Oct 2026) **and ACCEPTED** (Project Team Leader) |
-| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-46 additions are not committee-approved |
+| Expanded-scope academic approval / Q12 | **TA and supervising-professor approval confirmed by the Project Team Leader (D-47).** Separate committee resolution or formal documentary evidence is not established; no approval date or primary artifact was supplied. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-47 additions are not individually committee-approved |
 | Implementation | **10% PoC submitted; completed full system not independently verified.** D-43 selects the full-system stack and does not establish the historical PoC stack |
 | Full-system datasets and recordings | Completed artifacts have **not been independently verified**; planned targets remain in the canonical documents |
 | Evaluation | Completed project evaluation results have **not been independently verified** |
 | Proposal phase (Sprint 0, Jira `CQP`) | **COMPLETED**: Proposal Document, 15-slide Presentation and 10% PoC submitted; Proposal Discussion passed ([docs/SPRINT_0.md](docs/SPRINT_0.md), history) |
-| Current phase | **SRS & SDD, in progress** on the D-42/D-43/D-44/D-45/D-46 baseline |
+| Current phase | **SRS & SDD, in progress** on the D-42–D-47 baseline |
 
 Details and approvals: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
@@ -21,7 +21,7 @@ Details and approvals: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 **New team member or AI agent? Read [docs/TEAM_START_HERE.md](docs/TEAM_START_HERE.md) first.**
 
-- **Current phase:** SRS & SDD: prepare, review and finalize the SRS & SDD from the canonical specification ([docs/SPECIFICATION.md](docs/SPECIFICATION.md), including D-42 and D-43).
+- **Current phase:** SRS & SDD: prepare, review and finalize the SRS & SDD from the canonical specification through D-47 ([docs/SPECIFICATION.md](docs/SPECIFICATION.md)).
 - **Proposal phase deliverables (completed):** (1) the Proposal Document, an IEEE-style Systematic Literature Review with RQ1–RQ5 and a Proposed Solution ([docs/proposal/](docs/proposal/README.md)); (2) a mandatory **15-slide English** presentation ([docs/presentation/](docs/presentation/README.md)); (3) a minimal working **10% implementation / Proof of Concept** ([docs/poc/POC_KICKOFF.md](docs/poc/POC_KICKOFF.md)). All three were submitted and the Proposal Discussion was passed; these pages are kept as the record of that phase.
 - **Proposal-phase tasks (history):** the private Jira project `CQP`, Workstream `CQP-1`. Each issue names the part of the university template it produces and gives the steps and when it is done; no issue contains a ready-made AI prompt. Task map and owners: [docs/SPRINT_0.md](docs/SPRINT_0.md).
 - **Workflow:** feature branch → draft pull request → independent human review → merge only with the owner's explicit authorization ([CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -121,7 +121,8 @@ Egyptian-Arabic voice or text
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, demonstration contract and read-only/Admin governance contract |
 | [docs/DATASET_STRATEGY.md](docs/DATASET_STRATEGY.md) | Team-approved dataset strategy (DS-1–DS-8, DS-11) |
 | [docs/EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md) | Evaluation plan: tracks, metrics, fairness and leakage controls |
-| [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) | D-46 research evaluation protocol: benchmark, experiments, metrics, statistics, targets, ethics, reproducibility, traceability and planned verification (nothing collected or run) |
+| [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) | D-46 research evaluation protocol refined by D-47: benchmark, experiments, metrics, statistics, targets, SSER classification, transcript privacy, held-out protection, ethics, reproducibility, traceability and planned verification (nothing collected or run) |
+| [docs/CHANGE_RECORD_D-47.md](docs/CHANGE_RECORD_D-47.md) | D-47 detailed policy resolution and academic-scope approval provenance |
 | [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md) | Final text of the six registration-form fields (form submitted on 25 Oct 2026; text unchanged) |
 | [assets/System-Overview-3840x2160-v6.png](assets/System-Overview-3840x2160-v6.png) | Approved high-level system overview (3840 × 2160) |
 
