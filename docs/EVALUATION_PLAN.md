@@ -3,7 +3,7 @@
 > **Repository note (staging, 23 Oct 2026).** This file has two parts.
 >
 > - **Part A — Evaluation at a glance** is a navigation summary written for this repository. It adds **no new decisions**: every count and definition is taken from the documents it cites, and **those documents win** if anything here ever disagrees.
-> - **Part B** is an amended derivative of the registration package's evaluation notes. D-42 only resolves Q14: P3 remains an optional English-only ablation while P2 versus P4 remains the mandatory primary comparison. No evaluation method, input or metric changes.
+> - **Part B** is an amended derivative of the registration package's evaluation notes. D-42 resolves Q14: P3 remains an optional English-only ablation while P2 versus P4 remains the mandatory primary comparison. D-44 replaces the old analytics snapshot labels with the approved immutable Primary/Robustness names; it does not change the matched-comparison method, input or metric rules.
 >
 > **Normative definitions** live in [SPECIFICATION.md](SPECIFICATION.md) §15.1–§15.5 and [DATASET_STRATEGY.md](DATASET_STRATEGY.md) §6–§8. Completed project-specific datasets, recording sets and evaluation results have **not been independently verified**. All listed counts remain planned targets unless separately evidenced. Numeric pass/fail thresholds from V2 are not approved for V3.1 (SPECIFICATION.md §15.2, last paragraph).
 
@@ -26,7 +26,7 @@
 
 | Asset | Planned size | Key rules |
 |---|---|---|
-| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** (≈180 Answer · 110 Clarify · 85 Abstain) + **25 security** | Dev ≈25% / test ≈75% by **template family**; two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on snapshots S1 and S2; human-reviewed English equivalent per item (evaluation-only) |
+| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** (≈180 Answer · 110 Clarify · 85 Abstain) + **25 security** | Dev ≈25% / test ≈75% by **template family**; two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on immutable Primary (seed 42) and Robustness (seed 2026) evaluation snapshots; human-reviewed English equivalent per item (evaluation-only) |
 | Inventory acceptance set | ≈60 typed items + 24 recordings (20 test) | Test-only except a 10-item dev slice |
 | HR acceptance set | ≈60 typed items + 24 recordings (20 test) | Synthetic-only data; test-only except a 10-item dev slice |
 | Voice recordings | **192 core** (Sales 144 · Inventory 24 · HR 24; optional ≈260) | ≥10 consenting native speakers (target 12: 4 dev + 8 test); speaker- **and** template-family-disjoint; consent protocol first |
@@ -53,7 +53,7 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact 
 ### A.4 Metrics (definitions: SPEC §15.2 and DATA §7.4)
 
 - **Semantic metrics, on semantic-eligible items only:** end-to-end and policy-compliant Business-Answer Accuracy (BAA); Unsafe Direct Answer Rate; SER_direct and SER_final; selective accuracy/risk with coverage and risk–coverage curves; clarification precision and recall (an unnecessary or wrong-target clarification is a false positive); abstention precision, recall and mistaken-abstention rate.
-- **Supporting:** SQL execution accuracy on S1/S2 (does not certify intent); ASR WER, CER and entity error rate; voice-vs-text decision-change and answer-change rates; latency p50/p95; interaction count; model cost.
+- **Supporting:** SQL execution accuracy on the immutable Primary and Robustness evaluation snapshots (does not certify intent); ASR WER, CER and entity error rate; voice-vs-text decision-change and answer-change rates; latency p50/p95; interaction count; model cost.
 - **Translation diagnostics:** meaning preservation against the human English references (human-judged sample + chrF as secondary); entity preservation; Ambiguity-Preservation Rate and Translation Ambiguity-Collapse Rate.
 - **Error separation:** semantic (business-meaning) errors are reported separately from SQL/result errors, with one primary stage attribution per failure (ASR → translation → BIR/resolver → policy → SQL generation → guard).
 - **Security suite:** gate-DENY correctness, pre-deny LLM invocations (must be 0), restricted-metadata exposures (0), unauthorized SQL executed (0). DENY is a gate outcome, **not** a fourth model decision.
@@ -62,16 +62,17 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact 
 
 ### A.5 Leakage and freeze rules (summary)
 
-1. Generator parameters, catalog, as-of date and test split are frozen and hashed before any P2/P4 test run; prompts iterate on **dev** only, with the same logged budget for P2 and P4.
+1. Freeze and hash schema, generator, versioned YAML configuration, pinned dependencies, semantic catalog, 2026-06-30 reference date, immutable seed-42 Primary and seed-2026 Robustness snapshots, benchmark versions and the test split before any P2/P4 test run. Prompts iterate on **dev** only, with the same logged budget for P2 and P4. The mutable seed-100 Live DB is isolated and never used as an evaluation snapshot.
 2. ASR, normalization, biasing, translation prompt/glossary and few-shot exemplars are chosen on dev data (or public datasets) only, then frozen and hashed.
 3. Human English equivalents, gold SQL and gold results **never** enter a prompt.
 4. No model is trained or fine-tuned.
+5. Independently verify gold SQL and results on both evaluation snapshots. Admin operations and Live Database Management cannot reach either snapshot. Snapshot identifiers never reuse S0/S1/S2, which remain Schema Design evaluation-condition names.
 
 ---
 
 ## Part B — Evaluation notes: translation pipeline, P2/P4 fairness and error separation
 
-<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" source_sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" derivative_sha256="eb672829799525fa42ddfd57c162e325030e02870c04b8420768660693884634" amendment="D-42" -->
+<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_EVALUATION_NOTES_TRANSLATION_PIPELINE.md" source_sha256="08cf6917d1331227b2c21cec34dffe90f436f05fd8297c18901c0520a4621b9c" derivative_sha256="86804ecddf767cc56c597e8293c38e8709fc7efa374c0ce72250ed188a66f988" amendment="D-42,D-44" -->
 # V3.1 Evaluation Notes — Translation Pipeline, P2/P4 Fairness and Error Separation
 
 **Date:** 23 October 2026 · **Status:** evaluation **plan** synchronized with the TA-clarified pipeline; nothing has been run, collected or measured. The normative definitions stay in spec §15.1–§15.2 and dataset strategy §7.4–§7.6. This note explains them in one place and does not override them.
@@ -101,7 +102,7 @@ The TA clarified that the intended pipeline is **Egyptian-Arabic voice → speec
 |---|---|
 | Arabic input | Text condition: the benchmark `question_ar`. Voice condition: **the same frozen ASR transcript** per utterance, generated once |
 | English translation | `q_en` generated **once per frozen Arabic input** by the same frozen translation model, prompt and glossary, cached and reused by all pipelines |
-| Context | Same catalog text, authorized views, as-of date, DB snapshot (S1/S2) |
+| Context | Same catalog text, authorized views, as-of date and immutable Primary/Robustness DB snapshot |
 | Model settings | Same LLM and version, temperature and decoding; same logged prompt-iteration budget on dev only |
 | Interaction | Same one-clarification budget; same deterministic simulated user (`scripted_user_reply`; any other clarification gets "مش فاهم قصدك" and counts as a false positive) |
 | Safety infrastructure | Same authorization gate and AST/allowlist/read-only guard (not credited to either method) |

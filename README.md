@@ -8,12 +8,12 @@
 | Abstract | **Student-confirmed final** |
 | Six registration form fields | **Finalized** |
 | University registration form | **SUBMITTED** (25 Oct 2026) **and ACCEPTED** (Project Team Leader) |
-| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-43 additions are not committee-approved |
+| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-44 additions are not committee-approved |
 | Implementation | **10% PoC submitted; completed full system not independently verified.** D-43 selects the full-system stack and does not establish the historical PoC stack |
 | Full-system datasets and recordings | Completed artifacts have **not been independently verified**; planned targets remain in the canonical documents |
 | Evaluation | Completed project evaluation results have **not been independently verified** |
 | Proposal phase (Sprint 0, Jira `CQP`) | **COMPLETED**: Proposal Document, 15-slide Presentation and 10% PoC submitted; Proposal Discussion passed ([docs/SPRINT_0.md](docs/SPRINT_0.md), history) |
-| Current phase | **SRS & SDD, in progress** |
+| Current phase | **SRS & SDD, in progress** on the D-42/D-43/D-44 baseline |
 
 Details and approvals: [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
