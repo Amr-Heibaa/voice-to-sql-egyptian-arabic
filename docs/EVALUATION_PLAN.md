@@ -5,6 +5,8 @@
 > - **Part A — Evaluation at a glance** is a navigation summary written for this repository. It adds **no new decisions**: every count and definition is taken from the documents it cites, and **those documents win** if anything here ever disagrees.
 > - **Part B** is an amended derivative of the registration package's evaluation notes. D-42 resolves Q14: P3 remains an optional English-only ablation while P2 versus P4 remains the mandatory primary comparison. D-44 replaces the old analytics snapshot labels with the approved immutable Primary/Robustness names; it does not change the matched-comparison method, input or metric rules.
 >
+> - **D-46 (3 Dec 2026)** approves the research evaluation protocol Q08.1–Q08.12 ([SPECIFICATION.md §15.6](SPECIFICATION.md); detail in [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md)). Part A below is updated to it. The counts and split ratios repeated in Part B §7 and §4 item 3 are superseded where D-46 states so; the Part B block itself is unchanged.
+>
 > **Normative definitions** live in [SPECIFICATION.md](SPECIFICATION.md) §15.1–§15.5 and [DATASET_STRATEGY.md](DATASET_STRATEGY.md) §6–§8. Completed project-specific datasets, recording sets and evaluation results have **not been independently verified**. All listed counts remain planned targets unless separately evidenced. Numeric pass/fail thresholds from V2 are not approved for V3.1 (SPECIFICATION.md §15.2, last paragraph).
 
 ## Part A — Evaluation at a glance
@@ -26,12 +28,12 @@
 
 | Asset | Planned size | Key rules |
 |---|---|---|
-| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** (≈180 Answer · 110 Clarify · 85 Abstain) + **25 security** | Dev ≈25% / test ≈75% by **template family**; two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on immutable Primary (seed 42) and Robustness (seed 2026) evaluation snapshots; human-reviewed English equivalent per item (evaluation-only) |
-| Inventory acceptance set | ≈60 typed items + 24 recordings (20 test) | Test-only except a 10-item dev slice |
-| HR acceptance set | ≈60 typed items + 24 recordings (20 test) | Synthetic-only data; test-only except a 10-item dev slice |
-| Voice recordings | **192 core** (Sales 144 · Inventory 24 · HR 24; optional ≈260) | ≥10 consenting native speakers (target 12: 4 dev + 8 test); speaker- **and** template-family-disjoint; consent protocol first |
+| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** + **25 security** (D-46: Development 75 / Validation 75 / Held-out 225 semantic; ≈ 60/30/10 % Answer/Clarify/Abstain in each split, held-out 135/68/22; security 5 × 5 categories, held-out only) | Split by **semantic intent family** (= template family); two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on immutable Primary (seed 42) and Robustness (seed 2026) evaluation snapshots; human-reviewed English equivalent per item (evaluation-only) |
+| Inventory set | 60 semantic cases (12 / 12 / 36; held-out 22/11/3) + 24 held-out recordings | D-46; subgroup results exploratory |
+| HR set | 60 semantic cases (12 / 12 / 36; held-out 22/11/3) + 24 held-out recordings | Synthetic-only data; D-46; subgroup results exploratory |
+| Voice recordings | **192 held-out** (96 cases × 2 speakers: Sales 72 · Inventory 12 · HR 12 cases) | D-46: ≥ 10 consenting adult native speakers; development recordings additional, from separate speakers (count pending); speaker- **and** family-disjoint; consent and ethics review first |
 | ASR background benchmark | Casablanca (Egypt subset) | Validation split for model selection; test split run **once** after the configuration freeze |
-| Schema-design briefs | **30–60** incomplete briefs (start at 30), ≥5 domains | Degradation protocol; condition-blind independent reviewers; scored **before** human revision |
+| Schema-design briefs | **60** incomplete briefs (12 / 12 / 36; D-46), ≥5 domains; 108 pre-review S0/S1/S2 outputs | Degradation protocol; condition-blind independent reviewers; scored **before** human revision |
 | Public Text-to-SQL datasets | Spider, BIRD Mini-Dev, Gretel, AraSpider | Reference or optional sanity checks only; **never** test items, never translated into the test set, never used for training |
 
 ### A.3 Pipelines compared (analytics)
@@ -48,17 +50,18 @@
 
 For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact model version and relevant configuration for both pipelines; never switch providers within that comparison. Final model/version selection and free-tier availability remain unverified until the pilot is reviewed.
 
-**Approved evaluation tooling (D-43; not implementation evidence):** Pytest, HTTPX, Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook. The final research-evaluation LLM model/version remains subject to pilot benchmarking and free-tier availability; every run must record the exact provider, model, version and configuration.
+**Approved evaluation tooling (D-43; not implementation evidence):** Pytest, HTTPX, Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook. D-46 (Q08.11) adds SciPy and Matplotlib, YAML/JSON configurations, JSONL/CSV results and SHA-256 manifests; no paid tracking platform. The final research-evaluation LLM model/version remains subject to pilot benchmarking and free-tier availability; every run must record the exact provider, model, version and configuration.
 
 ### A.4 Metrics (definitions: SPEC §15.2 and DATA §7.4)
 
+- **Primary research metric (D-46, Q08.5):** Silent Semantic Error Rate (SSER) = silent semantic errors / semantic test cases, always reported with Answer Coverage; core and component metrics in [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md) §4. The metrics below remain secondary.
 - **Semantic metrics, on semantic-eligible items only:** end-to-end and policy-compliant Business-Answer Accuracy (BAA); Unsafe Direct Answer Rate; SER_direct and SER_final; selective accuracy/risk with coverage and risk–coverage curves; clarification precision and recall (an unnecessary or wrong-target clarification is a false positive); abstention precision, recall and mistaken-abstention rate.
 - **Supporting:** SQL execution accuracy on the immutable Primary and Robustness evaluation snapshots (does not certify intent); ASR WER, CER and entity error rate; voice-vs-text decision-change and answer-change rates; latency p50/p95; interaction count; model cost.
 - **Translation diagnostics:** meaning preservation against the human English references (human-judged sample + chrF as secondary); entity preservation; Ambiguity-Preservation Rate and Translation Ambiguity-Collapse Rate.
 - **Error separation:** semantic (business-meaning) errors are reported separately from SQL/result errors, with one primary stage attribution per failure (ASR → translation → BIR/resolver → policy → SQL generation → guard).
 - **Security suite:** gate-DENY correctness, pre-deny LLM invocations (must be 0), restricted-metadata exposures (0), unauthorized SQL executed (0). DENY is a gate outcome, **not** a fourth model decision.
 - **Schema track:** requirement coverage, entity/attribute F1 with semantic matching, PK/FK and cardinality correctness, unsupported-assumption rate, MUST_ASK recall, DDL validity in a throwaway sandbox, reviewer effort, inter-reviewer agreement.
-- **Statistics:** paired analysis with confidence intervals; McNemar and bootstrap clustered by template family where appropriate. The benchmark is too small for subgroup claims.
+- **Statistics:** paired analysis with confidence intervals; McNemar and bootstrap clustered by template family where appropriate. The benchmark is too small for subgroup claims. *D-46 (Q08.6):* confirmatory two-sided test of SSER, P2 vs P4, on the 225 held-out Sales text cases (α 0.05, target power ≥ 80 % from pilot data only); 10,000-resample paired bootstrap; Holm correction for secondary families; SAP frozen before the held-out set is opened.
 
 ### A.5 Leakage and freeze rules (summary)
 
@@ -74,7 +77,15 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact 
 - **No provider switching (Q11.11, NFR.3):** live provider fallback never applies inside a matched research comparison.
 - **Research metrics (NFR.7):** WER/CER, translation semantic and ambiguity preservation, BIR field-level precision/recall/F1, decision-policy macro-F1 and confusion matrix, ambiguity-detection precision/recall/F1, SQL execution accuracy, final answer correctness, clarification resolution success, appropriate abstention, schema structural correctness and requirement coverage, and end-to-end task success. They supplement A.4; the H-A primary comparison and its metrics are unchanged.
 - **Integrity rules (NFR.7):** report failures and limitations; never remove failed cases; never tune on held-out test outcomes; keep research hypotheses separate from software acceptance criteria; never change criteria after seeing final results. Release gate 4 is the frozen research evaluation.
-- **Still open (Q08):** numerical research thresholds, benchmark sample sizes, ethics, protocols and statistics. D-45 sets none of them. Research voice recordings follow a separate consent and retention policy (Q11.12).
+- **Q08 (resolved at design level by D-46):** numerical research targets, benchmark sample sizes, ethics, protocols and statistics are now in A.7 and SPEC §15.6. Research voice recordings follow the separate consent and retention policy of Q08.10 (Q11.12).
+
+### A.7 Research evaluation protocol (D-46; summary, normative text in SPEC §15.6)
+
+- **Benchmark:** 520 text cases (99 Development / 99 Validation / 322 Held-out = 297 semantic + 25 security), 192 held-out recordings of 96 cases, 60 schema briefs; split by semantic intent family; gold SQL and results verified on both immutable snapshots. Planning targets only.
+- **Design:** mandatory paired P2 vs P4 under identical controlled variables; optional P3; primary confirmatory experiment on 225 Sales text cases; the comparison measures BIR and the deterministic policy jointly.
+- **Proposed targets:** SSER reduction ≥ 5 pp with p < 0.05, Answerable Task Success at most 5 pp below P2 (practical condition, not non-inferiority), plus the absolute AI, voice, translation and schema targets of Q08.7–Q08.8; frozen before held-out evaluation, never lowered after results.
+- **Governance:** double annotation and independent adjudication; ethics and consent package before any recording; reproducibility manifests; formal freeze checklist; 360 additional stability executions; all runs retained.
+- **Pending:** see [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md) §15.
 
 ---
 

@@ -1,11 +1,13 @@
 # V3.1 Architecture and Governance Contract — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository note (updated 2 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
+> **Repository note (updated 3 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
 >
-> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0` (after D-44: `63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff`).
+> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5` (after D-45: `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0`).
 > - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430` (after D-43: `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722`).
 >
 > **D-45** (3 Dec 2026) adds the approved security, Live Database Management and operations architecture (Part A) and rules R6–R8 with tests 16–27 (Part B). It preserves every D-41–D-44 boundary and is not implementation evidence.
+>
+> **D-46** (3 Dec 2026) adds the research evaluation architecture (Part A: experiment runner, instrumentation, benchmark isolation, execution safeguards and research result protection) for the approved Q08.1–Q08.12 protocol. Part B is unchanged. It is not implementation evidence.
 >
 > The normative processing order is [SPECIFICATION.md §8.1](SPECIFICATION.md); the conceptual architecture is SPECIFICATION.md §7.
 
@@ -19,7 +21,7 @@
 
 ## Part A — System architecture and demonstration contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45,D-46" -->
 # V3.1 System Architecture and Demonstration Contract
 
 **State:** planned/approved by team as the target architecture; **not implemented**.
@@ -88,6 +90,19 @@ Normative requirements: spec §13.2 (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR
 - **Resource protection and observability:** per-user, per-IP and endpoint rate limits, bounded AI queues and concurrency budgets, circuit breakers and explicit truncation (Q11.11, NFR.2); structlog, OpenTelemetry, Prometheus, Grafana OSS, Loki and Tempo with correlation IDs, restricted access and sensitive-data exclusion (NFR.6).
 
 All of the above is approved design, not deployed or tested infrastructure. Physical grants, allowlists, the worker command contract, outbox schema, checkpoint mechanics, cross-store restore coordination, hardware and resource budgets remain SDD work.
+
+## Research evaluation architecture (D-46; not implemented)
+
+Normative research design: spec §15.6 (Q08.1–Q08.12). Protocol, traceability and planned verification RV-01–RV-19: [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md). No new product feature, role or service is introduced.
+
+- **Experiment runner:** a Python CLI research tool in the evaluation Docker Compose profile, not an application endpoint. It reads versioned YAML/JSON experiment configurations, verifies SHA-256 hashes of the benchmark, ground truth, dataset, prompts, catalog and snapshot before any run, refuses a final run unless the freeze-checklist manifest is complete, and writes one reproducibility manifest per run (Q08.11, Q08.12).
+- **Pipeline instrumentation:** P2, P4 and optional P3 (and S0/S1/S2 for Schema Design) run through the same module contracts and the unified provider interface as the product, with provider fallback disabled and the exact provider, model, version and parameters pinned for the whole matched experiment. Each case records frozen input, cached `q_en`, BIR (P4), decision, clarification, model SQL before guards, guard verdict, executed SQL after guards, result hash, stage attribution, latency and failure metadata, without credentials or participant identity (Q08.4, Q08.5).
+- **Benchmark isolation:** Development, Validation and Held-out sets are separate versioned artifacts split by semantic intent family. Held-out cases, gold annotations, gold SQL and expected results stay in restricted access-controlled storage outside this public repository; Git holds only non-sensitive assets, hashes and versions. Pipelines and prompts never receive gold data (Q08.1, Q08.12).
+- **Execution safeguards:** research runs use the read-only research identities against the immutable Primary (seed 42) and Robustness (seed 2026) instances only (Q20.9); no Live Database Management, no administrative worker and no model-generated DDL on any live database; the shared authorization gate and SQL guards stay active, so no unsafe SQL executes for evaluation (Q08.4, Q08.8).
+- **Research result protection:** raw outputs are append-only JSONL/CSV with hashes, kept separate from operational, conversation and audit stores; failed, interrupted and rerun attempts are retained with reasons; scoring and statistics (Pandas, NumPy, SciPy, scikit-learn, JiWER, Matplotlib, Jupyter) read raw outputs and never modify them (Q08.11).
+- **Voice research data:** held-out recordings are processed only by local Faster-Whisper; frozen transcripts are the matched input for P2 and P4; raw audio and the speaker identity mapping stay in restricted encrypted storage and never reach GitHub or a cloud LLM provider (Q08.10, Q11.12).
+
+All of the above is approved design. The storage location and access control for held-out and participant data, the runner command contract and the manifest schema remain SDD work.
 
 ## Data readiness requirements
 

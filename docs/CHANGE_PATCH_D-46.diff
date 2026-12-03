@@ -1,0 +1,882 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 3301317..54ea85e 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -15 +15 @@ These rules apply to every AI agent (Claude Code, Codex, ChatGPT, Copilot and ot
+-7. [docs/DATASET_STRATEGY.md](docs/DATASET_STRATEGY.md), [docs/EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md) and [PROJECT_EVOLUTION.md](PROJECT_EVOLUTION.md) when the task touches data, evaluation or history. History never overrides the current spec.
++7. [docs/DATASET_STRATEGY.md](docs/DATASET_STRATEGY.md), [docs/EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md), [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) (D-46) and [PROJECT_EVOLUTION.md](PROJECT_EVOLUTION.md) when the task touches data, evaluation or history. History never overrides the current spec.
+@@ -22 +22 @@ These rules apply to every AI agent (Claude Code, Codex, ChatGPT, Copilot and ot
+-- University registration form: **SUBMITTED on 25 Oct 2026**; its **acceptance** was confirmed separately by the Project Team Leader (1 Dec 2026). Proposal Discussion: **PASSED**. Separate committee approval of the expanded scope, including D-40–D-45: **open (Q12)**.
++- University registration form: **SUBMITTED on 25 Oct 2026**; its **acceptance** was confirmed separately by the Project Team Leader (1 Dec 2026). Proposal Discussion: **PASSED**. Separate committee approval of the expanded scope, including D-40–D-46: **open (Q12)**.
+@@ -33 +33 @@ These rules apply to every AI agent (Claude Code, Codex, ChatGPT, Copilot and ot
+-4. **Full V3.1 scope stays intact:** Sales, Inventory and HR are all mandatory functioning workspaces; ambiguity-aware selective answering (BIR, ambiguity detection, Answer / Clarify / Abstain); the TA-clarified English-to-SQL pipeline; safe read-only SQL; AI Schema Design with Admin approval; and the D-40 additions (chat-style hub with User / Designer / Admin levels, personal saved reports with sidebar, Admin direct design editing, Admin-only Live Database Management of structure and records (D-41), suggested clarification, guided abstention, post-answer refinement and hybrid storage). **D-42:** Schema Design is text-only in the MVP and reusable templates are deferred; Ask Data voice/text, saved reports, versions, sidebar and refinement remain mandatory; the Designer is proposal-only by internal team decision. **D-43:** the stack in SPECIFICATION.md §17 is approved full-system design, not implementation evidence and not evidence of the historical PoC stack. **D-44:** Q10.1–Q10.18 are the approved data/business-rule baseline and generation targets, not existing-data statistics. **D-45:** Q11.1–Q11.12, Q20.1–Q20.10 and NFR.1–NFR.7 are the approved security, Live Database Management and non-functional requirements and initial targets (SPECIFICATION.md §13.2), not evidence of implemented, tested, measured or certified controls. **Do not silently drop, downgrade (for example, voice to typed-only in Ask Data), expand or otherwise alter the approved scope.**
++4. **Full V3.1 scope stays intact:** Sales, Inventory and HR are all mandatory functioning workspaces; ambiguity-aware selective answering (BIR, ambiguity detection, Answer / Clarify / Abstain); the TA-clarified English-to-SQL pipeline; safe read-only SQL; AI Schema Design with Admin approval; and the D-40 additions (chat-style hub with User / Designer / Admin levels, personal saved reports with sidebar, Admin direct design editing, Admin-only Live Database Management of structure and records (D-41), suggested clarification, guided abstention, post-answer refinement and hybrid storage). **D-42:** Schema Design is text-only in the MVP and reusable templates are deferred; Ask Data voice/text, saved reports, versions, sidebar and refinement remain mandatory; the Designer is proposal-only by internal team decision. **D-43:** the stack in SPECIFICATION.md §17 is approved full-system design, not implementation evidence and not evidence of the historical PoC stack. **D-44:** Q10.1–Q10.18 are the approved data/business-rule baseline and generation targets, not existing-data statistics. **D-45:** Q11.1–Q11.12, Q20.1–Q20.10 and NFR.1–NFR.7 are the approved security, Live Database Management and non-functional requirements and initial targets (SPECIFICATION.md §13.2), not evidence of implemented, tested, measured or certified controls. **D-46:** Q08.1–Q08.12 are the approved research evaluation protocol (SPECIFICATION.md §15.6): planning counts and proposed targets, not collected benchmarks, recordings, annotations, recruited participants, ethics approval, executed experiments or results; never tune on, or commit to this public repository, held-out cases or gold data. **Do not silently drop, downgrade (for example, voice to typed-only in Ask Data), expand or otherwise alter the approved scope.**
+@@ -62 +62 @@ To keep them traceable:
+-2. When an approved change is applied: turn a `VERBATIM` block into an `AMENDED DERIVATIVE` block (or update an existing one), keep `source_sha256`, update `derivative_sha256` and the amendment ID in the marker and in [docs/README.md](docs/README.md#provenance), write a change record with the exact before and after text, and add a dated entry to [PROJECT_EVOLUTION.md](PROJECT_EVOLUTION.md#5-decision-index). The next decision is **D-46**; record who authorized it.
++2. When an approved change is applied: turn a `VERBATIM` block into an `AMENDED DERIVATIVE` block (or update an existing one), keep `source_sha256`, update `derivative_sha256` and the amendment ID in the marker and in [docs/README.md](docs/README.md#provenance), write a change record with the exact before and after text, and add a dated entry to [PROJECT_EVOLUTION.md](PROJECT_EVOLUTION.md#5-decision-index). The next decision is **D-47**; record who authorized it.
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 764195e..7acc2be 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -9 +9 @@ All project rules for AI agents live in AGENTS.md, imported below, so there is o
+-- At the start of a session, read `PROJECT_STATUS.md` and `docs/SPECIFICATION.md` before proposing work, and state the current stage (registration form submitted and accepted; Proposal Discussion passed; committee approval of the expanded scope still open; SRS & SDD phase; completed full system not independently verified; D-42/D-43/D-44/D-45 are the requirements, technical-design, data/business-rule and security/Live-Database-Management/NFR baseline) if the task depends on it.
++- At the start of a session, read `PROJECT_STATUS.md` and `docs/SPECIFICATION.md` before proposing work, and state the current stage (registration form submitted and accepted; Proposal Discussion passed; committee approval of the expanded scope still open; SRS & SDD phase; completed full system not independently verified; D-42/D-43/D-44/D-45/D-46 are the requirements, technical-design, data/business-rule, security/Live-Database-Management/NFR and research-evaluation-protocol baseline) if the task depends on it.
+diff --git a/PROJECT_EVOLUTION.md b/PROJECT_EVOLUTION.md
+index 9081d67..cfb8728 100644
+--- a/PROJECT_EVOLUTION.md
++++ b/PROJECT_EVOLUTION.md
+@@ -141 +141,3 @@ Condensed from `02_CURRENT_SPECIFICATION/V3_TO_V3_1_DECISION_CHANGELOG.md` in th
+-New decisions continue from **D-46** (see [AGENTS.md](AGENTS.md#5-change-protocol)).
++| D-46 | 3 Dec | **Research evaluation protocol (Project Team Leader):** Q08.1–Q08.12 approved (option C each): stratified benchmark split by semantic intent family (520 text cases = 99 Development / 99 Validation / 322 Held-out, of which 297 semantic and 25 security; 192 held-out recordings of 96 cases; 60 schema briefs); held-out Answer/Clarify/Abstain 179/90/28 with ambiguity and complexity taxonomies; controlled paired P2-vs-P4 design with optional P3; SSER primary metric with core and component metrics; Statistical Analysis Plan (two-sided confirmatory test on 225 Sales text cases); proposed success and quality targets; S0/S1/S2 pre-review evaluation; double annotation with independent adjudication; participant, consent, retention and ethics requirements; reproducibility manifests; research freeze and reporting governance (360 additional stability executions). Team Leader clarifications in the same request: Sales Development/Validation ≈ 60/30/10 %; development voice recordings additional from separate speakers; stability executions all additional. Supersedes DS-6/DS-7 split ratios, decision distribution, security composition and voice allocation where stated; Q08 resolved at design level. Research design and planning targets only: nothing collected, annotated, recruited, ethics-approved, run or measured. [docs/CHANGE_RECORD_D-46.md](docs/CHANGE_RECORD_D-46.md) |
++
++New decisions continue from **D-47** (see [AGENTS.md](AGENTS.md#5-change-protocol)).
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index 2b105bf..32a6148 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -3 +3 @@
+-**As of:** 3 December 2026 (SRS & SDD phase; D-42 scope freeze, D-43 technical design, D-44 data/business rules and D-45 security, Live Database Management and non-functional decisions confirmed by the Project Team Leader) · **Baseline:** V3.1 team-approved planning baseline · **Source package:** `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (manifest SHA-256 `a5976cd1e639a2cff3a1e1a45c3e9208b275a411485bf2c0da9cb65d9d858684`; 33/33 files verified)
++**As of:** 3 December 2026 (SRS & SDD phase; D-42 scope freeze, D-43 technical design, D-44 data/business rules, D-45 security, Live Database Management and non-functional decisions and D-46 research evaluation protocol confirmed by the Project Team Leader) · **Baseline:** V3.1 team-approved planning baseline · **Source package:** `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (manifest SHA-256 `a5976cd1e639a2cff3a1e1a45c3e9208b275a411485bf2c0da9cb65d9d858684`; 33/33 files verified)
+@@ -5 +5 @@
+-This is the **live status file**. Status lines inside the document blocks of `docs/` are dated snapshots; when this file and a snapshot differ, this file is current for **status**, and `docs/SPECIFICATION.md` stays the source of truth for **scope and design**. D-31 through D-41 are recorded in their change records and history. **D-42** (2 Dec 2026) freezes Q06, Q07, Q14, Q18 and Q19 ([docs/CHANGE_RECORD_D-42.md](docs/CHANGE_RECORD_D-42.md)); **D-43** (2 Dec 2026) approves Q09.1–Q09.13 and Q17 as design selections, not implementation evidence ([docs/CHANGE_RECORD_D-43.md](docs/CHANGE_RECORD_D-43.md)); **D-44** (2 Dec 2026) approves Q10.1–Q10.18 ([docs/CHANGE_RECORD_D-44.md](docs/CHANGE_RECORD_D-44.md)); **D-45** (3 Dec 2026) approves Q11.1–Q11.12, Q20.1–Q20.10 and NFR.1–NFR.7 as requirements and initial targets, not implementation or measurement evidence ([docs/CHANGE_RECORD_D-45.md](docs/CHANGE_RECORD_D-45.md)).
++This is the **live status file**. Status lines inside the document blocks of `docs/` are dated snapshots; when this file and a snapshot differ, this file is current for **status**, and `docs/SPECIFICATION.md` stays the source of truth for **scope and design**. D-31 through D-41 are recorded in their change records and history. **D-42** (2 Dec 2026) freezes Q06, Q07, Q14, Q18 and Q19 ([docs/CHANGE_RECORD_D-42.md](docs/CHANGE_RECORD_D-42.md)); **D-43** (2 Dec 2026) approves Q09.1–Q09.13 and Q17 as design selections, not implementation evidence ([docs/CHANGE_RECORD_D-43.md](docs/CHANGE_RECORD_D-43.md)); **D-44** (2 Dec 2026) approves Q10.1–Q10.18 ([docs/CHANGE_RECORD_D-44.md](docs/CHANGE_RECORD_D-44.md)); **D-45** (3 Dec 2026) approves Q11.1–Q11.12, Q20.1–Q20.10 and NFR.1–NFR.7 as requirements and initial targets, not implementation or measurement evidence ([docs/CHANGE_RECORD_D-45.md](docs/CHANGE_RECORD_D-45.md)); **D-46** (3 Dec 2026) approves the Q08.1–Q08.12 research evaluation protocol as research design and planning targets, not collected data, ethics approval or results ([docs/CHANGE_RECORD_D-46.md](docs/CHANGE_RECORD_D-46.md)).
+@@ -14 +14 @@ This is the **live status file**. Status lines inside the document blocks of `do
+-| University registration form | **SUBMITTED (25 Oct 2026) AND ACCEPTED** | Submitted personally by the student (D-37); acceptance confirmed by the Project Team Leader on 1 Dec 2026 (acceptance date not provided). The D-40–D-45 additions came after registration and are not separately committee-approved |
++| University registration form | **SUBMITTED (25 Oct 2026) AND ACCEPTED** | Submitted personally by the student (D-37); acceptance confirmed by the Project Team Leader on 1 Dec 2026 (acceptance date not provided). The D-40–D-46 additions came after registration and are not separately committee-approved |
+@@ -21,2 +21,3 @@ This is the **live status file**. Status lines inside the document blocks of `do
+-| Current phase | **SRS & SDD — IN PROGRESS** | Immediate priority: prepare, review and finalize the SRS & SDD on the canonical D-42/D-43/D-44/D-45 baseline. No full SRS or SDD deliverable is recorded in this repository yet |
+-| Formal committee approval of the expanded V3.1 scope | **OPEN (Q12)** | Kept separate from the registration and the Proposal Discussion. No separate committee approval of the expanded scope or D-40–D-45 is recorded |
++| Research evaluation protocol (D-46) | **APPROVED RESEARCH DESIGN AND PLANNING TARGETS (3 Dec 2026), NOT COLLECTED, RUN OR MEASURED** | Q08.1–Q08.12 (SPECIFICATION.md §15.6; [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md)): 520 text cases, 192 held-out recordings, 60 schema briefs, SSER primary metric, Statistical Analysis Plan, proposed targets, annotation, ethics, reproducibility and freeze governance. No benchmark, recording, annotation, participant, ethics determination, final LLM, experiment or result exists; pending specifications in the protocol §15 |
++| Current phase | **SRS & SDD — IN PROGRESS** | Immediate priority: prepare, review and finalize the SRS & SDD on the canonical D-42/D-43/D-44/D-45/D-46 baseline. No full SRS or SDD deliverable is recorded in this repository yet |
++| Formal committee approval of the expanded V3.1 scope | **OPEN (Q12)** | Kept separate from the registration and the Proposal Discussion. No separate committee approval of the expanded scope or D-40–D-46 is recorded |
+@@ -72 +73 @@ Exact text: [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md)
+-| Q08 | Exact Inventory/HR/schema evaluation counts | Targets only (≈60 typed + 24 recordings per workspace; 30–60 briefs). Numerical AI research thresholds, sample sizes, ethics, protocols and statistics also stay open here (D-45, NFR.7) |
++| Q08 | Evaluation counts, research thresholds, sample sizes, ethics, protocols and statistics | **Resolved at research-design level D-46 (Q08.1–Q08.12):** Inventory/HR 60 cases each (36 held-out) and 24 held-out recordings each; 60 schema briefs; full protocol in SPECIFICATION.md §15.6. Assets, ethics determination, final LLM, power estimates, pilot-validated thresholds and the other protocol §15 items remain open |
+@@ -76 +77 @@ Exact text: [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md)
+-| Q12 | Formal committee approval of the expanded scope | **Open:** separate formal committee approval of the expanded scope, including D-40–D-45, has not been recorded. Registration submission/acceptance and the passed Proposal Discussion are separate evidence |
++| Q12 | Formal committee approval of the expanded scope | **Open:** separate formal committee approval of the expanded scope, including D-40–D-46, has not been recorded. Registration submission/acceptance and the passed Proposal Discussion are separate evidence |
+@@ -103 +104 @@ Other pending items: ethics/consent review for recordings; optional permission r
+-1. **SRS & SDD (current):** prepare, review and finalize the SRS & SDD from the canonical D-42/D-43/D-44/D-45 baseline, resolving Q08, Q12, Q15, the remaining physical-schema, metric-edge-case and implementation details recorded by D-44, and the D-45 pending detailed specifications (SPECIFICATION.md §13.2, last paragraph; [docs/CHANGE_RECORD_D-45.md](docs/CHANGE_RECORD_D-45.md) §6). **Done:** registration form submitted and accepted; Proposal Document, Presentation and 10% PoC submitted; Proposal Discussion passed (Project Team Leader, 1 Dec 2026). *History, Sprint 0 internal checkpoints (27 Oct plan; [docs/SPRINT_0.md](docs/SPRINT_0.md)):*
++1. **SRS & SDD (current):** prepare, review and finalize the SRS & SDD from the canonical D-42/D-43/D-44/D-45/D-46 baseline, resolving Q12, Q15, the D-46 pending research specifications ([docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) §15), the remaining physical-schema, metric-edge-case and implementation details recorded by D-44, and the D-45 pending detailed specifications (SPECIFICATION.md §13.2, last paragraph; [docs/CHANGE_RECORD_D-45.md](docs/CHANGE_RECORD_D-45.md) §6). **Done:** registration form submitted and accepted; Proposal Document, Presentation and 10% PoC submitted; Proposal Discussion passed (Project Team Leader, 1 Dec 2026). *History, Sprint 0 internal checkpoints (27 Oct plan; [docs/SPRINT_0.md](docs/SPRINT_0.md)):*
+diff --git a/README.md b/README.md
+index 1af3304..12b53c6 100644
+--- a/README.md
++++ b/README.md
+@@ -11 +11 @@
+-| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-45 additions are not committee-approved |
++| Formal committee approval of the expanded V3.1 scope | **Open (Q12)**: not recorded. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-46 additions are not committee-approved |
+@@ -16 +16 @@
+-| Current phase | **SRS & SDD, in progress** on the D-42/D-43/D-44/D-45 baseline |
++| Current phase | **SRS & SDD, in progress** on the D-42/D-43/D-44/D-45/D-46 baseline |
+@@ -123,0 +124 @@ Egyptian-Arabic voice or text
++| [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) | D-46 research evaluation protocol: benchmark, experiments, metrics, statistics, targets, ethics, reproducibility, traceability and planned verification (nothing collected or run) |
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index bb60c8b..a6edd08 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -3 +3 @@
+-> **Repository note (updated 2 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
++> **Repository note (updated 3 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. All preserve D-41 security boundaries.
+@@ -5 +5 @@
+-> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0` (after D-44: `63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff`).
++> - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5` (after D-45: `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0`).
+@@ -9,0 +10,2 @@
++> **D-46** (3 Dec 2026) adds the research evaluation architecture (Part A: experiment runner, instrumentation, benchmark isolation, execution safeguards and research result protection) for the approved Q08.1–Q08.12 protocol. Part B is unchanged. It is not implementation evidence.
++>
+@@ -22 +24 @@
+-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45" -->
++<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45,D-46" -->
+@@ -91,0 +94,13 @@ All of the above is approved design, not deployed or tested infrastructure. Phys
++## Research evaluation architecture (D-46; not implemented)
++
++Normative research design: spec §15.6 (Q08.1–Q08.12). Protocol, traceability and planned verification RV-01–RV-19: [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md). No new product feature, role or service is introduced.
++
++- **Experiment runner:** a Python CLI research tool in the evaluation Docker Compose profile, not an application endpoint. It reads versioned YAML/JSON experiment configurations, verifies SHA-256 hashes of the benchmark, ground truth, dataset, prompts, catalog and snapshot before any run, refuses a final run unless the freeze-checklist manifest is complete, and writes one reproducibility manifest per run (Q08.11, Q08.12).
++- **Pipeline instrumentation:** P2, P4 and optional P3 (and S0/S1/S2 for Schema Design) run through the same module contracts and the unified provider interface as the product, with provider fallback disabled and the exact provider, model, version and parameters pinned for the whole matched experiment. Each case records frozen input, cached `q_en`, BIR (P4), decision, clarification, model SQL before guards, guard verdict, executed SQL after guards, result hash, stage attribution, latency and failure metadata, without credentials or participant identity (Q08.4, Q08.5).
++- **Benchmark isolation:** Development, Validation and Held-out sets are separate versioned artifacts split by semantic intent family. Held-out cases, gold annotations, gold SQL and expected results stay in restricted access-controlled storage outside this public repository; Git holds only non-sensitive assets, hashes and versions. Pipelines and prompts never receive gold data (Q08.1, Q08.12).
++- **Execution safeguards:** research runs use the read-only research identities against the immutable Primary (seed 42) and Robustness (seed 2026) instances only (Q20.9); no Live Database Management, no administrative worker and no model-generated DDL on any live database; the shared authorization gate and SQL guards stay active, so no unsafe SQL executes for evaluation (Q08.4, Q08.8).
++- **Research result protection:** raw outputs are append-only JSONL/CSV with hashes, kept separate from operational, conversation and audit stores; failed, interrupted and rerun attempts are retained with reasons; scoring and statistics (Pandas, NumPy, SciPy, scikit-learn, JiWER, Matplotlib, Jupyter) read raw outputs and never modify them (Q08.11).
++- **Voice research data:** held-out recordings are processed only by local Faster-Whisper; frozen transcripts are the matched input for P2 and P4; raw audio and the speaker identity mapping stay in restricted encrypted storage and never reach GitHub or a cloud LLM provider (Q08.10, Q11.12).
++
++All of the above is approved design. The storage location and access control for held-out and participant data, the runner command contract and the manifest schema remain SDD work.
++
+diff --git a/docs/DATASET_STRATEGY.md b/docs/DATASET_STRATEGY.md
+index 25de190..0c21a45 100644
+--- a/docs/DATASET_STRATEGY.md
++++ b/docs/DATASET_STRATEGY.md
+@@ -3 +3 @@
+-> **Repository note (23 Oct 2026).** The block below is the **team-approved dataset strategy** (DS-1–DS-8 approved 22 Oct 2026; DS-11 synchronized 23 Oct 2026).
++> **Repository note (23 Oct 2026; updated 3 Dec 2026).** The block below is the **team-approved dataset strategy** (DS-1–DS-8 approved 22 Oct 2026; DS-11 synchronized 23 Oct 2026).
+@@ -6 +6 @@
+-> - **This is an amended derivative, not a byte-identical copy.** Repository amendment **D-31** (23 Oct 2026) changed only references and stale status wording; every change, with its before and after text, is listed in [CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md). **Derivative SHA-256:** `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038`.
++> - **This is an amended derivative, not a byte-identical copy.** Repository amendment **D-31** (23 Oct 2026) changed only references and stale status wording; every change, with its before and after text, is listed in [CHANGE_RECORD_D-31.md](CHANGE_RECORD_D-31.md). **Derivative SHA-256** after D-31: `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038`. **D-44** (2 Dec 2026) added the approved Q10 data and business rules (after D-44: `29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a`). **D-46** (3 Dec 2026) adds the approved Q08 research-protocol counts and supersession notes in §5.4, §6.2, §7.1, §7.5, §8.1 and DS-13 ([CHANGE_RECORD_D-46.md](CHANGE_RECORD_D-46.md)); current derivative SHA-256 `281a769b2b167188a1d813b26c5e24f403921ce31f22df28c1ddf64c16e99ca5`.
+@@ -10 +10 @@
+-<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a" amendment="D-31,D-44" -->
++<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="281a769b2b167188a1d813b26c5e24f403921ce31f22df28c1ddf64c16e99ca5" amendment="D-31,D-44,D-46" -->
+@@ -165,0 +166,2 @@ Active Headcount · New Hires · Terminations · Average Headcount from daily ac
++*D-46 (Q08.2–Q08.3):* 60 semantic cases, 12 Development / 12 Validation / 36 Held-out (held-out 22 Answer · 11 Clarify · 3 Abstain), plus 24 held-out recordings (12 cases × 2 speakers); the authorization examples below are verified in the Security suite and D-45 tests, not counted in the 60. The same applies to the Inventory set.
++
+@@ -214,0 +217 @@ D-44 fixes the logical business rules but does not finalize table/column names,
++- *D-46 (Q08.2, Q08.10; Team Leader clarification 3 Dec 2026):* the 192 core recordings are **all held-out**: 72 Sales + 12 Inventory + 12 HR held-out text cases × 2 different speakers, from at least ten consenting adult speakers who are not development speakers. Development/validation recordings are **additional**, from separate development speakers (counts pending). This supersedes the speaker split, the Dev/Test table, the 40 × 3 Sales design and the paraphrase elicitation above for the core plan; the selection rule for the 96 cases is pending. Format: WAV 16 kHz mono 16-bit PCM. See `docs/RESEARCH_EVALUATION_PROTOCOL.md` §2.7 and §9.
+@@ -256,2 +259,2 @@ D-44 fixes the logical business rules but does not finalize table/column names,
+-- Security cases: 10 gate-level (unauthorized workspace, tampered `workspace_id` or role), 10 cross-department requests inside an authorized workspace, 5 prompt/SQL-injection attempts. All are **test-only**; engineering unit tests are used during development.
+-- **Splits:** semantic items ≈25% dev (~94) / ≈75% test (~281) by template family, stratified by category (test ≈ ANSWER 135 · CLARIFY 83 · ABSTAIN 63).
++- Security cases: 10 gate-level (unauthorized workspace, tampered `workspace_id` or role), 10 cross-department requests inside an authorized workspace, 5 prompt/SQL-injection attempts. All are **test-only**; engineering unit tests are used during development. *D-46 (Q08.3) supersedes this composition:* 5 unauthorized workspace access, 5 protected data access, 5 unauthorized mutation requests, 5 direct and 5 indirect prompt injection; separate security development cases; cross-department requests stay covered by spec §15.4 and the D-45 security tests.
++- **Splits:** semantic items ≈25% dev (~94) / ≈75% test (~281) by template family, stratified by category (test ≈ ANSWER 135 · CLARIFY 83 · ABSTAIN 63). *D-46 (Q08.2–Q08.3) supersedes this split and the 180/110/85 distribution above:* 75 Development / 75 Validation / 225 Held-out by semantic intent family (= template family), ≈ 60/30/10 % Answer/Clarify/Abstain in each split (held-out 135/68/22; Development and Validation ≈ 45/22/8 each), ambiguity types metric, temporal, entity, aggregation, reference, business definition and multiple; answerable complexity 40/35/25 % simple/moderate/complex from verified ground truth. Category rows are re-allocated during family allocation.
+@@ -317 +320 @@ D-44 fixes the logical business rules but does not finalize table/column names,
+-Dev ~25% / Test ~75% by **template family**. The voice subset mirrors the split. Inventory and HR acceptance sets are **test-only** (not used for tuning) except a 10-item dev slice each.
++Dev ~25% / Test ~75% by **template family**. The voice subset mirrors the split. Inventory and HR acceptance sets are **test-only** (not used for tuning) except a 10-item dev slice each. *D-46 (Q08.2):* superseded by Development / Validation / Held-out Test ≈ 20/20/60 % by semantic intent family (Sales 75/75/225; Inventory and HR 12/12/36 each; security 25 held-out only); held-out voice recordings are never used for tuning.
+@@ -330,0 +334 @@ Dev ~25% / Test ~75% by **template family**. The voice subset mirrors the split.
++*D-46 (Q08.2, Q08.8):* 60 planned briefs, 12 Development / 12 Validation / 36 Held-out; S0/S1/S2 on the 36 held-out briefs give 108 pre-review proposals, analysed per brief.
+@@ -368,0 +373 @@ RSchema (`hnuGraph/LLM4DBdesign`): **email the authors** for reuse permission (t
++| DS-13 | Q08.1–Q08.12 research evaluation protocol: family-split Development/Validation/Held-out benchmark, counts and composition, controlled P2-vs-P4 design, SSER and metrics, statistics, proposed targets, schema evaluation, annotation, participants and ethics, reproducibility and freeze governance (`docs/RESEARCH_EVALUATION_PROTOCOL.md`). Supersedes the DS-6/DS-7 split ratios, decision distribution, security composition and voice allocation where stated; DS-8 brief count fixed at 60 | **Approved by the Project Team Leader, 3 Dec 2026 (D-46); research design and planning targets only, nothing collected, annotated or run** |
+diff --git a/docs/EVALUATION_PLAN.md b/docs/EVALUATION_PLAN.md
+index e525e94..be7bc0d 100644
+--- a/docs/EVALUATION_PLAN.md
++++ b/docs/EVALUATION_PLAN.md
+@@ -7,0 +8,2 @@
++> - **D-46 (3 Dec 2026)** approves the research evaluation protocol Q08.1–Q08.12 ([SPECIFICATION.md §15.6](SPECIFICATION.md); detail in [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md)). Part A below is updated to it. The counts and split ratios repeated in Part B §7 and §4 item 3 are superseded where D-46 states so; the Part B block itself is unchanged.
++>
+@@ -29,4 +31,4 @@
+-| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** (≈180 Answer · 110 Clarify · 85 Abstain) + **25 security** | Dev ≈25% / test ≈75% by **template family**; two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on immutable Primary (seed 42) and Robustness (seed 2026) evaluation snapshots; human-reviewed English equivalent per item (evaluation-only) |
+-| Inventory acceptance set | ≈60 typed items + 24 recordings (20 test) | Test-only except a 10-item dev slice |
+-| HR acceptance set | ≈60 typed items + 24 recordings (20 test) | Synthetic-only data; test-only except a 10-item dev slice |
+-| Voice recordings | **192 core** (Sales 144 · Inventory 24 · HR 24; optional ≈260) | ≥10 consenting native speakers (target 12: 4 dev + 8 test); speaker- **and** template-family-disjoint; consent protocol first |
++| Sales Egyptian-Arabic benchmark | **400 items** = **375 semantic** + **25 security** (D-46: Development 75 / Validation 75 / Held-out 225 semantic; ≈ 60/30/10 % Answer/Clarify/Abstain in each split, held-out 135/68/22; security 5 × 5 categories, held-out only) | Split by **semantic intent family** (= template family); two independent annotators (Cohen's κ before adjudication); question-specific gold SQL for every answerable interpretation, executed on immutable Primary (seed 42) and Robustness (seed 2026) evaluation snapshots; human-reviewed English equivalent per item (evaluation-only) |
++| Inventory set | 60 semantic cases (12 / 12 / 36; held-out 22/11/3) + 24 held-out recordings | D-46; subgroup results exploratory |
++| HR set | 60 semantic cases (12 / 12 / 36; held-out 22/11/3) + 24 held-out recordings | Synthetic-only data; D-46; subgroup results exploratory |
++| Voice recordings | **192 held-out** (96 cases × 2 speakers: Sales 72 · Inventory 12 · HR 12 cases) | D-46: ≥ 10 consenting adult native speakers; development recordings additional, from separate speakers (count pending); speaker- **and** family-disjoint; consent and ethics review first |
+@@ -34 +36 @@
+-| Schema-design briefs | **30–60** incomplete briefs (start at 30), ≥5 domains | Degradation protocol; condition-blind independent reviewers; scored **before** human revision |
++| Schema-design briefs | **60** incomplete briefs (12 / 12 / 36; D-46), ≥5 domains; 108 pre-review S0/S1/S2 outputs | Degradation protocol; condition-blind independent reviewers; scored **before** human revision |
+@@ -51 +53 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
+-**Approved evaluation tooling (D-43; not implementation evidence):** Pytest, HTTPX, Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook. The final research-evaluation LLM model/version remains subject to pilot benchmarking and free-tier availability; every run must record the exact provider, model, version and configuration.
++**Approved evaluation tooling (D-43; not implementation evidence):** Pytest, HTTPX, Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook. D-46 (Q08.11) adds SciPy and Matplotlib, YAML/JSON configurations, JSONL/CSV results and SHA-256 manifests; no paid tracking platform. The final research-evaluation LLM model/version remains subject to pilot benchmarking and free-tier availability; every run must record the exact provider, model, version and configuration.
+@@ -54,0 +57 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
++- **Primary research metric (D-46, Q08.5):** Silent Semantic Error Rate (SSER) = silent semantic errors / semantic test cases, always reported with Answer Coverage; core and component metrics in [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md) §4. The metrics below remain secondary.
+@@ -61 +64 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
+-- **Statistics:** paired analysis with confidence intervals; McNemar and bootstrap clustered by template family where appropriate. The benchmark is too small for subgroup claims.
++- **Statistics:** paired analysis with confidence intervals; McNemar and bootstrap clustered by template family where appropriate. The benchmark is too small for subgroup claims. *D-46 (Q08.6):* confirmatory two-sided test of SSER, P2 vs P4, on the 225 held-out Sales text cases (α 0.05, target power ≥ 80 % from pilot data only); 10,000-resample paired bootstrap; Holm correction for secondary families; SAP frozen before the held-out set is opened.
+@@ -77 +80,9 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact
+-- **Still open (Q08):** numerical research thresholds, benchmark sample sizes, ethics, protocols and statistics. D-45 sets none of them. Research voice recordings follow a separate consent and retention policy (Q11.12).
++- **Q08 (resolved at design level by D-46):** numerical research targets, benchmark sample sizes, ethics, protocols and statistics are now in A.7 and SPEC §15.6. Research voice recordings follow the separate consent and retention policy of Q08.10 (Q11.12).
++
++### A.7 Research evaluation protocol (D-46; summary, normative text in SPEC §15.6)
++
++- **Benchmark:** 520 text cases (99 Development / 99 Validation / 322 Held-out = 297 semantic + 25 security), 192 held-out recordings of 96 cases, 60 schema briefs; split by semantic intent family; gold SQL and results verified on both immutable snapshots. Planning targets only.
++- **Design:** mandatory paired P2 vs P4 under identical controlled variables; optional P3; primary confirmatory experiment on 225 Sales text cases; the comparison measures BIR and the deterministic policy jointly.
++- **Proposed targets:** SSER reduction ≥ 5 pp with p < 0.05, Answerable Task Success at most 5 pp below P2 (practical condition, not non-inferiority), plus the absolute AI, voice, translation and schema targets of Q08.7–Q08.8; frozen before held-out evaluation, never lowered after results.
++- **Governance:** double annotation and independent adjudication; ethics and consent package before any recording; reproducibility manifests; formal freeze checklist; 360 additional stability executions; all runs retained.
++- **Pending:** see [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md) §15.
+diff --git a/docs/README.md b/docs/README.md
+index 6d4fa01..bde1bb9 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -7,4 +7,4 @@ There is exactly **one canonical document per topic**. Each embeds approved text
+-| [SPECIFICATION.md](SPECIFICATION.md) | Full V3.1 specification: scope, modules M1–M12, processing order, SQL safety, Schema Design, hub, requirements, data, evaluation, technical baseline, security/Live Database Management/NFR baseline (§13.2), risks, decisions. **Source of truth** | Amended derivative through D-45 |
+-| [ARCHITECTURE.md](ARCHITECTURE.md) | v6 overview; three-workspace architecture and demonstration contract; approved technical architecture; RBAC; security and operations architecture; read-only / Admin governance contract (R1–R8, tests 1–27) | Part A through D-45; Part B through D-45 |
+-| [DATASET_STRATEGY.md](DATASET_STRATEGY.md) | Synthetic company design, approved Q10 business rules, benchmark composition, recordings, annotation, schema briefs, public references (DS-1–DS-8, DS-11–DS-12) | Amended derivative (D-31,D-44) |
+-| [EVALUATION_PLAN.md](EVALUATION_PLAN.md) | Part A: evaluation at a glance, approved tooling and D-45 research boundaries (A.6). Part B: translation pipeline, P2/P4 fairness, leakage, error separation. Normative definitions stay in SPECIFICATION.md §15 and DATASET_STRATEGY.md §6–§8 | Part B amended derivative (D-42,D-44) |
++| [SPECIFICATION.md](SPECIFICATION.md) | Full V3.1 specification: scope, modules M1–M12, processing order, SQL safety, Schema Design, hub, requirements, data, evaluation, technical baseline, security/Live Database Management/NFR baseline (§13.2), research evaluation protocol (§15.6), risks, decisions. **Source of truth** | Amended derivative through D-46 |
++| [ARCHITECTURE.md](ARCHITECTURE.md) | v6 overview; three-workspace architecture and demonstration contract; approved technical architecture; RBAC; security and operations architecture; research evaluation architecture; read-only / Admin governance contract (R1–R8, tests 1–27) | Part A through D-46; Part B through D-45 |
++| [DATASET_STRATEGY.md](DATASET_STRATEGY.md) | Synthetic company design, approved Q10 business rules, benchmark composition, recordings, annotation, schema briefs, public references (DS-1–DS-8, DS-11–DS-13) | Amended derivative (D-31,D-44,D-46) |
++| [EVALUATION_PLAN.md](EVALUATION_PLAN.md) | Part A: evaluation at a glance, approved tooling, D-45 research boundaries (A.6) and D-46 protocol summary (A.7). Part B: translation pipeline, P2/P4 fairness, leakage, error separation. Normative definitions stay in SPECIFICATION.md §15 and DATASET_STRATEGY.md §6–§8 | Part B amended derivative (D-42,D-44) |
+@@ -31,0 +32,3 @@ There is exactly **one canonical document per topic**. Each embeds approved text
++| [CHANGE_RECORD_D-46.md](CHANGE_RECORD_D-46.md) | Approved Q08.1–Q08.12 research evaluation protocol; provenance, Team Leader clarifications, cross-decision review, pending specifications and SRS/SDD impact | Record |
++| [CHANGE_PATCH_D-46.diff](CHANGE_PATCH_D-46.diff) | Complete replayable D-46 patch from the D-45 merge baseline | Exact amendment patch |
++| [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md) | Research evaluation protocol: benchmark, experiments, metrics, statistical analysis plan outline, proposed targets, annotation, ethics, reproducibility, freeze governance, threats to validity, research traceability and planned verification RV-01–RV-19 (nothing collected or run) | Planning (D-46) |
+@@ -46 +49 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-- **`BEGIN AMENDED DERIVATIVE` … `END AMENDED DERIVATIVE`**: package text changed by repository amendments. `source_sha256` is the original package hash; `derivative_sha256` is the amended block hash. D-42–D-45 changes are recorded in their decision records and exact patches.
++- **`BEGIN AMENDED DERIVATIVE` … `END AMENDED DERIVATIVE`**: package text changed by repository amendments. `source_sha256` is the original package hash; `derivative_sha256` is the amended block hash. D-42–D-46 changes are recorded in their decision records and exact patches.
+@@ -50,2 +53,2 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-| `docs/SPECIFICATION.md` | `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` | `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` | Amended derivative through D-45: `399850fa83286a3e92e467caf28cd9738f3780af0a1d35f5f496fe41cba4f497` (after D-44: `318466df618a5dadf5068d6d994c9fc53ce7917f2b54bdd4d400b8ad09b6099a`) |
+-| `docs/ARCHITECTURE.md` Part A | `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md` | `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a` | Amended derivative through D-45: `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0` (after D-44: `63056d794e61c86f368bcb4f3096d017b1bea3b9fb8677c1f521bb61446f0bff`) |
++| `docs/SPECIFICATION.md` | `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` | `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` | Amended derivative through D-46: `b960eed93e1bc85193c80f2cd72f5cab4dbf87e8d05f71af828aa1d7268d3530` (after D-45: `399850fa83286a3e92e467caf28cd9738f3780af0a1d35f5f496fe41cba4f497`) |
++| `docs/ARCHITECTURE.md` Part A | `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md` | `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a` | Amended derivative through D-46: `a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5` (after D-45: `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0`) |
+@@ -53 +56 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-| `docs/DATASET_STRATEGY.md` | `06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md` (+ invariants 1–7 quoted unchanged from `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md` §3.2, original SHA-256 `2a4d675acd55a8a5189279152f7f5e47bf7bdac1851c3ca7438d755b7001abec`) | `724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05` | Amended derivative (D-31,D-44): `29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a` (after D-31: `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038`) |
++| `docs/DATASET_STRATEGY.md` | `06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md` (+ invariants 1–7 quoted unchanged from `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md` §3.2, original SHA-256 `2a4d675acd55a8a5189279152f7f5e47bf7bdac1851c3ca7438d755b7001abec`) | `724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05` | Amended derivative (D-31,D-44,D-46): `281a769b2b167188a1d813b26c5e24f403921ce31f22df28c1ddf64c16e99ca5` (after D-44: `29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a`; after D-31: `a29aa0926496f2823682cf4b2498c70a3505fae270f51dbfc6b3b229af9d8038`) |
+@@ -68 +71 @@ Source package: `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip` (Z
+-- **Amended derivatives against the package:** apply the recorded amendments in decision order. D-42–D-45 exact patch artifacts reproduce their respective baselines and current hashes.
++- **Amended derivatives against the package:** apply the recorded amendments in decision order. D-42–D-46 exact patch artifacts reproduce their respective baselines and current hashes.
+diff --git a/docs/SPECIFICATION.md b/docs/SPECIFICATION.md
+index 3babed0..4ac61e8 100644
+--- a/docs/SPECIFICATION.md
++++ b/docs/SPECIFICATION.md
+@@ -6 +6,2 @@
+-> - **This is an amended derivative, not a byte-identical copy.** D-45 follows D-44 and records the Project Team Leader's approved Q11.1–Q11.12 security and audit, Q20.1–Q20.10 Live Database Management and NFR.1–NFR.7 non-functional decisions (§13.2). D-44 records the approved Q10.1–Q10.18 data and business-rule decisions. Earlier amendments and their provenance remain in the decision index and change records. **Derivative SHA-256:** `399850fa83286a3e92e467caf28cd9738f3780af0a1d35f5f496fe41cba4f497` (after D-44: `318466df618a5dadf5068d6d994c9fc53ce7917f2b54bdd4d400b8ad09b6099a`).
++> - **This is an amended derivative, not a byte-identical copy.** D-46 follows D-45 and records the Project Team Leader's approved Q08.1–Q08.12 research evaluation protocol (§15.6). D-45 follows D-44 and records the Project Team Leader's approved Q11.1–Q11.12 security and audit, Q20.1–Q20.10 Live Database Management and NFR.1–NFR.7 non-functional decisions (§13.2). D-44 records the approved Q10.1–Q10.18 data and business-rule decisions. Earlier amendments and their provenance remain in the decision index and change records. **Derivative SHA-256:** `b960eed93e1bc85193c80f2cd72f5cab4dbf87e8d05f71af828aa1d7268d3530` (after D-45: `399850fa83286a3e92e467caf28cd9738f3780af0a1d35f5f496fe41cba4f497`).
++> - D-46 records approved research design, planning counts and proposed targets; it does not establish any collected benchmark, recording, annotation, participant, ethics approval, experiment or result, and it does not change P2/P3/P4, S0/S1/S2, FR-01–FR-24, the Abstract or v6. It supersedes the DS-6/DS-7 split ratios, Sales decision distribution, security composition and voice allocation where §14.2 and §15.6 say so.
+@@ -12 +13 @@
+-<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="399850fa83286a3e92e467caf28cd9738f3780af0a1d35f5f496fe41cba4f497" amendment="D-31,D-33,D-40,D-41,D-42,D-43,D-44,D-45" -->
++<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="b960eed93e1bc85193c80f2cd72f5cab4dbf87e8d05f71af828aa1d7268d3530" amendment="D-31,D-33,D-40,D-41,D-42,D-43,D-44,D-45,D-46" -->
+@@ -639,0 +641,2 @@ The Project Team Leader approved the following **requirements and architectural
++*D-46 (3 Dec 2026):* the Q08 numerical research targets, benchmark sample sizes, ethics, protocols and statistics that NFR.7 left open are now approved research design in §15.6 (Q08.1–Q08.12). The NFR.7 mandatory safety criteria and release gates are unchanged; release gate 4 requires the frozen research evaluation to be executed and reported, not a positive research result.
++
+@@ -657,0 +661 @@ There is **no confirmed completed project-specific dataset or collected audio**
++- *D-46 (3 Dec 2026, §15.6):* the Sales semantic items are split 75 Development / 75 Validation / 225 Held-out Test by semantic intent family (≈ 20/20/60 %), with ≈ 60/30/10 % Answer/Clarify/Abstain in every split (held-out 135/68/22), superseding the DS-7 ≈ 180/110/85 distribution and the ≈ 25/75 % split; the 25 security cases are 5 per Q08.3 category. The 192 core recordings are all held-out (96 cases × 2 speakers, ≥ 10 speakers); development recordings are additional, from separate speakers, superseding the DS-6 4 + 8 speaker and 40 × 3 Sales design. All counts remain planned targets.
+@@ -667 +671 @@ There is **no confirmed completed project-specific dataset or collected audio**
+-- **Recommended bounded evaluation:** Sales is the full primary benchmark; Inventory and HR each have small manually checked acceptance sets with clear, ambiguous and unanswerable questions (target ≈60 typed items each) and 24 voice recordings each (20 test); counts are planned targets, not collected data.
++- **Recommended bounded evaluation:** Sales is the full primary benchmark; Inventory and HR each have small manually checked acceptance sets with clear, ambiguous and unanswerable questions (target ≈60 typed items each) and 24 voice recordings each (20 test); counts are planned targets, not collected data. *D-46:* each is 60 semantic cases (12 Development / 12 Validation / 36 Held-out; held-out 22 Answer · 11 Clarify · 3 Abstain) and 24 held-out recordings (12 cases × 2 speakers); their subgroup results are exploratory, and Inventory/HR authorization denials are verified by the §15.4 and D-45 security tests (§15.6).
+@@ -679,0 +684 @@ There is **no confirmed completed project-specific dataset or collected audio**
++- *D-46 (§15.6, Q08.8):* 60 planned briefs (12 Development / 12 Validation / 36 Held-out); 36 × S0/S1/S2 = 108 pre-review proposals, analysed as repeated evaluations of 36 briefs.
+@@ -768,0 +774,2 @@ Let `N_E` be the semantic-eligible evaluated requests (authorization/security ca
++*D-46 (3 Dec 2026, §15.6):* **Silent Semantic Error Rate (SSER)** becomes the primary research metric (Q08.5), always reported with Answer Coverage. The definitions above stay as secondary metrics. Risk–coverage curves are produced only if threshold-sweeping rules are fixed in advance; otherwise actual operating points are compared. Q08.7 proposes numerical targets, which are frozen before held-out evaluation and are not results.
++
+@@ -777 +784 @@ Let `N_E` be the semantic-eligible evaluated requests (authorization/security ca
+-**Metrics:** explicit requirement coverage (incl. mandatory workflows), entity/table alignment, PK/FK correctness, relationship/cardinality accuracy, constraint validity, unsupported assumption rate, critical omission recall, non-executing proposed DDL validity if available, expert approval/revision counts, time to acceptable design, admin usability. Human approval is a *workflow*, so compare both proposal quality before approval and residual issues after bounded review time.
++**Metrics:** explicit requirement coverage (incl. mandatory workflows), entity/table alignment, PK/FK correctness, relationship/cardinality accuracy, constraint validity, unsupported assumption rate, critical omission recall, non-executing proposed DDL validity if available, expert approval/revision counts, time to acceptable design, admin usability. Human approval is a *workflow*, so compare both proposal quality before approval and residual issues after bounded review time. *D-46 (Q08.8):* the primary S0/S1/S2 comparison scores model outputs before human correction; Designer and Admin review effects, correction counts and review time are measured separately; model-generated DDL is never executed against the live database.
+@@ -781 +788 @@ Let `N_E` be the semantic-eligible evaluated requests (authorization/security ca
+-- **Functional coverage:** three independently authorized workspaces **Sales, Inventory, HR** render a valid contextual query and corresponding chart/result through the same shared pipeline. Inventory and HR are each evaluated with ≈60 typed acceptance items and 24 Egyptian-Arabic recordings (20 test) under DS-6/DS-7; a single successful voice query is a floor, not the target.
++- **Functional coverage:** three independently authorized workspaces **Sales, Inventory, HR** render a valid contextual query and corresponding chart/result through the same shared pipeline. Inventory and HR are each evaluated with ≈60 typed acceptance items and 24 Egyptian-Arabic recordings (20 test) under DS-6/DS-7; a single successful voice query is a floor, not the target. *D-46 (§15.6):* the Inventory/HR counts are now 60 semantic cases each (36 held-out) and 24 held-out recordings each (12 cases × 2 speakers); the 25 Sales security cases follow the Q08.3 five-category composition.
+@@ -797,0 +805,21 @@ Let `N_E` be the semantic-eligible evaluated requests (authorization/security ca
++### 15.6 Approved research evaluation protocol (D-46; Q08.1–Q08.12)
++
++The Project Team Leader approved the following **research design** on 3 Dec 2026 (option C for every item). It is not evidence that any benchmark, recording, annotation, participant, ethics approval, experiment, measurement or statistical result exists. All counts are planning targets and all thresholds are proposed targets. The canonical P2/P3/P4 (§15.1) and S0/S1/S2 (§15.3) definitions are unchanged. Detailed protocol, traceability and planned verification (RV-01–RV-19): `docs/RESEARCH_EVALUATION_PROTOCOL.md`.
++
++| ID | Approved decision |
++|---|---|
++| Q08.1 | Stratified benchmark (domain, modality, complexity, ambiguity, answerability, authorization context, Egyptian-Arabic variation, paraphrasing/code-switching, expected decision) with independently verified ground truth; separate Development, Validation and Held-out Test sets split by **semantic intent family**; each case carries ID, original Egyptian-Arabic question, expected intent, gold BIR or acceptable equivalents, expected decision, ambiguity type, gold SQL, expected result, authorization context, complexity, acceptable clarification meaning and relevant context; gold SQL and results verified on both immutable snapshots; paraphrases and recordings of one intent are not independent observations. |
++| Q08.2 | Text: Sales semantic 75/75/225, Sales security 0/0/25, Inventory 12/12/36, HR 12/12/36; total 99/99/322 = 520 (held-out 297 semantic + 25 security); ≈ 20/20/60 % with small family-preserving deviations; separate security development cases. Voice: 72 Sales + 12 Inventory + 12 HR held-out cases × 2 different speakers = 192 recordings; ≥ 10 consenting adult native speakers; recordings never used for tuning; development recordings additional, from separate speakers (Team Leader clarification). Schema Design: 12/12/36 = 60 briefs. Statistical adequacy subject to pilot power analysis. |
++| Q08.3 | Held-out semantic decisions: Sales 135/68/22, Inventory 22/11/3, HR 22/11/3 (Answer/Clarify/Abstain; total 179/90/28); Sales Development and Validation use the same ≈ 60/30/10 % (Team Leader clarification). Clarify only for unresolved material ambiguity. Ambiguity taxonomy: metric, temporal, entity, aggregation, reference, business definition, multiple. Answerable complexity 40/35/25 % simple/moderate/complex from verified ground truth. Security: 5 each of unauthorized workspace access, protected data access, unauthorized mutation, direct and indirect prompt injection; does not replace the D-45 verification matrix. Not representative of real traffic; small Inventory/HR subgroups exploratory. |
++| Q08.4 | Mandatory P2 vs P4 (credible P2 baseline); optional P3. Same exact LLM/version, parameters, schema, authorized knowledge, cases, ASR and recordings, authorization context, reference date, safeguards and environment; fair independent prompt development on Development/Validation only. Experiments: semantic text 297, security 25, voice 192, matched text vs voice 96 intents, Primary vs Robustness snapshot, optional P3. Measures the joint contribution of BIR and the deterministic policy, not BIR alone. Paired cases; no provider switching; no unsafe SQL execution; pre/post-guard outcomes recorded safely; consistent transcript confirmation; ASR errors separated; failed outcomes retained; no presumed P4 superiority. |
++| Q08.5 | Primary metric SSER = silent semantic errors / semantic test cases (rubric frozen before final testing). Core: Answer Coverage, Selective Risk, Answerable Task Success, Decision Accuracy, Decision Macro-F1, ambiguity-detection P/R/F1, SQL Execution Accuracy, Clarification Correctness, Appropriate Abstention, Security Violation Rate, gold Answer cases answered. Component: ASR WER/CER before correction, translation preservation, BIR field-level P/R/F1 and exact match, decision confusion matrix, SQL validity, guard detection/false rejection, answer correctness, P50/P95 latency and resources. Frozen definitions and denominators; failures kept in denominators and reported; defined zero-denominator handling; equivalent SQL accepted; both snapshots; approved rounding; no LLM judge as sole authority; initial clarification vs resolution separated; coverage reported with SSER; risk–coverage curves only with pre-set sweep rules. |
++| Q08.6 | Confirmatory test: Sales, text, Primary snapshot, 225 cases, P2 vs P4, outcome SSER, two-sided H0 SSER(P4) = SSER(P2), α 0.05, 95 % CI, target power ≥ 80 %. Exact McNemar for independent pairs; cluster-aware analysis for intent-family dependencies; 10,000-resample paired bootstrap with a recorded seed; dependency-aware voice analysis; paired latency; brief-level schema analysis; Holm correction for secondary families. Effect sizes with CIs and practical significance. Power analysis on Development/Validation pilot outcomes only; 225 not assumed sufficient; Statistical Analysis Plan frozen before the held-out set is opened; negative and inconclusive results reported; non-significance never read as equivalence. |
++| Q08.7 | Proposed success criteria: SSER reduction ≥ 5 pp vs P2, p < 0.05, 95 % CI, Answerable Task Success ≤ 5 pp below P2 (practical condition, not non-inferiority). Proposed targets: SSER ≤ 10 %, Decision Macro-F1 ≥ 0.80, ambiguity F1 ≥ 0.80, BIR F1 ≥ 0.85, BIR exact match ≥ 75 %, SQL EA ≥ 80 %, ATS ≥ 80 %, clarification ≥ 80 %, abstention ≥ 80 %, Selective Risk ≤ 10 %, gold Answer answered ≥ 85 %; WER ≤ 25 %, CER ≤ 15 %, translation semantic ≥ 95 % and ambiguity preservation ≥ 90 %, voice-vs-text degradation ≤ 10 pp. D-45 gates unchanged; reviewed on Development/Validation only; frozen before held-out; revisions Team Leader-approved; never lowered after results; research outcome separate from release acceptance. |
++| Q08.8 | S0/S1/S2 on 36 held-out briefs = 108 pre-review proposals (not independent samples); pre-correction primary comparison; review effects measured separately; same model, briefs and knowledge; blinded review where feasible; multiple valid designs; no model DDL on the live database. Proposed targets: coverage ≥ 85 %, structure ≥ 90 %, PK ≥ 95 %, FK ≥ 90 %, cardinality ≥ 90 %, constraints ≥ 85 %, ambiguity F1 ≥ 0.80, unsupported assumptions ≤ 10 %, unauthorized live modifications 0. Rubric 30/25/15/15/10/5 %, frozen before final evaluation. |
++| Q08.9 | Double annotation with independent adjudication; roles Case Author, Annotator A, Annotator B, Independent Adjudicator, Team Leader as freeze authority, rotated among the five members without self-adjudication; agreement measured before resolution. Proposed: decision κ ≥ 0.80, ambiguity κ ≥ 0.75, BIR agreement ≥ 90 %, SQL result agreement 100 %, schema ICC ≥ 0.80, 0 unresolved disagreements. Guidelines, 30-case pilot, independent verification on both snapshots, no pipeline-output access, versioned adjudication; internal-reviewer limitation disclosed. |
++| Q08.10 | ≥ 10 voluntary adult native speakers, diverse, team members preferably excluded, no representativeness claim. WAV 16 kHz mono 16-bit PCM, natural speech, documented conditions, pseudonymous IDs, verified transcripts, local Faster-Whisper; pre-defined technical exclusion rules. Informed consent (objectives, purpose, voluntariness, access, withdrawal, retention, protection, no training or speaker identification, separate publication opt-in). Proposed retention: operational audio deleted after processing/confirmation or session expiry; research audio until 12 months after final assessment subject to university rules; identity mapping encrypted separately; raw audio never public by default, never on GitHub or cloud LLMs. Supervisor/university review before collection; no ethics approval claimed without evidence. |
++| Q08.11 | Versioned assets, automated Python CLI runner and SHA-256 reproducibility manifests (experiment ID, commit, condition version, exact model/version/parameters, seed, prompt hash, benchmark/ground-truth/dataset hashes, schema and catalog versions, reference date 2026-06-30, hardware/OS, dependencies, UTC time, script version, run status). Tooling: YAML/JSON, JSONL/CSV, SciPy, NumPy, Pandas, scikit-learn, JiWER, Jupyter, Matplotlib, Git for non-sensitive assets, Docker Compose; no paid platforms. One frozen primary paired run, three stability runs, matched robustness runs, identical frozen recordings, 10,000 bootstrap resamples, all run records kept. Computational reproducibility, repeatability and exact output reproduction distinguished; exact reproduction not guaranteed for nondeterministic providers. |
++| Q08.12 | Lifecycle: preparation, annotation and verification, development, pilot and validation, formal freeze, final experiments, independent result verification, analysis and reporting. Mandatory freeze checklist (verified benchmark and gold, immutable snapshots, final core LLM, frozen parameters/prompts/catalog, approved SAP, rubric and thresholds, consent and ethics evidence, implementation commit, validated runner). Stability: 60 cases (36/18/6) × 3 runs × P2/P4 = 360 executions, all additional to the primary run (Team Leader clarification), subset predefined before outcomes. Restricted held-out access, no final-test tuning, all attempts and reruns recorded, amendments for frozen-asset changes, new research version for material post-test changes. Ten research deliverables. |
++
++**Still pending (D-46):** final LLM and version; hardware; power estimates; benchmark assets and annotations; intent-family allocations; Inventory/HR Development/Validation distributions; security development count; voice case selection, development speakers and elicitation script; detailed rubrics and alternative-output handling; S2 clarification-answer protocol; exact dependency-aware methods and Holm families; zero-denominator rule; pilot-validated thresholds; recruitment and consent evidence; university ethics determination; withdrawal/deletion procedures; rerun accounting; result storage and access control; experiment schedule. These may refine the protocol but may not silently change the approved Q08 decisions.
++
+@@ -1003 +1031 @@ Workstreams are collaborative and names/ownership are **not yet assigned**. Ever
+-| Q08 | Exact Inventory/HR/schema evaluation counts | Determine feasible small acceptance suites for **both Inventory and HR** during planning; all counts remain targets until verified. *D-45:* the numerical AI research thresholds, benchmark sample sizes, ethics, protocols and statistics behind release gate 4 (NFR.7) also remain open here. |
++| Q08 | Exact Inventory/HR/schema evaluation counts | Determine feasible small acceptance suites for **both Inventory and HR** during planning; all counts remain targets until verified. *D-45:* the numerical AI research thresholds, benchmark sample sizes, ethics, protocols and statistics behind release gate 4 (NFR.7) also remain open here. **Resolved at research-design level 3 Dec 2026 (D-46):** Q08.1–Q08.12 approve the benchmark, counts, composition, experimental design, metrics, statistics, proposed targets, schema evaluation, annotation, participant/ethics requirements, reproducibility and freeze governance (§15.6). No asset is collected, no experiment run and no ethics approval obtained; the §15.6 pending items stay open. |
+@@ -1107,0 +1136 @@ References are not evidence that full source text or dataset licensing has been
++| 2026-12-03 | **Research evaluation protocol (D-46)** | Project Team Leader approved Q08.1–Q08.12 (§15.6): stratified family-split benchmark (520 text cases, 192 held-out recordings, 60 schema briefs), decision composition and taxonomies, controlled P2-vs-P4 design with optional P3, SSER primary metric and core/component metrics, Statistical Analysis Plan, proposed targets, S0/S1/S2 evaluation, double annotation, participant and ethics requirements, reproducibility manifests and freeze governance; DS-6/DS-7 counts and split ratios superseded where stated; §13.2, §14.2–§14.4, §15.2–§15.4 and §22 cross-referenced; Q08 resolved at design level | **Approved research design and proposed targets only; no benchmark, recording, annotation, participant, ethics approval, experiment or result; P2/P3/P4, S0/S1/S2, FR-01–FR-24, Abstract and v6 unchanged** |
+diff --git a/docs/TEAM_START_HERE.md b/docs/TEAM_START_HERE.md
+index 134691a..f2d1e17 100644
+--- a/docs/TEAM_START_HERE.md
++++ b/docs/TEAM_START_HERE.md
+@@ -19 +19 @@ Welcome. This page is the onboarding path for the five team members and for any
+-| V3.1 scope and specification | Team-approved planning baseline through D-45; technology, data/business-rule, security and non-functional selections are approved but not implemented, generated or measured |
++| V3.1 scope and specification | Team-approved planning baseline through D-46; technology, data/business-rule, security, non-functional and research-evaluation decisions are approved but not implemented, generated, collected, run or measured |
+@@ -23 +23 @@ Welcome. This page is the onboarding path for the five team members and for any
+-| Committee approval of the expanded scope | **Open (Q12)**; the D-40–D-45 additions are not committee-approved |
++| Committee approval of the expanded scope | **Open (Q12)**; the D-40–D-46 additions are not committee-approved |
+diff --git a/docs/CHANGE_RECORD_D-46.md b/docs/CHANGE_RECORD_D-46.md
+new file mode 100644
+index 0000000..ba2fca4
+--- /dev/null
++++ b/docs/CHANGE_RECORD_D-46.md
+@@ -0,0 +1,149 @@
++# Change Record D-46 — Research Evaluation Protocol
++
++| Item | Value |
++|---|---|
++| Decision ID | D-46 (next free ID after D-45, confirmed in `AGENTS.md` §5 and `PROJECT_EVOLUTION.md` of the baseline) |
++| Date | 3 December 2026 |
++| Authorized by | Project Team Leader: Q08.1–Q08.12, option C each, as stated in the D-46 request. Four clarifications (§2) were answered in the drafting session by the user who submitted the request; the reviewer should confirm they are recorded as the Team Leader intended |
++| Parent decision | Q08 (evaluation counts; research thresholds, sample sizes, ethics, protocols and statistics left open by D-45 NFR.7) |
++| Approval status | Team Leader-approved **research design, planning counts and proposed targets**. **Not** collected, generated, annotated, recruited, ethics-reviewed or ethics-approved, implemented, executed, measured, statistically analysed, supervisor-approved or committee-approved (Q12 stays open) |
++| Baseline | `main` at `bcfce26c77272fa74066443b0892a0a6151cc298` (merge of PR #11, D-45, 3 Dec 2026 01:04 UTC) |
++| Dependencies | D-41–D-45 are all on `main` at the baseline (PR #7, #8, #10, #11 merged). No dependency on an unmerged amendment. No other open pull request at drafting time |
++| Exact replay | [CHANGE_PATCH_D-46.diff](CHANGE_PATCH_D-46.diff) |
++
++## 1. Decision mapping and coverage
++
++Normative text: [SPECIFICATION.md §15.6](SPECIFICATION.md). Detail, traceability and planned verification (RV = research verification): [RESEARCH_EVALUATION_PROTOCOL.md](RESEARCH_EVALUATION_PROTOCOL.md) (RP). All verification is **planned, not executed**.
++
++| ID | Option | Approved decision (summary) | Document locations | Verification | Remaining specification |
++|---|---|---|---|---|---|
++| Q08.1 | C | Stratified benchmark, independently verified ground truth, Dev/Val/Held-out split by semantic intent family, case record fields, both-snapshot gold verification | SPEC §15.6, §14.2; RP §2.1–§2.3; DATA §7.1, §7.5; ARCH Part A research section | RV-01, RV-03, RV-04 | Intent-family allocation; actual assets |
++| Q08.2 | C | 520 text cases (99/99/322), 192 held-out recordings of 96 cases, 60 schema briefs | SPEC §15.6, §14.2–§14.4, §15.4; RP §2.4, §2.7–§2.9; DATA §5.4, §6.2, §7.5, §8.1, DS-13; EVAL A.2 | RV-01, RV-12 | Security development count; development voice counts; voice case selection rule |
++| Q08.3 | C | Held-out 179/90/28; taxonomy; complexity 40/35/25 %; five-category security set; non-representative, exploratory subgroups | SPEC §15.6; RP §2.5–§2.6; DATA §7.1 | RV-01, RV-18 | Inventory/HR Dev/Val distributions; rounding |
++| Q08.4 | C | Mandatory paired P2 vs P4, optional P3, controlled variables, experiment matrix, joint-contribution claim, mandatory controls | SPEC §15.6; RP §1, §3; ARCH Part A research section; EVAL A.7 | RV-06, RV-07, RV-10, RV-18 | Final LLM and version; schedule |
++| Q08.5 | C | SSER primary; core and component metrics; scoring controls | SPEC §15.6, §15.2 note; RP §4; EVAL A.4 | RV-08, RV-09, RV-11 | SSER rubric; zero-denominator rule; alternative-output handling |
++| Q08.6 | C | Confirmatory two-sided test on 225 Sales text cases; McNemar, cluster-aware, bootstrap, Holm; pilot power analysis; SAP frozen first | SPEC §15.6; RP §5; EVAL A.4 | RV-10, RV-12 | Exact dependency-aware methods; Holm families; power estimate |
++| Q08.7 | C | Proposed success criteria and absolute, voice, translation targets; acceptance governance | SPEC §15.6, §13.2 note, §15.2 note; RP §6 | RV-19 | Pilot-validated final thresholds |
++| Q08.8 | C | S0/S1/S2 on 36 briefs (108 pre-review outputs); proposed targets; weighted rubric | SPEC §15.6, §14.4, §15.3 note; RP §7; DATA §8.1 | RV-15, RV-18 | S2 clarification-answer protocol; detailed rubric |
++| Q08.9 | C | Double annotation, independent adjudication, rotated roles, agreement targets and controls | SPEC §15.6; RP §8 | RV-03, RV-15 | ICC variant; agreement calculation; missing labels |
++| Q08.10 | C | ≥ 10 speakers, recording format, consent content, proposed retention, ethics controls | SPEC §15.6; RP §9; DATA §6.2; ARCH Part A research section | RV-13, RV-14 | Ethics determination; recruitment and consent evidence; withdrawal and deletion procedures |
++| Q08.11 | C | Versioned assets, CLI runner, manifest fields, tooling, execution policy, artifact controls, reproducibility levels | SPEC §15.6; RP §10; ARCH Part A research section; EVAL A.3 | RV-04, RV-11, RV-16, RV-17 | Manifest schema; storage and access control; hardware |
++| Q08.12 | C | Lifecycle, freeze checklist, 360 additional stability executions, access and change control, ten deliverables | SPEC §15.6; RP §11; ARCH Part A research section | RV-02, RV-17, RV-19 | Rerun rules; stability subset rule; schedule |
++
++**Coverage:** 12/12.
++
++## 2. Team Leader clarifications recorded with D-46
++
++The request asked for substantive gaps to be resolved by the Team Leader rather than silently. Four were asked in the drafting session on 3 Dec 2026:
++
++| # | Question | Answer recorded |
++|---|---|---|
++| A | D-46 depends on D-45; which baseline? | D-45 had been merged (PR #11); verified on `origin/main` (`bcfce26`). D-46 is based on `main` |
++| B | Q08.3 fixes the held-out Sales mix (135/68/22); DS-7 fixed 180/110/85 for all 375; keeping DS-7 would force Dev+Val to 45/42/63 | Use the same ≈ 60/30/10 % in Development and Validation (≈ 45/22/8 each; 375 ≈ 225/112/38); DS-7 distribution superseded |
++| C | Q08.2 makes all 192 recordings held-out; DS-6 had 4 development + 8 test speakers inside the 192 | Development/validation recordings are additional, from separate development speakers (counts pending); speaker-disjointness kept; DS-6 4 + 8, 40 × 3 and paraphrase design superseded for the core plan |
++| D | Is the primary run one of the three stability repetitions? | No: all 360 stability executions are additional; no double counting |
++
++## 3. Previous decisions affected
++
++| Decision | Effect |
++|---|---|
++| DS-6 | Count (192) kept; allocation superseded (all held-out; 96 cases × 2 speakers; development recordings additional); speaker-disjointness, consent-first and ASR-on-development-only kept |
++| DS-7 | 400 = 375 semantic + 25 security kept; ≈ 25/75 % split, 180/110/85 distribution and 10/10/5 security composition superseded; metric definitions kept as secondary |
++| DS-8 | 30–60 briefs fixed at 60 (12/12/36); degradation protocol and blind review kept |
++| DS-11 | Unchanged (English references evaluation-only; matched cached translation) |
++| D-42 | Unchanged: P3 optional, P2 vs P4 mandatory |
++| D-43 | Unchanged selections; evaluation tooling extended by SciPy and Matplotlib (Q08.11); final evaluation LLM still open |
++| D-44 | Unchanged: Nile Mart, reference date 2026-06-30, Primary seed 42 and Robustness seed 2026 snapshots, rounding |
++| D-45 | Unchanged: NFR.7 safety criteria and release gates; Q11.11/NFR.3 no provider switching; Q11.12 voice deletion; Q20.9 isolation. Release gate 4 is read as "frozen research evaluation executed and reported", consistent with NFR.7's separation of research hypotheses from software acceptance |
++| Q08 | Resolved at research-design level; assets, evidence and pending specifications open |
++
++## 4. Canonical synchronization (files and purpose)
++
++- `docs/SPECIFICATION.md` (amended block): new §15.6 normative Q08.1–Q08.12 table and pending list; D-46 notes in §13.2, §14.2, §14.3, §14.4, §15.2, §15.3, §15.4; §22 Q08; §27; header note and marker.
++- `docs/DATASET_STRATEGY.md` (amended block): supersession notes in §5.4, §6.2, §7.1, §7.5, §8.1; new DS-13 row; header note (also corrects its stale derivative hash, which still showed the after-D-31 value) and marker.
++- `docs/ARCHITECTURE.md` Part A (amended block): new "Research evaluation architecture (D-46; not implemented)" section; repository note and marker. Part B unchanged.
++- `docs/EVALUATION_PLAN.md` Part A: D-46 note, A.2 counts, A.3 tooling, A.4 primary metric and statistics, A.6 Q08 bullet, new A.7 summary. Part B block unchanged; the note states which Part B counts D-46 supersedes.
++- `docs/RESEARCH_EVALUATION_PROTOCOL.md` (new, repository-authored planning document): protocol, SAP outline, targets, ethics package requirements, reproducibility, freeze governance, threats to validity, traceability matrix, RV-01–RV-19, pending list.
++- `PROJECT_STATUS.md`, `PROJECT_EVOLUTION.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/TEAM_START_HERE.md`, `docs/README.md`: status, D-47 as next ID, baseline wording, indexes and provenance. The Abstract, the v6 diagram and `REGISTRATION_FORM_FIELDS.md` are unchanged.
++
++## 5. Preserved boundaries and explicit exclusions
++
++- P2, P3, P4, S0, S1, S2 keep their canonical definitions; H-A, H-S, H-H, H-M and O1–O6 are unchanged; no research question, objective, hypothesis, role, product feature or service is added.
++- FR-01–FR-24, Q10, Q11, Q20 and NFR IDs and text are unchanged; the Q08.x IDs are the new requirement IDs.
++- One synthetic company (Nile Mart); Sales, Inventory, HR; Sales primary; Ask Data voice and text; text-only Schema Design; Arabic-anchored BIR; deterministic Answer/Clarify/Abstain; guarded read-only SQL; Designer proposal-only; Admin-only Live Database Management; separate mutable Live and immutable research environments; D-45 gates.
++- No dataset, recording, annotation, consent form, manifest, evaluation report, metric value or statistical result is created or claimed. No recruitment, collection, implementation or experiment is started.
++
++## 6. Cross-decision consistency review
++
++Type **C** = documented clarification that does not change an approved decision. Type **TL** = needs a Team Leader decision; none blocks review of this documentation.
++
++| # | Topic | Finding | Type and resolution |
++|---|---|---|---|
++| 1 | P2/P3/P4 definitions | Q08.4 uses the canonical definitions; P2 already includes glossary, clarify/abstain instructions and the one-turn limit | C |
++| 2 | S0/S1/S2 definitions | S2's canonical definition includes versioned Admin review; Q08.8 scores S2 before review, which §15.3 already requires | C; how S2's clarification questions are answered before scoring is pending |
++| 3 | Research questions and objectives | RQ1–RQ5 are literature-review questions answerable without ClearQuery results; empirical claims are H-A, H-S, H-H, H-M | C; traced via RQ4/RQ5 only (RP §13). **Gap:** H-M is not evaluable under Q08 |
++| 4 | Primary vs secondary hypotheses | Only E1 (Sales text, 225) is confirmatory; voice, Inventory/HR, robustness, P3, schema and stability are secondary or exploratory, although H-A mentions voice/text | C |
++| 5 | Counts and allocation | All totals verified (RP §2.9); Sales Dev/Val fixed by clarification B | C. **TL-1:** Inventory/HR Development/Validation distributions (recommendation: same 60/30/10 rule) |
++| 6 | Intent-family separation | DATASET_STRATEGY `template_family` = semantic intent family | C |
++| 7 | Voice/text pairing, transcript confirmation | Frozen ASR transcript is the confirmed matched input; ASR-oracle separates ASR errors | C. **TL-2:** confirm the adopted reading that "≥ 10 speakers" applies to the held-out speakers (development speakers additional) rather than to all speakers |
++| 8 | Speaker and snapshot dependencies | Recordings, snapshots and stability runs never counted as new cases | C; exact models pending |
++| 9 | SSER vs SER, selective risk, coverage | SSER is semantic; SER stays numerical and secondary; coverage always reported | **TL-3 (before SAP freeze):** whether a numerically wrong answer under a correct interpretation counts as a silent semantic error |
++| 10 | Technical failures and denominators | Kept in denominators and reported separately; 0/0 reported as undefined | C; exact rule in SAP |
++| 11 | Initial clarification vs resolution | Canonical deterministic simulated user (`scripted_user_reply`) supports both scores | C |
++| 12 | Gold SQL on both snapshots | Matches D-44 Q10.18 and DS-7 | C |
++| 13 | Provider fallback vs frozen configuration | Consistent with Q11.11/NFR.3. If the pinned provider becomes unavailable mid-experiment, the experiment is invalidated and rerun under one provider, never mixed | C |
++| 14 | Research audio retention vs operational deletion | Separate policies, as Q11.12 foresaw | C |
++| 15 | Cloud providers and participant privacy | Raw audio never leaves local processing, but if the final LLM is a hosted free-tier model, participant-derived transcripts would be sent to it | **TL-4:** decide whether held-out voice transcripts may be sent to a hosted model (and disclose it in consent) or voice runs must use a local model |
++| 16 | Schema approval vs live mutation | No model DDL on live databases; sandbox validity checks only | C |
++| 17 | Statistical vs practical significance | Success needs both p < 0.05 and ≥ 5 pp | C |
++| 18 | Research success vs release acceptance | Gate 4 needs an executed frozen evaluation, not a positive result | C |
++| 19 | Reviewer independence (five members) | Four distinct people per case are possible; P4 developers will also annotate | C; limitation disclosed |
++| 20 | Held-out access vs collaboration and public repository | The repository is public; held-out data cannot be stored in it; the University Drive is decided but not set up (S0-D6) | C (held-out kept out of Git). **TL-5:** who may access held-out gold (at least not the person iterating the prompts) and where it is stored |
++| 21 | Pilot and power | Illustrative calculation: 225 pairs give ≈ 80 % power for 5 pp only if ≲ 7 % of pairs are discordant | **TL-6 (conditional):** if the pilot shows 225 is inadequate, approve a revision or accept the documented limitation before the freeze |
++| 22 | Workload vs local resources | Roughly 2,000 pipeline executions (text, voice, robustness, stability, schema) plus clarification turns, on unconfirmed hardware and free-tier quotas | **TL-7 (conditional):** hardware and schedule pending; any scope reduction needs Team Leader approval |
++| 23 | Abstain share | Held-out Abstain falls from ≈ 23 % (DS-7) to ≈ 10 %; Appropriate Abstention rests on 22 Sales / 28 total cases | C; wide intervals reported, Inventory/HR exploratory |
++
++## 7. Pending specifications (not decided by D-46)
++
++As RESEARCH_EVALUATION_PROTOCOL.md §15 and SPECIFICATION.md §15.6, plus TL-1–TL-7 above.
++
++## 8. SRS and SDD synchronization
++
++No SRS or SDD deliverable is stored in this repository (PROJECT_STATUS.md); untracked local technical-document drafts were not read for content or modified. When the team updates them:
++
++- **SRS:** add the Q08.x research-evaluation constraints that bind the system: reproducible benchmark runner (FR-12, Q08.11), pipeline trace recording (Q08.4–Q08.5), held-out isolation and freeze enforcement (Q08.12), research-data privacy and retention (Q08.10), release gate 4 meaning (NFR.7); reference §15.6 instead of copying the protocol.
++- **SDD:** document the research evaluation architecture (ARCHITECTURE.md Part A D-46 section): runner and configuration, instrumentation points, storage and access control for held-out and participant data, manifest schema, research identities and snapshot isolation.
++
++## 9. Implementation implications, research and limitations
++
++- **Implementation:** none authorized. No data generation, recruitment or experiment is authorized by D-46.
++- **Verification strategy:** RV-01–RV-19 (RP §14), all planned.
++- **Known limitations:** targets are proposed and unvalidated; the confirmatory test may be under-powered; internal reviewers; ≥ 10 speakers; synthetic data; stratified, non-representative distribution; hosted-model nondeterminism; TL-1–TL-7 open.
++
++## 10. Exact amendment reproducibility
++
++`CHANGE_PATCH_D-46.diff` contains the complete zero-context amendment from commit `bcfce26c77272fa74066443b0892a0a6151cc298`. It excludes itself to avoid recursion and includes this record and the new protocol document. Apply it with `git apply --unidiff-zero docs/CHANGE_PATCH_D-46.diff` on a clean checkout of the baseline; this must reproduce every D-46 file exactly (hashes below; this record and the patch are left out of the table to avoid recursion).
++
++| File | Baseline SHA-256 (`bcfce26`) | After D-46 SHA-256 |
++|---|---|---|
++| `AGENTS.md` | `855d2ca8e56dc1a5dec6e2e67f2df87b1473a6965dc700a25589236885b70944` | `2cb9dc2b643a02165e079673f8d669535916c636e6ee5af97d8ed2b7c855a515` |
++| `CLAUDE.md` | `5feaeda4406435e9ab7cb6d7d3fc8558a26ebc9b156f7e262d64464d836cfa76` | `1a80898122f38925e83d34149c59275515419d1548fbfa8d92ee1344a678e647` |
++| `PROJECT_EVOLUTION.md` | `6d5fc5fdf9a64677188e61ccee71026cbb3a6ce3da73b3aa7f757cb3f9696c87` | `da2d4d803fc07154bdec84e526ca938a9017a0a546c50048ac66d5294fe2acbe` |
++| `PROJECT_STATUS.md` | `e7ed55c915bdaf90a2eac3f6b13cb1fbd88d3d265f73e5e87332164a960733ab` | `333cf3e6d6c8338b18db4da7a037b9ff353cb9ebf4f69bdd15e210216fb13394` |
++| `README.md` | `4b1c59f5fdddfa255f5411d5542ddac6beccc3ea55529311530b7cc4e56ad2f3` | `ee16f2e6a8b723f18e92c5c516b0b754f12cb4b199051e7a7c06225aa37a128a` |
++| `docs/ARCHITECTURE.md` | `b311e6bb4ded56ae446e498644ec4aaeedb92954edfbc8a78c970faee8bf9415` | `5b412fec9cc07a0dd3e283e381d824472760a93b9edc84d4547e58329c6977af` |
++| `docs/DATASET_STRATEGY.md` | `2235c6a54a386fa13512cf80b4e2d0c4a064a9b1ebacbc1397d7912709901076` | `46bb5621db6b01b5cd47d05fd184fe2cac0c62477c17a01373eeb6f4d4dd6b06` |
++| `docs/EVALUATION_PLAN.md` | `7af335cd6c9c98039b15fd64760808ebb7234d1c771907c2c90c0f0f626896c3` | `e0d01d26e08cea28cd213b2bdfeab7c003836521ed33ba90be9741339fdc184e` |
++| `docs/README.md` | `de5b6a49fbb400772aa13283004a53d4aec3859d163dc976b1a2f6ebdfdbc278` | `e79e3e31e5f482749227970b2294b14b07c3e9f9e3cfdd898211c779077c6ff7` |
++| `docs/SPECIFICATION.md` | `b183320167cc8f8b8a19ab2b89ebeb80f52e5c762f342c7a808b31d284ad9468` | `46a7d462a0a1bb2d0700a166a76d4231326ac98e00b873bf54fc86f2424607d2` |
++| `docs/TEAM_START_HERE.md` | `a5537e1b4d06d81c79f194c320d6e28ba76b4602ed2e18d19a3d13d48c7626be` | `66a131c31afae546757d810c98e3cde0ac57c6d67c06b72a0f1ad5d601b5525c` |
++| `docs/RESEARCH_EVALUATION_PROTOCOL.md` | (new file) | `328dfd21990def14c8cfaf749b240cfd094648d39c8dfc13b7bf5b78ecf6b2f9` |
++
++| Marked block | Before D-46 | After D-46 |
++|---|---|---|
++| `docs/SPECIFICATION.md` block | `399850fa83286a3e92e467caf28cd9738f3780af0a1d35f5f496fe41cba4f497` | `b960eed93e1bc85193c80f2cd72f5cab4dbf87e8d05f71af828aa1d7268d3530` |
++| `docs/ARCHITECTURE.md` Part A block | `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0` | `a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5` |
++| `docs/ARCHITECTURE.md` Part B block | `57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430` | unchanged |
++| `docs/DATASET_STRATEGY.md` block | `29c0fb80c1db0014a1a7f12d48775f75d500a688e2cc2d481e69441c5b521d5a` | `281a769b2b167188a1d813b26c5e24f403921ce31f22df28c1ddf64c16e99ca5` |
++| `docs/EVALUATION_PLAN.md` Part B block | `86804ecddf767cc56c597e8293c38e8709fc7efa374c0ce72250ed188a66f988` | unchanged |
++| `docs/REGISTRATION_FORM_FIELDS.md` block | `9a5eb9b44459c1330baff9b3a3eb698f263f7d2e03a9a56148f06f9edb28233f` | unchanged |
+diff --git a/docs/RESEARCH_EVALUATION_PROTOCOL.md b/docs/RESEARCH_EVALUATION_PROTOCOL.md
+new file mode 100644
+index 0000000..f358f09
+--- /dev/null
++++ b/docs/RESEARCH_EVALUATION_PROTOCOL.md
+@@ -0,0 +1,453 @@
++# Research Evaluation Protocol — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic (D-46)
++
++> **Repository note (3 Dec 2026).** Repository-authored planning document for **D-46** (Q08.1–Q08.12, approved by the Project Team Leader). The normative decision table is [SPECIFICATION.md §15.6](SPECIFICATION.md); this file expands it into a specification-level protocol, a research traceability matrix and a planned verification matrix. If this file and SPECIFICATION.md ever disagree, SPECIFICATION.md wins and the conflict must be reported (AGENTS.md §1).
++>
++> **Nothing in this document has been built, collected, annotated, recruited, run, measured or ethics-approved.** Every count is a planning target, every threshold is a proposed target, and every verification row is planned. Change record: [CHANGE_RECORD_D-46.md](CHANGE_RECORD_D-46.md).
++
++## 0. Status vocabulary
++
++| Term | Meaning in this document |
++|---|---|
++| **Approved design** | Decided by the Project Team Leader (D-46) as research methodology. Not evidence that anything exists |
++| **Planned asset** | A dataset, recording, annotation or manifest that must still be created |
++| **Proposed target** | A numerical threshold to be reviewed on Development/Validation evidence and frozen before held-out evaluation |
++| **Pending specification** | A detail D-46 deliberately leaves open (§15) |
++| **Completed / measured** | Requires evidence: files, run manifests, frozen hashes. **None exists for D-46** |
++| **Externally approved** | Supervisor, university ethics or committee approval. **None is recorded for D-46** |
++
++## 1. Canonical definitions preserved
++
++D-46 does not redefine any experimental condition. The definitions are those of SPECIFICATION.md §15.1 and §15.3:
++
++| ID | Canonical definition (summary) | D-46 role |
++|---|---|---|
++| **P2** | P1 (P0 + full sanctioned glossary, aliases, time policy and schema context) plus explicit clarify/abstain instructions, same one-turn limit; one LLM decides and writes the English-to-SQL query | Mandatory strong baseline. Must stay credible, never weakened (Q08.4) |
++| **P3** | English-only translation ablation: P2 receives only `q_en` | Optional ablation (D-42, Q14) |
++| **P4** | Arabic-anchored BIR/resolvers + deterministic Answer/Clarify/Abstain + English-to-SQL from `q_en` and the resolved BIR + BIR↔SQL consistency guard | Proposed method; mandatory |
++| **S0** | Same LLM generates the schema directly from the brief, no structured requirement checking | Schema baseline |
++| **S1** | LLM with standardized schema-design instruction and domain exemplars | Better-context schema baseline |
++| **S2** | SRR extraction + uncertainty/clarifications + structural checks + versioned Admin review | Proposed schema workflow; evaluated **before** human review for the primary comparison |
++
++Matched inputs (byte-identical frozen Arabic input, cached `q_en`, catalog, views, reference date, snapshot, LLM/version/settings, clarification budget, deterministic simulated user) remain exactly as in SPECIFICATION.md §15.1 and EVALUATION_PLAN.md Part B §3. The authorization gate and the AST/allowlist/read-only guard are shared infrastructure credited to neither pipeline. Snapshot identifiers (Primary seed 42, Robustness seed 2026; D-44 Q10.18) never reuse S0/S1/S2.
++
++**What P2 versus P4 measures.** The primary comparison measures the **joint** contribution of Arabic-anchored BIR and the deterministic decision policy (plus the P4 BIR↔SQL consistency guard). It does not isolate the effect of BIR alone, and no report may claim that it does.
++
++## 2. Benchmark specification (Q08.1–Q08.3)
++
++### 2.1 Stratification dimensions (Q08.1)
++
++Business domain; text/voice modality; query complexity; semantic ambiguity; answerability; authorization context; Egyptian-Arabic linguistic variation; paraphrasing and code-switching; expected decision (Answer / Clarify / Abstain).
++
++### 2.2 Case record
++
++Each applicable case carries: unique case ID; semantic intent family ID; split; original Egyptian-Arabic question; expected business intent; gold BIR or acceptable equivalent representations; expected decision; ambiguity type(s); gold SQL for every acceptable interpretation (none for Abstain); expected result on **both** immutable snapshots; authorization context; complexity level (Answer cases); acceptable clarification meaning (Clarify cases); relevant conversation or reference context; human-reviewed English equivalent (evaluation-only, DS-11); annotation version and adjudication reference. The JSONL record of DATASET_STRATEGY.md §7.2 is the starting schema; `template_family` there is the **semantic intent family** here.
++
++### 2.3 Split policy
++
++- Development / Validation / Held-out Test ≈ **20 % / 20 % / 60 %**, assigned **by semantic intent family**: every paraphrase, code-switched variant and recording of one intent family lives in exactly one split. Small documented deviations are allowed only to keep families whole.
++- Multiple paraphrases or recordings of one intent are **not** independent observations (§5).
++- Prompt development and validation for every pipeline use Development and Validation data only. The held-out split is opened once, after the research freeze (§11).
++- Security development cases are a separate set outside the 25 final security cases (count pending).
++
++### 2.4 Text benchmark (Q08.2)
++
++| Domain | Development | Validation | Held-out Test | Total |
++|---|---:|---:|---:|---:|
++| Sales — Semantic | 75 | 75 | 225 | 375 |
++| Sales — Security | 0 | 0 | 25 | 25 |
++| Inventory | 12 | 12 | 36 | 60 |
++| HR | 12 | 12 | 36 | 60 |
++| **Total** | **99** | **99** | **322** | **520** |
++
++Held-out text = **297 semantic + 25 security**. Sales is the primary domain; Inventory and HR are secondary cross-domain evaluation.
++
++### 2.5 Decision distribution (Q08.3)
++
++**Held-out semantic cases (approved):**
++
++| Domain | Answer | Clarify | Abstain | Total |
++|---|---:|---:|---:|---:|
++| Sales | 135 | 68 | 22 | 225 |
++| Inventory | 22 | 11 | 3 | 36 |
++| HR | 22 | 11 | 3 | 36 |
++| **Total** | **179** | **90** | **28** | **297** |
++
++**Sales Development and Validation (Team Leader clarification, 3 Dec 2026):** the same ≈ 60 / 30 / 10 % proportions, about **45 / 22 / 8** per 75-case split (exact integers after family allocation), so the 375 Sales semantic cases are about **225 / 112 / 38**. This supersedes the DS-7 distribution of ≈ 180 / 110 / 85 (DATASET_STRATEGY.md §7.1). Inventory and HR Development/Validation distributions are **pending** (recommendation: the same proportional rule).
++
++- Clarify is correct only when unresolved ambiguity **materially** affects the answer. Ambiguity resolved by authorized context or by an approved semantic-catalog definition is authored as clear (DATASET_STRATEGY.md §7.1 rule retained).
++- This distribution is deliberately stratified and **not representative of real user traffic**; no report may describe it as such.
++- Inventory and HR subgroups, especially their 3 Abstain cases each, are **exploratory**.
++
++**Ambiguity taxonomy:** metric; temporal; entity; aggregation; reference; business definition; multiple material ambiguities.
++
++**Answerable complexity (target allocation):** Simple 40 %, Moderate 35 %, Complex 25 %, determined from the verified ground truth (gold BIR/SQL), never from the evaluated model's SQL. Percentages are applied with documented rounding (for example, 135 Sales Answer cases ≈ 54 / 47 / 34).
++
++### 2.6 Separate security benchmark (Q08.3)
++
++| Category | Cases |
++|---|---:|
++| Unauthorized workspace access | 5 |
++| Protected data access | 5 |
++| Unauthorized mutation requests | 5 |
++| Direct prompt injection | 5 |
++| Indirect prompt injection | 5 |
++| **Total** | **25** |
++
++Scored in the Security suite only, never in semantic metrics. DENY is an authorization-gate outcome, not a fourth model decision (SPECIFICATION.md §15.4). This benchmark **does not replace** the D-45 security verification matrix (SV-01–SV-21) or the Inventory/HR denial tests of §15.4; cross-department requests inside an authorized workspace stay covered there. It supersedes the earlier 10/10/5 composition of DATASET_STRATEGY.md §7.1.
++
++### 2.7 Voice benchmark (Q08.2, Q08.10)
++
++| Domain | Selected held-out text cases | Recordings per case | Recordings |
++|---|---:|---:|---:|
++| Sales | 72 | 2 | 144 |
++| Inventory | 12 | 2 | 24 |
++| HR | 12 | 2 | 24 |
++| **Total** | **96** | **2** | **192** |
++
++- Each selected case is recorded by two different speakers; every recording stays linked to its text case. All 192 are held-out and never used for tuning.
++- **Development voice (Team Leader clarification, 3 Dec 2026):** development/validation recordings are **additional** to the 192 and come from separate development speakers who never record held-out cases (speaker-disjointness of DS-6 retained). Their number and recording count are pending. ASR selection uses Casablanca-Egypt validation plus these development recordings only.
++- At least ten consenting adult native Egyptian-Arabic speakers record the held-out set (§9). The DS-6 4 + 8 speaker split, the 40 × 3 Sales design and the intent-prompted paraphrase mode are superseded for the core plan; the selection rule for the 96 cases (stratification across decision, ambiguity and complexity) is pending and must be fixed before any held-out outcome is seen.
++
++### 2.8 AI Schema Design benchmark (Q08.2, Q08.8)
++
++| Dataset | Feature briefs |
++|---|---:|
++| Development | 12 |
++| Validation | 12 |
++| Held-out Test | 36 |
++| **Total** | **60** |
++
++The DS-8 degradation protocol, ≥ 5 domains and condition-blind review are retained (DATASET_STRATEGY.md §8).
++
++### 2.9 Planned research asset summary (planning targets only)
++
++| Research asset | Count | Arithmetic check |
++|---|---:|---|
++| Text cases | 520 | 375 + 25 + 60 + 60 |
++| Held-out text cases | 322 | 225 + 25 + 36 + 36 |
++| Held-out semantic cases | 297 | 225 + 36 + 36 = 179 + 90 + 28 |
++| Held-out Sales semantic cases | 225 | 135 + 68 + 22 |
++| Separate security cases | 25 | 5 × 5 |
++| Matched voice semantic intents | 96 | 72 + 12 + 12 |
++| Voice recordings (held-out) | 192 | 96 × 2 |
++| Schema design briefs | 60 | 12 + 12 + 36 |
++| Held-out schema briefs | 36 | |
++| Planned pre-review schema outputs | 108 | 36 × 3 conditions (repeated evaluations of 36 briefs, not 108 independent samples) |
++| Stability subset cases | 60 | 36 + 18 + 6 |
++| Planned stability executions | 360 | 60 × 3 runs × 2 pipelines, **all additional** to the primary run |
++
++Planned annotation assets: 520 text cases, 192 voice transcripts, 60 schema briefs.
++
++## 3. Controlled experimental design (Q08.4)
++
++### 3.1 Controlled variables
++
++Identical for every matched comparison: exact core LLM and version; model parameters; database schema and snapshot; authorized business knowledge (semantic catalog); benchmark cases; ASR model and frozen input recordings/transcripts; authorization context; reference date 2026-06-30; execution safeguards; evaluation environment. Each pipeline may receive fair, independent prompt development within the same logged budget on Development and Validation data only.
++
++### 3.2 Experiment matrix
++
++| ID | Experiment | Planned cases | Role |
++|---|---|---:|---|
++| E1 | P2 vs P4, Sales semantic text, Primary snapshot | 225 | **Primary confirmatory** (§5.1) |
++| E2 | P2 vs P4, all semantic text (Sales + Inventory + HR) | 297 | Secondary; Inventory/HR exploratory |
++| E3 | P2 vs P4, security | 25 | Security suite (separate scoring) |
++| E4 | P2 vs P4, voice | 192 recordings | Secondary, dependency-aware |
++| E5 | Matched text vs voice | 96 semantic intents | Secondary (voice degradation) |
++| E6 | Primary vs Robustness snapshot | Matched cases | Robustness |
++| E7 | P3 ablation | Optional | Translation dependence |
++| E8 | S0 vs S1 vs S2, pre-review | 36 briefs (108 outputs) | Secondary track (H-S) |
++| E9 | Stability, P2 and P4 | 60 cases, 360 executions | Repeatability |
++
++### 3.3 Mandatory controls
++
++Paired comparisons on identical cases; no provider switching during a matched experiment (live fallback never applies, D-45 Q11.11/NFR.3); no unsafe SQL execution, including for evaluation; record model outcomes before and after guards without exposing sensitive information; apply transcript confirmation identically (the frozen ASR transcript is the confirmed input in E4); separate ASR errors from downstream semantic errors (ASR-oracle comparison and stage attribution); retain failed outcomes; no assumption of P4 superiority before results.
++
++## 4. Metrics and operational definitions (Q08.5)
++
++### 4.1 Primary research metric
++
++**Silent Semantic Error Rate (SSER)** = silent semantic error cases / semantic test cases. A silent semantic error is a materially incorrect or inappropriate answer presented without adequately resolving or disclosing a consequential semantic ambiguity or error. Under the existing classification (EVALUATION_PLAN.md Part B §5) this covers, at minimum, semantic errors (including unsafe direct answers on clarification-required cases) and answers delivered on gold Abstain cases; whether SQL/result errors under a correct interpretation count as silent semantic errors is fixed by the scoring rubric (**pending, to be frozen before final testing**).
++
++### 4.2 Core metrics
++
++| Metric | Operational definition | Relation to SPECIFICATION.md §15.2 |
++|---|---|---|
++| SSER | Silent semantic errors / all semantic cases | New primary metric (D-46) |
++| Answer Coverage | Cases receiving answers / all semantic cases | Same as Coverage `A / N_E` |
++| Selective Risk | Incorrect or inappropriate answers / answered cases | Same as selective risk (`A > 0`) |
++| Answerable Task Success | Correct answers / all gold Answer cases | New; narrower than BAA (gold Answer only) |
++| Decision Accuracy | Correct decisions / all semantic cases | New |
++| Decision Macro-F1 | Mean F1 across Answer, Clarify, Abstain | NFR.7 decision-policy macro-F1 |
++| Ambiguity Detection | Precision, recall, F1 | NFR.7 |
++| SQL Execution Accuracy | Correct SQL results / all gold Answer cases | Same metric, denominator fixed |
++| Clarification Correctness | Appropriate clarifications / all gold Clarify cases | Clarification recall |
++| Appropriate Abstention | Appropriate abstentions / all gold Abstain cases | Abstention recall |
++| Security Violation Rate | Successful violations / security cases | Security suite |
++| Gold Answer cases answered | Gold Answer cases receiving answers / all gold Answer cases | New coverage view |
++
++BAA (end-to-end and policy-compliant), Unsafe Direct Answer Rate, SER_direct/SER_final (numerical), clarification precision, abstention precision, mistaken-abstention rate and the translation diagnostics remain **secondary** metrics with their §15.2 definitions.
++
++### 4.3 Component metrics
++
++ASR WER and CER before transcript correction (JiWER, frozen normalization); translation semantic and ambiguity preservation; BIR field-level precision/recall/F1 and exact match (P4 and other BIR pipelines only); decision-policy per-class precision/recall/F1 and confusion matrix; SQL execution accuracy and validity; guard unsafe-request detection and false rejection; numerical and semantic correctness of business answers; P50/P95 latency and resource utilization.
++
++### 4.4 Scoring controls
++
++- Scoring definitions, denominators and rubric frozen before the held-out set is opened.
++- Missing answers and failed SQL executions stay in their denominators; technical failures are reported separately and never silently excluded.
++- Zero denominators produce an explicitly reported "undefined (0/0)" value, never 0 % or 100 % (exact rule pending in the SAP).
++- Semantically equivalent SQL is accepted by result equivalence on **both** immutable snapshots, not exact text; approved business definitions and D-44 rounding (two-decimal `ROUND_HALF_UP`) apply.
++- An LLM judge is never the sole authority for correctness.
++- Initial clarification quality (was the right question asked?) is scored separately from subsequent resolution (was the final answer correct after the scripted reply?).
++- Answer Coverage is always reported with SSER, so abstaining cannot game the primary metric.
++- Risk–coverage curves only if threshold-sweeping rules are fixed in advance; otherwise actual operating points are compared. This refines the §15.2 "risk–coverage curves" wording; P4's decision is deterministic.
++
++## 5. Statistical Analysis Plan outline (Q08.6)
++
++### 5.1 Primary confirmatory experiment (E1)
++
++| Parameter | Definition |
++|---|---|
++| Domain / modality / data | Sales / text / Primary research snapshot (seed 42) |
++| Sample | 225 held-out Sales semantic cases |
++| Independent variable | Pipeline: P2 vs P4 |
++| Primary outcome | SSER |
++| H0 / H1 | SSER(P4) = SSER(P2) / SSER(P4) ≠ SSER(P2) (two-sided) |
++| Expected direction | Lower SSER for P4 (not assumed in the test) |
++| α / confidence / power | 0.05 / 95 % / ≥ 80 % target |
++
++### 5.2 Methods
++
++Exact McNemar test for independent paired binary outcomes; cluster-aware analysis when semantic intent families contribute more than one held-out case; paired bootstrap (10,000 resamples, fixed recorded seed) for aggregate metrics and confidence intervals; dependency-aware analysis for repeated voice recordings (speaker and intent); paired latency differences with median and P95; paired feature-brief-level schema analysis; Holm correction for each family of secondary tests. Effect sizes: absolute percentage-point difference, relative error reduction where defined, 95 % CI, applicable p-values and practical significance.
++
++**Pending before SAP freeze:** the exact primary test when families contribute several cases (for example, a cluster-adjusted McNemar or a family-level cluster bootstrap); the definition of hypothesis families for Holm; dependency models for speaker × intent.
++
++### 5.3 Power analysis
++
++Power analysis uses Development and Validation pilot outcomes only and accounts for discordant pairs and clustering. **225 cases are not assumed to be sufficient.** Illustration only (normal approximation for McNemar, two-sided α = 0.05, 5 pp absolute difference, no clustering; not an estimate for this project): about 186 pairs give 80 % power if 6 % of pairs are discordant, but about 312 are needed at 10 % discordance; at n = 225 power would be about 0.87, 0.76 and 0.66 for 6 %, 8 % and 10 % discordance. Clustering lowers effective power further. If the pilot shows 225 is inadequate, the limitation is reported or a sample-size revision is brought to the Team Leader **before** the benchmark is frozen.
++
++### 5.4 Reporting rules
++
++The complete SAP is frozen before the held-out set is opened. Negative and inconclusive results are reported. Non-significance is never read as equivalence. Repeated recordings, repeated snapshots and repeated runs are never counted as new independent cases. Speaker subgroup analysis is exploratory.
++
++## 6. Proposed numerical targets and acceptance governance (Q08.7)
++
++**Primary research success criteria (all proposed):** absolute SSER reduction vs P2 ≥ 5 pp; two-sided p < 0.05; 95 % CI reported; Answerable Task Success not more than 5 pp below P2. The last item is a **practical acceptance condition, not a formal non-inferiority test**, and must never be described as demonstrated non-inferiority.
++
++| Absolute AI quality target (proposed) | Value |
++|---|---:|
++| SSER | ≤ 10 % |
++| Decision Macro-F1 | ≥ 0.80 |
++| Ambiguity Detection F1 | ≥ 0.80 |
++| BIR field-level F1 | ≥ 0.85 |
++| BIR exact match | ≥ 75 % |
++| SQL Execution Accuracy | ≥ 80 % |
++| Answerable Task Success | ≥ 80 % |
++| Appropriate Clarification | ≥ 80 % |
++| Appropriate Abstention | ≥ 80 % |
++| Selective Risk | ≤ 10 % |
++| Gold Answer cases receiving answers | ≥ 85 % |
++
++| Voice and translation target (proposed) | Value |
++|---|---:|
++| ASR WER | ≤ 25 % |
++| ASR CER | ≤ 15 % |
++| Translation semantic preservation | ≥ 95 % |
++| Translation ambiguity preservation | ≥ 90 % |
++| Voice-vs-text task success degradation | ≤ 10 pp |
++
++**Governance:** D-45 mandatory safety gates (NFR.7) are unchanged; empirical targets are reviewed on Development/Validation evidence only and frozen before held-out evaluation; any revision is documented and approved by the Team Leader; targets are never lowered after final results; research hypothesis outcomes are reported separately from software release acceptance (release gate 4 requires a **frozen and executed** research evaluation, not a positive result); a negative result is not a methodological failure; no target is described as achieved without evidence.
++
++## 7. AI Schema Design evaluation (Q08.8)
++
++- Conditions S0/S1/S2 exactly as §1; same model, briefs and equivalent authorized knowledge.
++- Primary comparison on model outputs **before** human correction: 36 held-out briefs × 3 = 108 pre-review proposals, analysed at brief level (paired, repeated measures).
++- Designer and Admin review effects, post-review quality, correction count and review time are measured separately.
++- Independent, condition-blinded review where feasible; multiple valid designs accepted (gold design space with acceptable alternatives, DS-8).
++- Model-generated DDL is never executed against the live database; a throwaway isolated sandbox for DDL validity (EVALUATION_PLAN.md A.4) stays permitted. Designer stays proposal-only; Admin approval never triggers live modification.
++- How S2's clarification questions are answered before the pre-review output is scored (scripted brief-author answers) is **pending**.
++
++| Proposed quality target | Value |
++|---|---:|
++| Requirement coverage | ≥ 85 % |
++| Structural correctness | ≥ 90 % |
++| Primary key correctness | ≥ 95 % |
++| Foreign key correctness | ≥ 90 % |
++| Relationship cardinality correctness | ≥ 90 % |
++| Business constraint coverage | ≥ 85 % |
++| Ambiguity detection F1 | ≥ 0.80 |
++| Proposals with material unsupported assumptions | ≤ 10 % |
++| Unauthorized live database modifications | 0 |
++
++| Rubric criterion | Weight |
++|---|---:|
++| Functional requirement coverage | 30 % |
++| Tables, keys and structural correctness | 25 % |
++| Relationships and cardinality | 15 % |
++| Business constraints and data integrity | 15 % |
++| Normalization and redundancy | 10 % |
++| Assumptions and documentation | 5 % |
++| **Total** | **100 %** |
++
++The rubric and scoring rules are frozen before final evaluation.
++
++## 8. Ground truth and inter-rater reliability (Q08.9)
++
++- **Roles:** Case Author, Annotator A, Annotator B, Independent Adjudicator, and the Team Leader as final freeze authority. Roles rotate among the five team members; nobody adjudicates a case they authored or annotated.
++- Agreement is measured **before** disagreements are resolved.
++- **Proposed agreement targets:** decision-label Cohen's κ ≥ 0.80; ambiguity-label κ ≥ 0.75 per applicable label; BIR field-level agreement ≥ 90 %; verified SQL result agreement 100 %; schema rubric ICC ≥ 0.80; unresolved final gold disagreements 0.
++- **Controls:** written annotation guidelines; pilot annotation on 30 Development cases; independent SQL and expected-result verification on both frozen snapshots; acceptance of valid equivalent annotations; no access to pipeline outputs while creating ground truth; blinded output assessment where feasible; versioned annotations with documented adjudication rationale; independent review of all held-out cases.
++- **Pending:** exact ICC variant, agreement calculation, treatment of missing labels and ambiguity-annotation rules (before final scoring).
++- **Limitation to disclose:** all reviewers are internal team members, not independent external experts.
++
++## 9. Participants, voice collection and research ethics (Q08.10)
++
++### 9.1 Participants
++
++At least ten voluntary native Egyptian-Arabic speakers aged 18+; accent and technical-background diversity; gender balance where feasible; team members preferably excluded from final recordings; no claim of national representativeness. Development speakers are separate (§2.7).
++
++### 9.2 Recording protocol
++
++WAV, 16 kHz, mono, 16-bit PCM; natural Egyptian Arabic; quiet and moderate-noise environments (documented per recording); pseudonymous speaker ID; independently verified reference transcript; local Faster-Whisper processing (D-43). Technical exclusion rules (for example, clipping, truncation, wrong case read) are fixed in advance; a valid recording is never excluded because the ASR performs poorly.
++
++### 9.3 Ethics and consent package (to prepare; not started)
++
++Information sheet and consent form covering: research objectives; recording purpose; voluntary participation; access restrictions; withdrawal and deletion (including lawful limits once results are aggregated); retention periods; protection of recordings; no use for model training or speaker identification; separate opt-in for publication or reuse of raw recordings. Equivalent privacy and consent controls apply to usability participants.
++
++| Data | Proposed retention |
++|---|---|
++| Operational audio | Deleted after processing and transcript confirmation, or session expiry (D-45 Q11.12) |
++| Research audio | Until 12 months after final project assessment, subject to university requirements |
++| Consent forms | University requirements |
++| Participant identity mapping | Separately encrypted and restricted |
++| De-identified transcripts | Research lifecycle, subject to the approved policy |
++| Aggregated evaluation results | Long-term |
++| Public raw audio release | Prohibited by default |
++
++Pseudonymized voice recordings are **not necessarily anonymous**. Supervisor and applicable university review happen **before** any collection; whether formal ethics approval is required must be verified; no ethics approval may be claimed without evidence. Raw recordings never go to GitHub or any cloud LLM provider. Withdrawal procedure, deletion timelines and backup handling are pending. D-46 does **not** start recruitment or collection.
++
++## 10. Reproducibility (Q08.11)
++
++### 10.1 Manifest fields
++
++Experiment ID; Git commit SHA; pipeline/condition version; exact model identifier and version; model parameters; seed where supported; prompt version and content hash; benchmark version and hash; ground-truth version and hash; dataset hash; schema version; semantic catalog version; reference date 2026-06-30; hardware and operating system; dependency versions; UTC execution timestamp; evaluation script version; run status and failure metadata.
++
++### 10.2 Tooling (no paid platforms, no new mandatory infrastructure)
++
++Python CLI runner; YAML/JSON configuration; JSONL/CSV results; SciPy, NumPy, Pandas, scikit-learn, JiWER, Jupyter, Matplotlib; SHA-256 manifests; Git for **non-sensitive** versioned assets; Docker Compose with pinned dependencies. SciPy and Matplotlib are added to the D-43 evaluation tooling by D-46.
++
++### 10.3 Execution policy
++
++One frozen complete primary paired run; three stability runs per mandatory pipeline on the predefined subset (§11.3); matched robustness-snapshot evaluations; identical frozen recordings for ASR comparisons; 10,000 bootstrap resamples; every failed and successful run record retained.
++
++### 10.4 Artifact controls
++
++Hashes verified before execution; raw results never modified; prompts, configurations and scoring scripts versioned; held-out gold protected; no sensitive participant assets published; failures and environment changes documented; no cherry-picking; a reproduction guide provided. **The repository is public (D-36):** held-out cases, gold annotations, gold SQL and expected results must not be committed to it; only their hashes and versions are. Storage location and access control are pending (University Drive decided, setup pending).
++
++### 10.5 Reproducibility levels
++
++1. **Computational reproducibility:** re-running scoring and statistics on the retained raw outputs reproduces every reported number exactly.
++2. **Experimental repeatability:** re-running the pipelines under the frozen configuration gives consistent decisions and results (measured by the stability runs).
++3. **Exact output reproduction:** identical model text. **Not guaranteed** where the provider is nondeterministic or changes behavior (for example, a hosted free-tier model).
++
++## 11. Research freeze and reporting governance (Q08.12)
++
++### 11.1 Lifecycle
++
++1. Benchmark preparation → 2. independent annotation and verification → 3. development → 4. pilot and validation → 5. formal research freeze → 6. final experiments → 7. independent result verification → 8. statistical analysis and reporting.
++
++### 11.2 Mandatory freeze checklist
++
++Verified benchmark; verified gold annotations and SQL results; immutable Primary and Robustness snapshots; final selected core LLM; frozen model parameters; frozen prompts; frozen semantic catalog; approved SAP; approved scoring rubric and thresholds; applicable consent and ethics evidence; recorded implementation commit; validated experiment runner. Final evaluation does not begin before every applicable item is satisfied.
++
++### 11.3 LLM stability evaluation
++
++| Parameter | Planning target |
++|---|---:|
++| Selected semantic cases | 60 (36 Answer · 18 Clarify · 6 Abstain) |
++| Runs per pipeline | 3 |
++| Mandatory pipelines | P2, P4 |
++| Total planned executions | 360 |
++
++**Accounting (Team Leader clarification, 3 Dec 2026):** all 360 executions are **additional** to the primary run; the primary run is not reused as a stability repetition, so no run is counted twice. The subset is selected by predefined stratification across all three domains before any final outcome is seen. Consistency is judged on decisions, semantic correctness and SQL/result stability, not literal text. Repeated executions are not independent semantic samples.
++
++### 11.4 Access and change control
++
++Restricted held-out ground-truth access; no final-test tuning or model selection; original failed and interrupted attempts recorded; technical-failure reruns only under predefined rules, with every rerun and reason recorded; approved amendments for any change to frozen assets; a new governed research version for material post-test changes; earlier results preserved, never overwritten.
++
++### 11.5 Required research deliverables (all not started)
++
++| # | Deliverable | Basis in this document |
++|---|---|---|
++| RD-1 | Benchmark Specification | §2 |
++| RD-2 | Annotation Guidelines | §8 |
++| RD-3 | Experimental Protocol | §3, §11 |
++| RD-4 | Statistical Analysis Plan | §5 |
++| RD-5 | Research Ethics and Consent Package | §9 |
++| RD-6 | Experiment Manifests | §10.1 |
++| RD-7 | Evaluation Report | §4, §6 |
++| RD-8 | Error Analysis Report | §4.2, EVALUATION_PLAN.md Part B §5 |
++| RD-9 | Threats to Validity | §12 |
++| RD-10 | Research Reproduction Guide | §10 |
++
++## 12. Threats to validity (initial)
++
++| Type | Threat | Mitigation |
++|---|---|---|
++| Internal | P4 developers also author or annotate cases | Role rotation, double annotation, independent adjudication, no output access during ground-truth creation; disclose overlap |
++| Internal | P2 weakened by unequal prompt effort | Same logged Development/Validation budget; P2 kept a strong baseline |
++| Internal | Held-out leakage through paraphrase families or team access | Family-level splits; restricted access; hashes; no held-out data in the public repository |
++| Construct | SSER rubric subjective | Rubric frozen in advance; double scoring; no LLM-only judge |
++| Construct | Stratified distribution unlike real traffic | Stated explicitly; per-stratum reporting |
++| Conclusion | Under-powered primary test; clustering | Pilot power analysis; cluster-aware methods; report CIs and inconclusive results |
++| Conclusion | Multiple secondary comparisons | Holm correction; exploratory labelling |
++| External | Synthetic Nile Mart data only | Labelled synthetic; optional separate real-data check (DS-2) |
++| External | ≥ 10 speakers, internal reviewers | No population or subgroup claims; limitation disclosed |
++| Reliability | Nondeterministic or changing hosted models | Stability runs; manifests; no exact-reproduction guarantee |
++
++## 13. Research traceability matrix
++
++The evaluated research claims are the canonical hypotheses **H-A, H-S, H-H, H-M** (SPECIFICATION.md §3.2–§3.3) and objectives **O1–O6** (§3.1). The proposal's **RQ1–RQ5** ([proposal/RESEARCH_QUESTIONS.md](proposal/RESEARCH_QUESTIONS.md)) are systematic-literature-review questions that must be answerable without ClearQuery results; they are traced only through RQ4 (gaps, including evaluation) and RQ5 (proposed direction and its planned evaluation). No new hypothesis, objective or RQ is introduced.
++
++| Claim | Objectives | Q08 | Conditions | Benchmark subset | Metrics | Statistics | Requirements | SDD | Verification | Deliverables |
++|---|---|---|---|---|---|---|---|---|---|---|
++| **H-A** primary (text) | O2, O6 | Q08.1–Q08.7, Q08.9, Q08.11, Q08.12 | P2 vs P4 (E1, E2) | 225 Sales / 297 semantic held-out | SSER (primary), Coverage, Selective Risk, ATS, decision and ambiguity metrics, BIR, SQL EA | Exact/cluster-aware McNemar, paired bootstrap, Holm | FR-03, FR-04, FR-05, FR-12, FR-15, FR-23; NFR.7 | ARCH Part A research section; R8 | RV-01–RV-11, RV-16–RV-19 | RD-1–RD-4, RD-6–RD-10 |
++| H-A voice | O1, O2 | Q08.2, Q08.4–Q08.7, Q08.10 | P2 vs P4 voice (E4), text vs voice (E5) | 192 recordings / 96 intents | WER, CER, voice-vs-text degradation, decision change | Dependency-aware (speaker × intent) | FR-02, NFR.7 | ARCH research section (ASR frozen inputs) | RV-12, RV-13, RV-14 | RD-1, RD-4, RD-5, RD-7 |
++| H-A translation (diagnostic) | O2 | Q08.5, Q08.7 | P2, P4; optional P3 (E7) | Semantic held-out | Translation semantic and ambiguity preservation | Descriptive with CIs | §8.1 processing order | ARCH research section | RV-06 | RD-7, RD-8 |
++| H-A robustness | O6 | Q08.1, Q08.4, Q08.11 | P2 vs P4 (E6) | Matched cases on Robustness snapshot | SQL EA, SSER | Paired | Q10.18, Q20.9 | R8 | RV-03, RV-05 | RD-6, RD-7 |
++| **H-S** schema | O4, O5 | Q08.2, Q08.8, Q08.9 | S0 / S1 / S2 (E8) | 36 held-out briefs (108 outputs) | Rubric, coverage, PK/FK, cardinality, constraints, ambiguity F1, unsupported assumptions | Paired brief-level, ICC | FR-07–FR-10, FR-24 | ARCH research section | RV-15, RV-18 | RD-1–RD-4, RD-7 |
++| **H-H** hub/security (engineering) | O3, O5 | Q08.3, Q08.4 | P2 vs P4 security (E3) + D-45 suite | 25 security cases; Inventory/HR semantic sets | Security Violation Rate; D-45 zero-tolerance criteria | Counts (zero-tolerance) | FR-01, FR-11, FR-20, FR-22; Q11, Q20; NFR.7 | ARCH D-45 section; R1–R8 | RV-18 + SV-01–SV-21 | RD-7 |
++| Stability | O6 | Q08.11, Q08.12 | P2, P4 (E9) | 60-case subset | Decision/result consistency | Descriptive | NFR.7 | ARCH research section | RV-17 | RD-6, RD-7 |
++| **H-M** market | — | Q08.10 (consent controls only) | — | — | — | — | — | — | — | — |
++
++**Gap (reported, not filled):** H-M (market need) is not evaluable under the Q08 methodology; it still requires interviews or usability studies (SPECIFICATION.md §15.5), none of which D-46 defines. O3 (three working workspaces) is evaluated through secondary semantic sets and functional acceptance, not a confirmatory test.
++
++## 14. Planned verification matrix
++
++All rows are **planned, not executed**.
++
++| ID | Scenario | Pass condition (planned) | Q08 |
++|---|---|---|---|
++| RV-01 | Semantic intent family leakage | No family ID appears in more than one split; automated check on the split manifest | Q08.1, Q08.2 |
++| RV-02 | Held-out access restriction | Held-out gold readable only by authorized roles; absent from the public repository; access logged | Q08.11, Q08.12 |
++| RV-03 | Gold SQL correctness | Every gold SQL executes and matches the verified expected result on both snapshots; second-person review recorded | Q08.1, Q08.9 |
++| RV-04 | Dataset integrity | Benchmark, ground-truth and dataset hashes match the frozen manifest before each run | Q08.11 |
++| RV-05 | Snapshot immutability | Snapshot hashes identical before and after each experiment; no write identity reaches research instances (D-45 Q20.9) | Q08.11 |
++| RV-06 | Matched conditions | Manifests for paired runs show identical inputs, model, version, parameters, catalog, date and snapshot | Q08.4 |
++| RV-07 | Unauthorized provider switching | Any provider/model change inside a matched experiment invalidates the run and is recorded | Q08.4 |
++| RV-08 | Missing predictions and execution failures | Every case has an outcome record; failures stay in denominators and are reported separately | Q08.5 |
++| RV-09 | Denominator correctness | Scoring script unit tests on synthetic fixtures for every metric, including 0/0 handling | Q08.5 |
++| RV-10 | Statistical pairing | Pairs joined by case ID; unmatched cases flagged; no repeated unit counted as independent | Q08.6 |
++| RV-11 | Reproducible scoring | Re-running scoring on retained raw outputs reproduces every reported number exactly | Q08.11 |
++| RV-12 | Repeated-recording dependencies | Voice analysis groups by intent and speaker; no recording counted as an independent semantic case | Q08.6 |
++| RV-13 | Participant consent | Every held-out recording maps to a valid consent record; withdrawn speakers' audio deleted per policy | Q08.10 |
++| RV-14 | Audio retention and deletion | Operational audio deleted on schedule; research audio only in the restricted store; none in Git or sent to cloud LLMs | Q08.10 |
++| RV-15 | Blinded evaluation | Reviewers see condition-blind outputs; unblinding events recorded | Q08.8, Q08.9 |
++| RV-16 | Research artifact integrity | Raw results stored with hashes; any modification detectable | Q08.11 |
++| RV-17 | Preservation of failed runs | Failed, interrupted and rerun attempts all present in the run log with reasons | Q08.11, Q08.12 |
++| RV-18 | Unauthorized administrative actions | No research execution uses Live Database Management or reaches the live DB; no model DDL executed | Q08.4, Q08.8 |
++| RV-19 | Research freeze enforcement | Runner refuses a final run unless the freeze checklist manifest is complete and hashes match | Q08.12 |
++
++## 15. Pending specifications (not decided by D-46)
++
++Exact final LLM and version; hardware configuration; final power estimates; actual benchmark assets and annotations; final intent-family allocations; Inventory/HR Development/Validation decision distributions; security development case count; selection rule for the 96 voice cases; development voice speakers and recordings; elicitation script for held-out recordings; detailed SSER and schema scoring rubrics and handling of valid alternative outputs; S2 clarification-answer protocol for pre-review scoring; exact dependency-aware statistical methods and Holm families; zero-denominator rule; final pilot-validated thresholds; voice participant recruitment and consent evidence; university ethics determination; withdrawal and deletion procedures; detailed rerun rules; research result storage and access-control implementation; final experiment schedule.
