@@ -19,7 +19,7 @@
 | Security suite | (part of **H-H**) no cross-department exposure; DENY before any LLM call | Mandatory verification, **excluded** from semantic metrics | SPEC §15.4; DATA §7.4 |
 | Inventory and HR acceptance | (part of **H-H**) the same engine works in three distinct workspaces | Mandatory functional acceptance | SPEC §14.3, §15.4 |
 | AI Schema Design: S0 / S1 / S2 | **H-S**: SRR + clarifications + validation + Admin review give more requirement-faithful proposals than direct prompting | **Secondary** | SPEC §3.3, §15.3; DATA §8 |
-| Hub integration and approval integrity | **H-H** (engineering) | Mandatory verification | SPEC §15.4; ARCHITECTURE Part B (R1–R5) |
+| Hub integration and approval integrity | **H-H** (engineering) | Mandatory verification | SPEC §15.4; ARCHITECTURE Part B (R1–R8); [SECURITY_AND_NFR_VERIFICATION.md](SECURITY_AND_NFR_VERIFICATION.md) |
 | Market need | **H-M** (unverified) | Validation only; no results claimed | SPEC §3.3, §15.5, §16 |
 
 ### A.2 Planned evaluation data (targets, nothing collected)
@@ -67,6 +67,14 @@ For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact 
 3. Human English equivalents, gold SQL and gold results **never** enter a prompt.
 4. No model is trained or fine-tuned.
 5. Independently verify gold SQL and results on both evaluation snapshots. Admin operations and Live Database Management cannot reach either snapshot. Snapshot identifiers never reuse S0/S1/S2, which remain Schema Design evaluation-condition names.
+
+### A.6 Research boundaries from D-45 (summary; normative text in SPEC §13.2)
+
+- **Environment isolation (Q20.9):** the Live environment and the Primary/Robustness research snapshots use separate PostgreSQL instances, networks, credentials and Docker Compose profiles; evaluation access is read-only; integrity is verified before and after each experiment; the administrative worker cannot reach research databases.
+- **No provider switching (Q11.11, NFR.3):** live provider fallback never applies inside a matched research comparison.
+- **Research metrics (NFR.7):** WER/CER, translation semantic and ambiguity preservation, BIR field-level precision/recall/F1, decision-policy macro-F1 and confusion matrix, ambiguity-detection precision/recall/F1, SQL execution accuracy, final answer correctness, clarification resolution success, appropriate abstention, schema structural correctness and requirement coverage, and end-to-end task success. They supplement A.4; the H-A primary comparison and its metrics are unchanged.
+- **Integrity rules (NFR.7):** report failures and limitations; never remove failed cases; never tune on held-out test outcomes; keep research hypotheses separate from software acceptance criteria; never change criteria after seeing final results. Release gate 4 is the frozen research evaluation.
+- **Still open (Q08):** numerical research thresholds, benchmark sample sizes, ethics, protocols and statistics. D-45 sets none of them. Research voice recordings follow a separate consent and retention policy (Q11.12).
 
 ---
 
