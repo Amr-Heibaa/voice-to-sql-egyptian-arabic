@@ -20,7 +20,7 @@ Welcome. This page is the onboarding path for the five team members and for any 
 | System Overview v6 diagram | Approved by the team and the academic supervisor; frozen |
 | University registration form | Submitted 25 Oct 2026 and accepted (Project Team Leader) |
 | Proposal Discussion | **Passed** (Project Team Leader, 1 Dec 2026) |
-| Expanded-scope academic approval | **Teaching Assistant and supervising-professor approval confirmed by the Project Team Leader (D-47)**; separate committee/formal documentary evidence remains unestablished (Q12 residual) |
+| Expanded-scope academic approval | **Teaching Assistant and supervising-professor approval confirmed by the Project Team Leader (D-47)**; separate committee/formal documentary evidence remains unestablished (Q12 residual); the D-40–D-47 additions are not individually committee-approved |
 | Proposal Document, Presentation, 10% PoC | **Submitted** (Proposal phase completed) |
 | Full application, full-system datasets/recordings and evaluation results | **Completion not independently verified**; keep distinct from the submitted 10% PoC |
 | Current phase | **SRS & SDD, in progress** |

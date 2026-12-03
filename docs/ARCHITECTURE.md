@@ -1,9 +1,9 @@
 # V3.1 Architecture and Governance Contract — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository note (updated 3 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31 and D-40–D-46 are documented in the earlier change records. **D-47** adds the approved policy architecture for backup/restore, versioned analytical views, conditional e-mail, evaluation privacy and held-out-gold separation. All preserve D-41 security boundaries.
+> **Repository note (updated 3 Dec 2026).** This file joins two current architecture documents from the final registration package. D-31, D-40 and D-41 are documented in the earlier change records. **D-42** freezes the text-only Schema Design MVP boundary and the proposal-only Designer as an internal team decision. **D-43** approves the technical architecture baseline. **D-44** fixes Q10.1–Q10.18 data and business rules. **D-45** and **D-46** are documented in their change records. **D-47** adds the approved policy architecture for backup/restore, versioned analytical views, conditional e-mail, evaluation privacy and held-out-gold separation. All preserve D-41 security boundaries.
 >
 > - **Part A — System architecture and demonstration contract:** source `03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md`, original SHA-256 `78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a`; derivative SHA-256 `8ff1cecf1f5a0b63d1b700c4c330bff95c33ebd248220475f6aaefd7c1845d50` (after D-46: `a4900084ad71d5dafdae0257d6421b6a8408c9bfdfb38da4c41dab5ad909d0d5`; after D-45: `d6eb4b985768567bd4864c8226941812d86748797d084d103fea5d9cb0c6d9f0`).
-> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `2a48b6c1d26dfd2d305a1ff3dc1227c4b2cde09ea7e3b66543b83343103acd75` (after D-45: `57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430`; after D-43: `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722`).
+> - **Part B — Read-only SQL, schema approval and department governance contract:** source `03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md`, original SHA-256 `ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba`; derivative SHA-256 `390658ff433a62595f03fcbfa637af9d3459eb99c5fd04ef47649a737fbc3dae` (after D-45: `57e64b8987413cafda255a08f26603b711c9ed8e7845636fc6a905dbf3ece430`; after D-43: `c1e6b4515e8e62b27c95b07aa75e93711d6e7b96582f3a8611b1463a15347722`).
 >
 > **D-45** (3 Dec 2026) adds the approved security, Live Database Management and operations architecture (Part A) and rules R6–R8 with tests 16–27 (Part B). It preserves every D-41–D-44 boundary and is not implementation evidence.
 >
@@ -137,7 +137,7 @@ The professor favors a brief, visual **high-level overview**, not the detailed f
 
 ## Part B — Read-only SQL, schema approval and department governance contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="2a48b6c1d26dfd2d305a1ff3dc1227c4b2cde09ea7e3b66543b83343103acd75" amendment="D-31,D-40,D-41,D-43,D-45,D-47" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/READ_ONLY_AND_ADMIN_GOVERNANCE_CONTRACT.md" source_sha256="ce1384180d0a180ed15a03266356ad7c1bb80774ef5cf385ac2841ff7d15a0ba" derivative_sha256="390658ff433a62595f03fcbfa637af9d3459eb99c5fd04ef47649a737fbc3dae" amendment="D-31,D-40,D-41,D-43,D-45,D-47" -->
 # Read-Only SQL, Schema Approval, and Department Governance Contract
 
 **Purpose:** This document prevents the most dangerous misunderstanding in the combined project: *a system that proposes database schemas is not allowed to execute unrestricted SQL through its Analytics endpoint*.
@@ -216,7 +216,7 @@ Every answer and proposed schema should refer to `company_id`, `workspace_id`, `
 
 ## Rule R6: security audit is minimized, separate and tamper-evident (D-45)
 
-Security audit events follow Q11.2: structured, classified and minimized before persistence, separate from operational monitoring, conversation history and research records. Writers are append-only; integrity uses an HMAC chain with protected, versioned keys and external checkpoints. Under D-47.1, backup and event lifecycles are independent: an expired event may remain inaccessible inside a retained encrypted backup, but isolated restore processing removes or excludes it by original timestamp before operational availability and reconciles the chain without concealing gaps. The Admin reads audit records through `audit.read` only, and that access is itself audited. Mandatory administrative audit that cannot be persisted blocks the mutation (fail closed). The store is tamper-evident, not tamper-proof.
+Security audit events follow Q11.2: structured, classified and minimized before persistence, separate from operational monitoring, conversation history and research records. Writers are append-only; integrity uses an HMAC chain with protected, versioned keys and external checkpoints; retention follows Q11.3. Under D-47.1, backup and event lifecycles are independent: an expired event may remain inaccessible inside a retained encrypted backup, but isolated restore processing removes or excludes it by original timestamp before operational availability and reconciles the chain without concealing gaps. The Admin reads audit records through `audit.read` only, and that access is itself audited. Mandatory administrative audit that cannot be persisted blocks the mutation (fail closed). The store is tamper-evident, not tamper-proof.
 
 ## Rule R7: administrative mutations are bound, isolated and transactional (D-45)
 

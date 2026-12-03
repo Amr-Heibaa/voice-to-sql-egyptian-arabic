@@ -1,6 +1,6 @@
 # Security, NFR and D-47 Policy Verification Plan — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository-authored planning document (D-45, refined by D-47, 3 Dec 2026).** It holds the threat register, security/NFR verification, release gates, D-45 traceability and D-47 policy verification. Normative requirements: [SPECIFICATION.md §13.2–§13.3 and §15.7](SPECIFICATION.md); architecture: [ARCHITECTURE.md](ARCHITECTURE.md) R1–R8 and tests 1–33. If they disagree, the canonical documents win and the conflict must be reported.
+> **Repository-authored planning document (D-45, refined by D-47, 3 Dec 2026).** It holds the initial threat register, the security verification matrix, the NFR verification plan, release gates, D-45 traceability and D-47 policy verification. The normative requirements are [SPECIFICATION.md §13.2](SPECIFICATION.md) (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR.7), §13.3 (D-47.1–D-47.4) and §15.7 (D-47.5–D-47.9); the architecture rules are [ARCHITECTURE.md](ARCHITECTURE.md) Part B, R1–R8 and tests 1–33. If this file and those documents ever disagree, they win and the conflict must be reported (AGENTS.md §1).
 >
 > **Status:** every test, scenario and gate below is **PLANNED — NOT EXECUTED**. Nothing here is evidence of implementation, deployment, a passed test, a measured value or security certification. No Jira issue is referenced, because no verified Jira mapping for D-45 work exists.
 
@@ -63,7 +63,7 @@ Status of every row: **PLANNED — NOT EXECUTED.** "Method" names the planned te
 
 | ID | Requirement | Planned verification | Status |
 |---|---|---|---|
-| NV-01 | NFR.1 performance | D-47.2 target-load benchmark at 10 active users; queue wait included; representative mix, timing boundaries, duration/sample count and failure/percentile method predefined; cold/warm and provider results separate; 1/5/20/overload reported separately | Planned; exact workload and boundaries pending SDD |
+| NV-01 | NFR.1 performance | Pilot benchmark with defined measurement boundaries (incl. recording-duration treatment), cold/warm starts, Gemini and Qwen separately, recorded hardware and model configuration; D-47.2 target-load acceptance at 10 active users with queue wait included, representative mix, duration/sample count and failure/percentile method predefined, and 1/5/20/overload reported separately | Planned; exact workload and boundaries pending SDD |
 | NV-02 | NFR.2 scalability | Baseline/normal/target/stress loads at 1, 5, 10 and 20 users plus overload; queue wait included end to end | Planned |
 | NV-03 | NFR.3 reliability | Defined operational test window for availability; restore drills for RPO/RTO; ASR-failure and LLM-failure degradation tests | Planned; test window pending SDD |
 | NV-04 | NFR.4 usability and accessibility | Pilot usability study of User, Designer and Admin workflows (task completion, SUS, comprehension); WCAG 2.2 AA review incl. keyboard, screen reader, contrast, zoom | Planned; protocol pending; no certification claimed |

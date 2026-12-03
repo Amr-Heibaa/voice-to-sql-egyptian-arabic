@@ -8,7 +8,7 @@
 | Abstract | **Student-confirmed final** |
 | Six registration form fields | **Finalized** |
 | University registration form | **SUBMITTED** (25 Oct 2026) **and ACCEPTED** (Project Team Leader) |
-| Expanded-scope academic approval / Q12 | **TA and supervising-professor approval confirmed by the Project Team Leader (D-47).** Separate committee resolution or formal documentary evidence is not established; no approval date or primary artifact was supplied |
+| Expanded-scope academic approval / Q12 | **TA and supervising-professor approval confirmed by the Project Team Leader (D-47).** Separate committee resolution or formal documentary evidence is not established; no approval date or primary artifact was supplied. Registration acceptance and the passed Proposal Discussion are tracked separately; the D-40–D-47 additions are not individually committee-approved |
 | Implementation | **10% PoC submitted; completed full system not independently verified.** D-43 selects the full-system stack and does not establish the historical PoC stack |
 | Full-system datasets and recordings | Completed artifacts have **not been independently verified**; planned targets remain in the canonical documents |
 | Evaluation | Completed project evaluation results have **not been independently verified** |
@@ -121,7 +121,7 @@ Egyptian-Arabic voice or text
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, demonstration contract and read-only/Admin governance contract |
 | [docs/DATASET_STRATEGY.md](docs/DATASET_STRATEGY.md) | Team-approved dataset strategy (DS-1–DS-8, DS-11) |
 | [docs/EVALUATION_PLAN.md](docs/EVALUATION_PLAN.md) | Evaluation plan: tracks, metrics, fairness and leakage controls |
-| [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) | D-46 research evaluation protocol refined by D-47: benchmark, experiments, SSER, transcript privacy, held-out protection, ethics, reproducibility and planned verification (nothing collected or run) |
+| [docs/RESEARCH_EVALUATION_PROTOCOL.md](docs/RESEARCH_EVALUATION_PROTOCOL.md) | D-46 research evaluation protocol refined by D-47: benchmark, experiments, metrics, statistics, targets, SSER classification, transcript privacy, held-out protection, ethics, reproducibility, traceability and planned verification (nothing collected or run) |
 | [docs/CHANGE_RECORD_D-47.md](docs/CHANGE_RECORD_D-47.md) | D-47 detailed policy resolution and academic-scope approval provenance |
 | [docs/REGISTRATION_FORM_FIELDS.md](docs/REGISTRATION_FORM_FIELDS.md) | Final text of the six registration-form fields (form submitted on 25 Oct 2026; text unchanged) |
 | [assets/System-Overview-3840x2160-v6.png](assets/System-Overview-3840x2160-v6.png) | Approved high-level system overview (3840 × 2160) |
