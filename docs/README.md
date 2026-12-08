@@ -42,6 +42,7 @@ There is exactly **one canonical document per topic**. Each embeds approved text
 | [proposal/README.md](proposal/README.md) | Deliverable 1, Proposal Document: requirements, RQs, document workflow, SLR protocol draft, templates (the D-37 `SPRINT_0_PLAN.md` inside is superseded history) | Planning (D-37, D-38, D-39) |
 | [presentation/README.md](presentation/README.md) | Deliverable 2, Presentation: 15 prescribed slides, owners, review checklist | Planning (D-38) |
 | [poc/POC_KICKOFF.md](poc/POC_KICKOFF.md), [poc/INTERFACE_CONTRACT_DRAFT.md](poc/INTERFACE_CONTRACT_DRAFT.md) | Deliverable 3, Proof of Concept: proposed scope, scenarios, owners, draft interface contract. **The 10% PoC was submitted for the Proposal Discussion (Project Team Leader, 1 Dec 2026); its code is not in this repository. The full system is not implemented, and the draft interface contract was not formally approved** | Planning (D-38) |
+| [diagrams/README.md](diagrams/README.md), [diagrams/SEQUENCE_DIAGRAM_GUIDE.md](diagrams/SEQUENCE_DIAGRAM_GUIDE.md) | SRS & SDD working diagrams: the system use case diagram (draw.io source and PNG) and starting notes for the sequence diagrams | Working artifacts (team review pending) |
 
 **If two documents ever disagree,** SPECIFICATION.md wins for scope and design, [PROJECT_STATUS.md](../PROJECT_STATUS.md) wins for current status, and the conflict must be reported (AGENTS.md §1).
 
