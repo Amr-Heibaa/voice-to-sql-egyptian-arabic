@@ -16,7 +16,7 @@ Welcome. This page is the onboarding path for the five team members and for any 
 | Item | State |
 |---|---|
 | Official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* | TA approved (D-33) |
-| V3.1 scope and specification | Team-approved planning baseline through D-47; technology, data/business-rule, security, non-functional, research-evaluation and detailed policy decisions are approved but not implemented, generated, collected, run or measured |
+| V3.1 scope and specification | Team-approved planning baseline through D-48; technology, data/business-rule, security, non-functional, research-evaluation, detailed policy and architecture-design decisions are approved but not implemented, generated, collected, run or measured |
 | System Overview v6 diagram | Approved by the team and the academic supervisor; frozen |
 | University registration form | Submitted 25 Oct 2026 and accepted (Project Team Leader) |
 | Proposal Discussion | **Passed** (Project Team Leader, 1 Dec 2026) |

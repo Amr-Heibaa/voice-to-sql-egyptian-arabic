@@ -1,6 +1,6 @@
-# Security, NFR and D-47 Policy Verification Plan — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
+# Security, NFR, D-47 Policy and D-48 Architecture Verification Plan — ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic
 
-> **Repository-authored planning document (D-45, refined by D-47, 3 Dec 2026).** It holds the initial threat register, the security verification matrix, the NFR verification plan, release gates, D-45 traceability and D-47 policy verification. The normative requirements are [SPECIFICATION.md §13.2](SPECIFICATION.md) (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR.7), §13.3 (D-47.1–D-47.4) and §15.7 (D-47.5–D-47.9); the architecture rules are [ARCHITECTURE.md](ARCHITECTURE.md) Part B, R1–R8 and tests 1–33. If this file and those documents ever disagree, they win and the conflict must be reported (AGENTS.md §1).
+> **Repository-authored planning document (D-45, refined by D-47 and D-48, 3–8 Dec 2026).** It holds the initial threat register, the security verification matrix, the NFR verification plan, release gates, D-45 traceability, D-47 policy verification and D-48 architecture verification (§7). The normative requirements are [SPECIFICATION.md §13.2](SPECIFICATION.md) (Q11.1–Q11.12, Q20.1–Q20.10, NFR.1–NFR.7), §13.3 (D-47.1–D-47.4), §15.7 (D-47.5–D-47.9) and §17.3 (D-48: AD-01–AD-16, P-01–P-10); the architecture rules are [ARCHITECTURE.md](ARCHITECTURE.md) Part B, R1–R8 and tests 1–33. If this file and those documents ever disagree, they win and the conflict must be reported (AGENTS.md §1).
 >
 > **Status:** every test, scenario and gate below is **PLANNED — NOT EXECUTED**. Nothing here is evidence of implementation, deployment, a passed test, a measured value or security certification. No Jira issue is referenced, because no verified Jira mapping for D-45 work exists.
 
@@ -161,3 +161,45 @@ Every row is **PLANNED — NOT EXECUTED**.
 | D-47.8 | D47-V13–V14 | Planned |
 | D-47.9 | D47-V15–V17 | Planned |
 | Conditional matters | D47-V18 | Planned |
+
+## 7. D-48 architecture verification and traceability
+
+Normative decisions: [SPECIFICATION.md §17.3](SPECIFICATION.md) (AD-01–AD-16). Every item is **PLANNED — NOT EXECUTED**; exact procedures follow the P-01–P-10 contracts.
+
+| ID | Planned verification | Decision | Related requirements |
+|---|---|---|---|
+| D48-V01 | With Gemini and every other external service disabled and no Internet egress, Ask Data (voice and text), refinement, Schema Design and Live Database Management complete on the local stack; no automatic paid fallback is configured; raw audio never leaves the host | AD-01, global constraint | Q09.8, Q11.10, NFR.3, D-47.8 |
+| D48-V02 | OpenAPI documents every `/api/v1/` endpoint with the unified error format; Answer, Clarify and Abstain return as normal responses | AD-02 | Q09.13, NFR.5 |
+| D48-V03 | From outside the host only the Nginx entry point is reachable; PostgreSQL, MongoDB, Ollama, ASR, worker and relay ports are not; TLS below 1.2 is refused | AD-03 | Q11.9, Q20.8 |
+| D48-V04 | The administrative worker rejects unauthenticated, replayed, unbound, expired or arbitrary-SQL requests; a duplicate request returns the existing status; no mutation is retried; analytics execution cannot reach the `db_manager` credential | AD-04 | Q20.5–Q20.8, NFR.7 |
+| D48-V05 | Fault injection: an outbox write failure rolls the mutation back; during a MongoDB outage committed events survive, delivery retries idempotently and new mutations are blocked; a rejected operation is audited through the independent path | AD-05 | Q11.3, Q20.6, NFR.7 |
+| D48-V06 | The reconciliation job detects version/hash mismatches and orphans idempotently and never deletes artifacts of in-progress or successful operations | AD-06 | Q17, Q20.6 |
+| D48-V07 | A coordinated backup yields a common cross-store recovery point; an isolated restore drill measures RPO ≤ 24 h and RTO ≤ 4 h and applies D-47.1 retention-aware restore; maintenance-window accounting against NFR.3 and actual read availability during write quiescence are measured, and operations needing unavailable mandatory persistence fail closed or enter the defined maintenance state | AD-07 | Q20.7, NFR.3, D-47.1 |
+| D48-V08 | DDL proposals with more than one primary structural target, hidden cascades, protected objects or unbounded effects are rejected without automatic splitting; Q20.2 limits and Q20.3 confirmations hold | AD-08 | Q20.2–Q20.4 |
+| D48-V09 | A proposed view version is denied by default; activation of a validated mapping is atomic; a breaking change is rejected or explicitly suspends affected metrics; no grant exists without the operator step | AD-09 | Q20.4, D-47.3 |
+| D48-V10 | In the defined disclosure test suite, no product unit cost is recovered through direct or derived disclosure on any authorized Ask Data query path, including for Designer and Admin users without an explicitly authorized unit-cost policy: Gross Profit, margin, quantity, single-product groups, repeated queries, differencing, cross-view, cross-version and historical-release inference; unsafe outputs are suppressed or denied, never zero. A passing finite suite does not prove the universal absence of disclosure risk | AD-11 | Q10.4, Q10.8, Q11.8 |
+| D48-V11 | Metrics, logs and traces contain no sensitive data; operational, audit and research stores are separate; Live and research networks, instances and credentials are isolated | AD-10 | NFR.6, Q20.9, D-47.9 |
+| D48-V12 | Mailpit performs no external delivery; Brevo is disabled by default; Admin-assisted and offline recovery never bypass MFA and revoke sessions | AD-12 | Q11.7, D-47.4 |
+| D48-V13 | No secret appears in Git, container images or frontend code; volumes and recovery artifacts are encrypted with separately held versioned keys; key rotation and offline checkpoint verification succeed | AD-13 | Q11.9, Q11.12 |
+| D48-V14 | The hardware benchmark report records hardware, model configuration, storage and all D-47.2 load levels, plus ASR, LLM, SQL, API, resource-use and backup/restore measurements, before the hardware profile is frozen | AD-14 | NFR.1–NFR.3, D-47.2 |
+| D48-V15 | Dependency and configuration review finds no mandatory paid dependency; v6 hash unchanged; the Draw.io source and PNG exist only after the design-input gate; every amendment has a change record and an independent human PR approval | Global constraint, AD-15, AD-16 | NFR.5, Q15 |
+
+### D-48 decision-to-verification summary
+
+| Decision | Verification | Status |
+|---|---|---|
+| AD-01 and global constraint | D48-V01, D48-V15 | Planned |
+| AD-02 | D48-V02 | Planned |
+| AD-03 | D48-V03 | Planned |
+| AD-04 | D48-V04 | Planned |
+| AD-05 | D48-V05 | Planned |
+| AD-06 | D48-V06 | Planned |
+| AD-07 | D48-V07 | Planned |
+| AD-08 | D48-V08 | Planned |
+| AD-09 | D48-V09 | Planned |
+| AD-10 | D48-V11 | Planned |
+| AD-11 | D48-V10 | Planned |
+| AD-12 | D48-V12 | Planned |
+| AD-13 | D48-V13 | Planned |
+| AD-14 | D48-V14 | Planned |
+| AD-15, AD-16 | D48-V15 | Planned |
