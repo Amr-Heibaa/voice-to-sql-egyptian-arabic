@@ -1,0 +1,56 @@
+{
+ "totals": {
+  "crossing": 2,
+  "overlap": 0,
+  "tooClose": 0,
+  "borderHug": 3,
+  "throughNode": 0,
+  "nodeHug": 1,
+  "arrowsClose": 0,
+  "cornerPort": 0,
+  "labelNearEdge": 0,
+  "labelNearTitle": 1,
+  "manyBends": 1,
+  "detour": 0
+ },
+ "pages": {
+  "p01": {
+   "crossing": [
+    "A11×A14"
+   ],
+   "borderHug": [
+    "A10@tb03 10u×60"
+   ]
+  },
+  "p02": {},
+  "p03": {
+   "nodeHug": [
+    "L5@s_ans"
+   ],
+   "labelNearTitle": [
+    "E26~tb04"
+   ]
+  },
+  "p04": {},
+  "p05": {
+   "crossing": [
+    "E44×E42"
+   ],
+   "borderHug": [
+    "E42@tb07 10u×40"
+   ],
+   "manyBends": [
+    "E42:6"
+   ]
+  },
+  "p06": {},
+  "p07": {},
+  "p08": {
+   "borderHug": [
+    "E08@net_app 10u×90"
+   ]
+  },
+  "p09": {},
+  "p10": {}
+ }
+}

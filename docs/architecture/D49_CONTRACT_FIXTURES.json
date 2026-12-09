@@ -1,0 +1,726 @@
+{
+ "description": "D-49 voice contract fixtures. Each instance is validated against OpenAPI components.schemas[schema] (JSON Schema Draft 2020-12 via OpenAPI 3.1). AudioUpload instances are the multipart text fields with the audio part shown as a string. Design fixtures only; no implementation is exercised.",
+ "fixtures": [
+  {
+   "schema": "AudioUpload",
+   "name": "ask_data, assigned workspace",
+   "valid": true,
+   "instance": {
+    "purpose": "ask_data",
+    "workspace_id": "sales",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "ask_data bound to an existing request (clarify/refine)",
+   "valid": true,
+   "instance": {
+    "purpose": "ask_data",
+    "workspace_id": "sales",
+    "target_id": "req_1",
+    "target_version": 3,
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "schema_design new brief, workspace",
+   "valid": true,
+   "instance": {
+    "purpose": "schema_design",
+    "workspace_id": "hr",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "schema_design new brief, proposed sandbox domain",
+   "valid": true,
+   "instance": {
+    "purpose": "schema_design",
+    "proposed_sandbox_domain": "procurement",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "schema_design bound to an existing proposal",
+   "valid": true,
+   "instance": {
+    "purpose": "schema_design",
+    "target_id": "prop_1",
+    "target_version": 2,
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "live_change new request with expected_schema_version",
+   "valid": true,
+   "instance": {
+    "purpose": "live_change",
+    "expected_schema_version": "sv_12",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "live_change bound to an existing operation",
+   "valid": true,
+   "instance": {
+    "purpose": "live_change",
+    "target_id": "op_1",
+    "target_version": 1,
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "missing purpose",
+   "valid": false,
+   "instance": {
+    "workspace_id": "sales",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "unknown purpose",
+   "valid": false,
+   "instance": {
+    "purpose": "chat",
+    "workspace_id": "sales",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "ask_data without workspace_id",
+   "valid": false,
+   "instance": {
+    "purpose": "ask_data",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "ask_data with expected_schema_version",
+   "valid": false,
+   "instance": {
+    "purpose": "ask_data",
+    "workspace_id": "sales",
+    "expected_schema_version": "sv_1",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "ask_data with proposed_sandbox_domain",
+   "valid": false,
+   "instance": {
+    "purpose": "ask_data",
+    "workspace_id": "sales",
+    "proposed_sandbox_domain": "x",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "schema_design new brief with neither workspace nor sandbox",
+   "valid": false,
+   "instance": {
+    "purpose": "schema_design",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "schema_design new brief with both workspace and sandbox",
+   "valid": false,
+   "instance": {
+    "purpose": "schema_design",
+    "workspace_id": "hr",
+    "proposed_sandbox_domain": "x",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "schema_design with target and workspace_id",
+   "valid": false,
+   "instance": {
+    "purpose": "schema_design",
+    "workspace_id": "hr",
+    "target_id": "prop_1",
+    "target_version": 2,
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "schema_design with expected_schema_version",
+   "valid": false,
+   "instance": {
+    "purpose": "schema_design",
+    "workspace_id": "hr",
+    "expected_schema_version": "sv_1",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "live_change new request without expected_schema_version",
+   "valid": false,
+   "instance": {
+    "purpose": "live_change",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "live_change with target and expected_schema_version",
+   "valid": false,
+   "instance": {
+    "purpose": "live_change",
+    "target_id": "op_1",
+    "target_version": 1,
+    "expected_schema_version": "sv_1",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "live_change with workspace_id",
+   "valid": false,
+   "instance": {
+    "purpose": "live_change",
+    "workspace_id": "sales",
+    "expected_schema_version": "sv_1",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "live_change with proposed_sandbox_domain",
+   "valid": false,
+   "instance": {
+    "purpose": "live_change",
+    "proposed_sandbox_domain": "x",
+    "expected_schema_version": "sv_1",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "target_id without target_version",
+   "valid": false,
+   "instance": {
+    "purpose": "ask_data",
+    "workspace_id": "sales",
+    "target_id": "req_1",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "target_version without target_id",
+   "valid": false,
+   "instance": {
+    "purpose": "ask_data",
+    "workspace_id": "sales",
+    "target_version": 1,
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "AudioUpload",
+   "name": "client-supplied actor_level",
+   "valid": false,
+   "instance": {
+    "purpose": "ask_data",
+    "workspace_id": "sales",
+    "actor_level": "admin",
+    "audio": "audio-bytes"
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "typed, workspace",
+   "valid": true,
+   "instance": {
+    "workspace_id": "hr",
+    "brief": "Add a leave table"
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "typed, sandbox",
+   "valid": true,
+   "instance": {
+    "proposed_sandbox_domain": "procurement",
+    "brief": "Suppliers and orders"
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "voice, workspace",
+   "valid": true,
+   "instance": {
+    "workspace_id": "hr",
+    "brief": "Add a leave table",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "voice, sandbox",
+   "valid": true,
+   "instance": {
+    "proposed_sandbox_domain": "procurement",
+    "brief": "Suppliers",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "confirmed=true without transcript_id or transcript_version",
+   "valid": false,
+   "instance": {
+    "workspace_id": "hr",
+    "brief": "x",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "transcript_id only",
+   "valid": false,
+   "instance": {
+    "workspace_id": "hr",
+    "brief": "x",
+    "transcript_id": "tr_1"
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "transcript_id + version without confirmed",
+   "valid": false,
+   "instance": {
+    "workspace_id": "hr",
+    "brief": "x",
+    "transcript_id": "tr_1",
+    "transcript_version": 2
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "confirmed=false",
+   "valid": false,
+   "instance": {
+    "workspace_id": "hr",
+    "brief": "x",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": false
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "workspace and sandbox together",
+   "valid": false,
+   "instance": {
+    "workspace_id": "hr",
+    "proposed_sandbox_domain": "x",
+    "brief": "x"
+   }
+  },
+  {
+   "schema": "SchemaBrief",
+   "name": "neither workspace nor sandbox",
+   "valid": false,
+   "instance": {
+    "brief": "x"
+   }
+  },
+  {
+   "schema": "SchemaRevision",
+   "name": "typed",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "instruction": "Rename column"
+   }
+  },
+  {
+   "schema": "SchemaRevision",
+   "name": "voice",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "instruction": "Rename column",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "SchemaRevision",
+   "name": "transcript_version without transcript_id",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "instruction": "x",
+    "transcript_version": 2
+   }
+  },
+  {
+   "schema": "SchemaRevision",
+   "name": "transcript_id + confirmed without version",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "instruction": "x",
+    "transcript_id": "tr_1",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "ChangeRequest",
+   "name": "typed",
+   "valid": true,
+   "instance": {
+    "instruction": "Add a column",
+    "expected_schema_version": "sv_12"
+   }
+  },
+  {
+   "schema": "ChangeRequest",
+   "name": "voice",
+   "valid": true,
+   "instance": {
+    "instruction": "Add a column",
+    "expected_schema_version": "sv_12",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "ChangeRequest",
+   "name": "transcript_version without transcript_id",
+   "valid": false,
+   "instance": {
+    "instruction": "x",
+    "expected_schema_version": "sv_12",
+    "transcript_version": 2
+   }
+  },
+  {
+   "schema": "ChangeRequest",
+   "name": "confirmed only",
+   "valid": false,
+   "instance": {
+    "instruction": "x",
+    "expected_schema_version": "sv_12",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "ChangeRequest",
+   "name": "transcript_id + confirmed without version",
+   "valid": false,
+   "instance": {
+    "instruction": "x",
+    "expected_schema_version": "sv_12",
+    "transcript_id": "tr_1",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "ChangeRequest",
+   "name": "voice without expected_schema_version",
+   "valid": false,
+   "instance": {
+    "instruction": "x",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "ChangeClarify",
+   "name": "typed",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "answer": "Yes, the date column"
+   }
+  },
+  {
+   "schema": "ChangeClarify",
+   "name": "voice",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "answer": "Yes",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "ChangeClarify",
+   "name": "transcript_id only",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "answer": "x",
+    "transcript_id": "tr_1"
+   }
+  },
+  {
+   "schema": "Clarify",
+   "name": "typed, candidate",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "candidate_id": "c1"
+   }
+  },
+  {
+   "schema": "Clarify",
+   "name": "typed, corrected question",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "corrected_question_ar": "كام عميل"
+   }
+  },
+  {
+   "schema": "Clarify",
+   "name": "voice, corrected question",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "corrected_question_ar": "كام عميل",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Clarify",
+   "name": "voice group with a candidate instead of a corrected question",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "candidate_id": "c1",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Clarify",
+   "name": "transcript group incomplete",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "corrected_question_ar": "x",
+    "transcript_id": "tr_1",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Ask",
+   "name": "text",
+   "valid": true,
+   "instance": {
+    "workspace_id": "sales",
+    "input_mode": "text",
+    "question_ar": "كام عميل"
+   }
+  },
+  {
+   "schema": "Ask",
+   "name": "voice",
+   "valid": true,
+   "instance": {
+    "workspace_id": "sales",
+    "input_mode": "voice",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed_question_ar": "كام عميل",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Ask",
+   "name": "voice without transcript_version",
+   "valid": false,
+   "instance": {
+    "workspace_id": "sales",
+    "input_mode": "voice",
+    "transcript_id": "tr_1",
+    "confirmed_question_ar": "x",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Ask",
+   "name": "text with transcript fields",
+   "valid": false,
+   "instance": {
+    "workspace_id": "sales",
+    "input_mode": "text",
+    "question_ar": "x",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "text",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "text",
+    "question_ar": "by region"
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "text with presentation change",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "text",
+    "question_ar": "chart",
+    "presentation_change": {
+     "chart_kind": "bar"
+    }
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "voice, complete group",
+   "valid": true,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "voice",
+    "question_ar": "by region",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "input_mode=text with voice transcript fields",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "text",
+    "question_ar": "x",
+    "transcript_id": "tr_1",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "input_mode=text with confirmed only",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "text",
+    "question_ar": "x",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "input_mode=voice without transcript fields",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "voice",
+    "question_ar": "x"
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "input_mode=voice with incomplete group",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "voice",
+    "question_ar": "x",
+    "transcript_id": "tr_1",
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Refine",
+   "name": "transcript_version without transcript_id",
+   "valid": false,
+   "instance": {
+    "expected_version": 2,
+    "input_mode": "voice",
+    "question_ar": "x",
+    "transcript_version": 2,
+    "confirmed": true
+   }
+  },
+  {
+   "schema": "Transcript",
+   "name": "DRAFT bound to a new schema brief with a sandbox domain",
+   "valid": true,
+   "instance": {
+    "transcript_id": "tr_1",
+    "purpose": "schema_design",
+    "proposed_sandbox_domain": "procurement",
+    "text_ar": "x",
+    "version": 1,
+    "state": "DRAFT",
+    "expires_at": "2026-12-09T10:00:00Z",
+    "correlation_id": "c1"
+   }
+  },
+  {
+   "schema": "Transcript",
+   "name": "DRAFT bound to a new live change schema version",
+   "valid": true,
+   "instance": {
+    "transcript_id": "tr_2",
+    "purpose": "live_change",
+    "expected_schema_version": "sv_12",
+    "text_ar": "x",
+    "version": 1,
+    "state": "DRAFT",
+    "expires_at": "2026-12-09T10:00:00Z",
+    "correlation_id": "c2"
+   }
+  },
+  {
+   "schema": "Transcript",
+   "name": "unknown state",
+   "valid": false,
+   "instance": {
+    "transcript_id": "tr_1",
+    "purpose": "ask_data",
+    "text_ar": "x",
+    "version": 1,
+    "state": "USED",
+    "expires_at": "2026-12-09T10:00:00Z",
+    "correlation_id": "c1"
+   }
+  }
+ ]
+}

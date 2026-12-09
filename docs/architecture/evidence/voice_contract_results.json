@@ -1,0 +1,282 @@
+{
+ "fails": 0,
+ "total": 46,
+ "results": [
+  {
+   "name": "OpenAPI references resolve",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "no new endpoint: 62 operations, 58 paths",
+   "pass": true,
+   "detail": "62/58",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "voice routes are only the existing transcribe + transcript read",
+   "pass": true,
+   "detail": "/analytics/transcribe /analytics/transcripts/{transcript_id}",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload.purpose required, enum ask_data|schema_design|live_change",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload ask_data requires workspace_id and may bind an existing request (target_id + target_version)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload carries proposed_sandbox_domain (schema_design new brief) and expected_schema_version (live_change new request); Transcript records both",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload schema_design: new brief needs exactly one of workspace_id / proposed_sandbox_domain; a target forbids both",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload live_change: new request requires expected_schema_version; a target forbids it; no workspace",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload target_id and target_version required together",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload has no client-supplied actor, role, session or authorization field",
+   "pass": true,
+   "detail": "workspace_id,conversation_id,audio,purpose,target_id,target_version,proposed_sandbox_domain,expected_schema_version",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AudioUpload rejects unknown fields",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "transcribe: multipart only, Idempotency-Key required",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "transcribe: authorization of purpose/workspace/target BEFORE audio admission and ASR",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "transcribe: local ASR only, temporary audio deleted",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "transcribe: declares 401/403/404/409/413/429",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "Transcript bound to purpose, target, version, expiry and state",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "Transcript.state is DRAFT|CONSUMED|EXPIRED",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "transcript read: owner + same session + bound purpose, else concealed 404",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "AskVoice accepts a confirmed transcript (id + version + confirmed=true, a complete group)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "Refine accepts a confirmed transcript (id + version + confirmed=true, a complete group)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "Clarify accepts a confirmed transcript (id + version + confirmed=true, a complete group)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "SchemaBrief accepts a confirmed transcript (id + version + confirmed=true, a complete group)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "SchemaRevision accepts a confirmed transcript (id + version + confirmed=true, a complete group)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "ChangeRequest accepts a confirmed transcript (id + version + confirmed=true, a complete group)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "ChangeClarify accepts a confirmed transcript (id + version + confirmed=true, a complete group)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "consuming operations state their context binding (workspace, sandbox, parent request, expected schema version)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "every consuming operation: single use, stale/consumed 409, cross-context 404, same actor and session",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "Schema/Live clarifications and revisions bind the transcript to this object and version",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "approval / publication / mutation-confirmation DTOs carry no transcript fields",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "transcript-consuming DTOs carry no approval / step-up / operation-hash fields",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "Confirm still requires operation_hash + step_up_id + confirmed",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "live change: transcript confirmation explicitly not operation confirmation",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "API_CONTRACTS voice rule covers authorization, binding, confirmation, reuse, retention and separation",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "API_CONTRACTS audio limits unchanged (120 s, 20 MB, local only)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "INTERFACE_CONTRACTS defines VoiceBinding and single-use consume_confirmed",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "INTERFACE_CONTRACTS I06 / I08 / I12 reference the D-49 ASR edges",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "REQUEST_LIFECYCLES defines the transcript state machine and order",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "ACCESS_AND_DATA_POLICY: Schema Design and Live DB rows allow spoken input (D-49)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "no superseded text-only / typed-only wording in the included contract documents",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "edge catalogue has 67 rows",
+   "pass": true,
+   "detail": "67",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "E66 schema_design_orchestrator → Local ASR adapter, I12",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "E67 live_db_admin → Local ASR adapter, I12",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "schema validation: all 75 component schemas pass the Draft 2020-12 meta-schema",
+   "pass": true,
+   "detail": "75 schemas",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "schema validation: 27 valid D-49 fixtures are accepted",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "schema validation: 39 invalid D-49 fixtures are rejected",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  },
+  {
+   "name": "schema validation: every voice-consuming and admission schema has both a valid and an invalid fixture",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice contract (static)"
+  }
+ ]
+}

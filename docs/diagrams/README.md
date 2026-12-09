@@ -29,3 +29,5 @@ Working diagrams for the SRS & SDD technical document (Chapter 3). They are draw
 ### Status
 
 Drafted with AI assistance on 7–8 Dec 2026 from the specification through D-48 plus the proposed D-49. It still needs the team's review before it goes into the technical document.
+
+Architecture diagrams (D-50: academic Figure 4.1 and the ten detailed views) are in [../architecture/diagrams/](../architecture/diagrams/); this folder keeps the use-case and sequence diagram work.

@@ -1,0 +1,139 @@
+# D-50 — Static QA, mutation and native validation results
+
+Project: *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* · CQP-37 · 9 Dec 2026
+Scope: Engineering v1.1.2, Academic v1.2.3, Master Pack v1.0.1 (OpenAPI `1.0.0-draft.5`). All results were produced locally with Node 24 and are real outputs. Raw results are kept as JSON under `evidence/`; a fresh run writes to a scratch folder set by `CQ_WORK`.
+**This is design QA only.** Nothing has been implemented, deployed, penetration-tested, restore-tested, benchmarked, licence-verified or evaluated. CQP-37 is not Done.
+
+## 1. Summary
+
+| Check | Result | Evidence |
+|---|---|---|
+| `build.js` / `render.js` (engineering) | 10 pages, 141 drawn edges, 0 route errors; 0 text overflow, 0 label overlaps | scratch render result, not kept |
+| `build.js` / `a4.js` (academic) | 1 figure, 15 relationships, 0 route errors, A4 PDF; min font ≈ 9.52 pt at 160 mm | `evidence/` (render QA is a scratch result, not kept) |
+| `check.js` | **95 PASS** (84 inherited + 11 D-49), **1 MANUAL**, **0 FAIL**; coverage **67/67**; 309 vertices, 141 edges | `evidence/check_results.json` |
+| `mutate.js` | **21/21 caught** (M01–M15 inherited, M16–M21 D-49) | `evidence/mutation_results.json` |
+| `voice_contract_check.js` (Master Pack) | **46/46 PASS** (42 text/structure checks + 4 JSON Schema checks with Ajv 8.20: 75/75 schemas pass the Draft 2020-12 meta-schema; 27 valid fixtures accepted; 39 invalid rejected) | `evidence/voice_contract_results.json` |
+| `voice_contract_mutate.js` | **29/29 caught** (V01–V18 plus V19–V29 for review findings F-01 and F-02) | `evidence/voice_contract_mutation_results.json` |
+| `visual_audit.js` (engineering) | The same **8** pre-existing routing observations as the accepted v1.1.1 (same IDs); no new issue | `evidence/visual_audit_detailed.json` |
+| `visual_audit.js` (academic) | **0** in every category | `evidence/visual_audit_academic.json` |
+| `compare_edges.js` vs accepted v1.1.1 / v1.2.2 | Only the intended differences: +E66, +E67, +2 ASR vertices, relabels, version stamps | `CHANGE_RECORD_D-50.md` §4 |
+| OpenAPI draft.5 | 62 operations, 58 paths, 75 schemas; all 751 local `$ref` resolve; no new endpoint | `voice_contract_results.json` (VC-01, VC-02) |
+| Native draw.io 32.8.3 (single in-browser session) | 11 diagrams open with no repair or warning prompt; 0 in-editor issues; 0 dangling; 156/156 directions; 3 edit tests undone | §6 below |
+
+**MANUAL item.** It lists scope-term occurrences ("fine-tun", "FR-21") for a human to judge whether each one is negated. It is not counted as a pass.
+
+**The 8 engineering routing observations** are carried over unchanged from v1.1.1 and accepted:
+- p01: A11×A14 crossing; A10 hugging the TB-03 border;
+- p03: L5 hugging `s_ans`; the E26 label near the TB-04 title;
+- p05: E44×E42 crossing; E42 hugging the TB-07 border; E42 with 6 bends;
+- p08: E08 hugging `net_app`.
+
+None was introduced by D-49. Removing them would mean a layout redesign, which is out of scope.
+
+## 2. D-49 diagram checks and mutations (`voice.js`, `mutate.js`)
+
+| ID | Check | Result |
+|---|---|---|
+| DV-01 | E66 drawn on p04: schema_design_orchestrator → Local ASR adapter, labelled I12 | PASS |
+| DV-02 | E67 drawn on p05: live_db_admin → Local ASR adapter | PASS |
+| DV-03 / DV-04 | Catalogue E66 / E67 = I12, TB-03→TB-03, authorize before ASR, local only, traced to D-49 | PASS |
+| DV-05 | E66/E67 keep E21's guard and security policy | PASS |
+| DV-06 | Page-01 ASR alias groups E21, E66, E67 | PASS |
+| DV-07 | p04/p05 ASR nodes receive only E66 / E67 | PASS |
+| DV-08 | No superseded text-only Schema Design wording on any page | PASS |
+| DV-09 | p04 brief stage: typed or spoken, confirmed transcript | PASS |
+| DV-10 | p05 change request: typed or spoken, authorized before any ASR or model call | PASS |
+| DV-11 | ASR not connected to approval or publication on p04 | PASS |
+
+| Mutation | Change | Caught by |
+|---|---|---|
+| M16 | E66 deleted | 3 checks, coverage 66/67 |
+| M17 | E67 retargeted to the LLM provider | 3 checks, coverage 66/67 |
+| M18 | "text-only design" restored on C04 | 1 check |
+| M19 | E66 removed from the page-01 alias | 1 check |
+| M20 | ASR output wired to Schema publication | 2 checks |
+| M21 | Live change request no longer authorized before ASR | 1 check |
+
+## 3. D-49 contract checks and mutations
+
+The 37 checks (VC-01–VC-37) and their mapping to requirements are listed in `CQP37_Architecture_Master_v1.0.1/D49_CONFORMANCE_TRACEABILITY.md`. All 18 mutations were caught:
+
+| ID | Mutation | Failing checks |
+|---|---|---|
+| V01 | `purpose` no longer required | 1 |
+| V02 | `ask_data` audio without workspace binding | 1 |
+| V03 | `target_id` accepted without its version | 1 |
+| V04 | client-supplied `actor_level` on upload | 1 |
+| V05 | ASR before authorization (description reordered) | 1 |
+| V06 | transcript state loses CONSUMED | 1 |
+| V07 | transcript not bound to a target | 1 |
+| V08 | SchemaBrief transcript fields no longer a complete group | 1 |
+| V09 | ChangeRequest loses `confirmed=true` | 1 |
+| V10 | cross-context reuse no longer rejected on live clarify | 1 |
+| V11 | transcript fields added to the live-change Confirm DTO | 1 |
+| V12 | `step_up_id` added to ChangeRequest | 1 |
+| V13 | new dedicated schema transcription endpoint | 2 |
+| V14 | "Typed only" restored on `POST /schema-proposals` | 1 |
+| V15 | I08 no longer references E67 | 1 |
+| V16 | lifecycle loses authorization-before-admission order | 1 |
+| V17 | E67 catalogue row deleted | 2 |
+| V18 | E66 interface changed to I13 (LLM) | 1 |
+| V19 | `AudioUpload` cannot carry `proposed_sandbox_domain` | 2 |
+| V20 | live change no longer needs `expected_schema_version` | 2 |
+| V21 | ask_data audio cannot bind an existing request | 3 |
+| V22 | ChangeRequest: `transcript_version` without `transcript_id` allowed | 1 |
+| V23 | Refine text mode may carry transcript fields | 2 |
+| V24 | Refine loses single-use rule | 1 |
+| V25 | live change loses re-authorization at consumption | 1 |
+| V26 | Refine loses parent-request context binding | 1 |
+| V27 | a component schema is no longer valid Draft 2020-12 | 4 |
+| V28 | Refine negative fixtures removed | 2 |
+| V29 | SchemaBrief accepts `confirmed=true` without transcript ids | 2 |
+
+Each mutation runs on a scratch copy; the source files are never modified.
+
+## 4. Planned, not executed
+
+- RT-V01–RT-V18 D-49 runtime security tests (`D49_VOICE_RUNTIME_TEST_PLAN.md`).
+- D-48 P-01–P-10 gates and D48-V01–V15; ST-01–ST-15 scenarios.
+- Contract tests against a real implementation (the fixtures in `D49_CONTRACT_FIXTURES.json` are design examples checked with Ajv; format keywords were not validated).
+- Physical print test of Figure 4.1; repeated or independent native draw.io review by a human.
+
+## 5. Reproduce
+
+```bash
+cd ClearQuery_CQP37_Architecture_v1.1.2/scripts
+# from docs/architecture/scripts/detailed (repository layout); CQ_WORK is an empty scratch folder outside the repository
+export CQ_WORK=$SCRATCH/w
+node check.js ../../diagrams/detailed ../../COMMUNICATION_EDGE_CATALOG.csv ../../../SPECIFICATION.md
+node mutate.js ../../diagrams/detailed ../../COMMUNICATION_EDGE_CATALOG.csv ../../../SPECIFICATION.md $SCRATCH/m
+# the voice contract scripts need Ajv 8 (npm i --no-save ajv@8 in a scratch folder, or set AJV_DIR to an existing install)
+node voice_contract_check.js ../.. $SCRATCH/voice_contract_results.json
+node voice_contract_mutate.js ../.. $SCRATCH/vm $SCRATCH/voice_contract_mutation_results.json
+```
+
+Reproducibility was checked in a simulated `docs/architecture/` layout with no `_work` scratch files: `check.js` 95 PASS / 1 MANUAL / 0 FAIL (decision set read from SPECIFICATION.md §17.3/§17.4: 39 IDs), `mutate.js` 21/21, voice scripts 46/46 and 29/29. `build.js`, `render.js` and `a4.js` were not re-run for Rev1 (the diagrams are unchanged; both `.drawio` SHA-256 values match the accepted artifacts).
+
+`render.js` / `a4.js` need a local Chrome or Chromium; the exports are headless-Chrome renders, not draw.io exports.
+
+## 6. Native draw.io validation (9 Dec 2026, AI-assisted session)
+
+Editor: the official free draw.io web editor 32.8.3 in device mode, in the built-in browser pane of the Claude desktop app. No cloud storage and no export service were used, nothing was installed, and nothing was saved from the editor. Each file's SHA-256 was computed in the page and matched the file on disk before opening.
+
+| File | Opens without repair or warning prompt | Pages | Vertices | Edges | Dangling edges | In-editor audit issues | Connector directions match |
+|---|---|---|---|---|---|---|---|
+| Academic v1.2.3 | Yes | 1 | 29 | 15 | 0 | 0 | 15 / 15 |
+| Engineering v1.1.2 | Yes | 10 | 309 | 141 | 0 | 0 | 141 / 141 |
+
+- The in-editor audit measures text overflow, label overlaps, edge-label × node overlaps and edges without a source or target. It does not assess crossings, routes through unrelated containers or bend counts (the 8 engineering routing observations in section 1).
+- Native screenshots were viewed for Figure 4.1, p04 and p05 only. The other eight pages were checked by the audit and the direction check. The screenshots are not kept in the repository.
+- Edit tests (move 10 px, relabel, undo) on `a01_design`, `p04_asr` and `p05_asr` were undone and never saved.
+- The PDF and PNG exports are headless-Chrome renders, not draw.io exports.
+- This was done by an AI agent in a browser session. It is **not** an independent human review. Independent human review is still required, and CQP-37 is not Done.
+
+## 7. Accepted artifact hashes
+
+| File | SHA-256 |
+|---|---|
+| `diagrams/detailed/ClearQuery_Architecture_v1.1.2.drawio` | `b0c57b407df819bc2dedbee958d397e03caca12a097cdbdd4e312a6e61983ada` |
+| `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.3.drawio` | `834f7ab5c2a40d2910db0c6802ff24f34d7b929bb8c96a0e2a8642ad11f02423` |

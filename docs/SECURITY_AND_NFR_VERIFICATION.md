@@ -203,3 +203,30 @@ Normative decisions: [SPECIFICATION.md §17.3](SPECIFICATION.md) (AD-01–AD-16)
 | AD-13 | D48-V13 | Planned |
 | AD-14 | D48-V14 | Planned |
 | AD-15, AD-16 | D48-V15 | Planned |
+
+## 8. D-50 detailed security design scenarios (planned, not executed)
+
+ST-01–ST-15 are planned verification scenarios for the CI/IC/SB directions (SPECIFICATION.md §17.4). They are mapped to edges in [architecture/COMMUNICATION_EDGE_CATALOG.csv](architecture/COMMUNICATION_EDGE_CATALOG.csv). None has been executed. The D-49 voice runtime tests RT-V01–RT-V18 are in [architecture/D49_VOICE_RUNTIME_TEST_PLAN.md](architecture/D49_VOICE_RUNTIME_TEST_PLAN.md), also planned only.
+
+Canonical D-45 T-01–T-20 / SV-01–SV-21 and D-48 D48-V01–V15 remain unchanged. These additional cases refine existing checks. They are not new canonical requirements and not executed tests. STRIDE abbreviations: S spoofing, T tampering, R repudiation, I information disclosure, D denial of service, E elevation of privilege; AI = AI-specific abuse. All rows PLANNED.
+
+| ID | Threat / abuse | Controls and planned verification | Existing trace | Residual risk |
+|---|---|---|---|---|
+| ST-01 | S/E: forged browser JWT, proxy headers, cross-site cookie request | Negative token, header, origin, CSRF and session revocation tests; no model invocation on denial | T-01–05, SV-01–07, D48-V03 | Client compromise |
+| ST-02 | E/I: IDOR or role/workspace spoofing via job, report, historical version or schema | Tamper IDs, revoke permissions mid-job, try old archive/cached result; no unauthorized content/model calls | T-05, SV-02/03/10 | Missing endpoint checks |
+| ST-03 | AI/E: direct/indirect prompt injection including transcript and DB text | Arabic/English malicious text fixtures, strict structured output, no tool authority; Clarify/Abstain no SQL | T-07/08, SV-09 | Unknown model behavior |
+| ST-04 | T/E: AST bypass / semantically altered BIR query | Guard + semantic mismatch tests + independent grants; deny writes, unsafe functions, protected base tables and cross-domain queries | T-06, SV-08/10 | Unknown parser/DB edges |
+| ST-05 | I: derive protected unit cost through quantity, GP, margin, repeated queries, versions | R1-S across roles, current archive policy, unsafe suppression not zero; defined inference suite | T-05/06/14, SV-11, D48-V10 | Finite suite cannot prove absence |
+| ST-06 | I/E: local inference process compromise or egress | From inference boundary try reach PG, Mongo, worker, keys, Internet; credential-free isolated ASR process; deny model tool network | T-09/18/19, SV-11/21, D48-V01/03 | Host compromise, local inference exploit |
+| ST-07 | S/E: forged worker service identity | Missing/wrong-role/expired/revoked cert, replay, mismatch and unauthorized status tests; no mutation | T-10/18/19, SV-12/15, D48-V04 | Stolen valid API identity and app compromise |
+| ST-08 | T: TOCTOU, replay and ambiguous commit | Change target/predicate/schema/permission after preview; inject timeout before/after commit; no retry; durable outcome reconciliation | T-11/12, SV-12–16, D48-V04/08 | Race or reconciliation defects |
+| ST-09 | R/T: audit loss, duplicate, reorder or key rotation failure | Fault outbox write, Mongo outage, relay crash after append, mismatch digest and expired records; fail closed, verify external checkpoints | T-13/14, SV-16/17, D48-V05/13 | Host/key compromise |
+| ST-10 | T/I: cross-store mismatch or disclosure from stale versions | Change hash/version, crash between Mongo prepare and PG CAS, verify quarantine; no auto-delete | T-05/14, SV-02/11, D48-V06/09 | Reconciliation logic errors |
+| ST-11 | T/D/I: backup corruption, expired audit resurrection, overwrite of newer history | Isolated restore with invalid manifest/key and aged/newer records; assess RPO/RTO, maintenance authorization and audit | T-15, SV-18, D48-V07/13 | Simultaneous media loss |
+| ST-12 | I/T: held-out gold leakage or snapshot mutation | Verify OS mounts/permissions, denied live-to-research and experiment-to-gold access, immutable hash, no hosted gold | T-16, SV-19/11, D48-V11 | Insider/custodian error |
+| ST-13 | D: queue flood, multi-worker race, timeout or late result | Quota and fencing tests, cancellation/restart, 429, non-AI service availability, 1/5/10/20+overload | T-17, SV-20, D48-V14 | Hardware inadequate |
+| ST-14 | I: leaked secrets/audio/prompts via observability, mail or logs | Canary values and denied dashboard access; external egress off; conditional mail tests; scrub URLs, labels, traces and errors | T-09/14/19/20, SV-11/21, D48-V11/12/13 | New instrumentation fields |
+| ST-15 | S/E: recovery social engineering and MFA bypass | Lost-factor recovery, reset replay, privilege restrictions, Admin offline operator identity verification, session revocation | T-03/04, SV-05–07, D48-V12 | Human verification error |
+
+
+All tests are planned; the existing G1–G6 gates remain. NFR.7 zero tolerance applies to defined tests, not as a guarantee against undiscovered vulnerabilities. Validate the actual firewall, certificates, mounts, database permissions, encryption and dependency licences on team hardware before claiming implementation compliance.
