@@ -1,0 +1,191 @@
+[
+ {
+  "id": "M01",
+  "finding": "AR-01",
+  "mutation": "SQL proposal → result shortcut re-added",
+  "expected_failing_check": "AR-01 SQL proposal reaches a result only through C10",
+  "caught": true,
+  "failures": 2,
+  "coverage": 67
+ },
+ {
+  "id": "M02",
+  "finding": "AR-01",
+  "mutation": "Clarify → SQL gate without a new decision",
+  "expected_failing_check": "AR-01 Abstain never reaches the gate",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M03",
+  "finding": "AR-01",
+  "mutation": "typed input routed into the editable speech draft",
+  "expected_failing_check": "AR-01 typed input skips ASR",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M04",
+  "finding": "AR-01",
+  "mutation": "model output fed straight into C10",
+  "expected_failing_check": "model / ASR cells emit only",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M05",
+  "finding": "AR-02",
+  "mutation": "direct Admin edit bypasses revalidation",
+  "expected_failing_check": "AR-02 direct Admin edit and new versions reach submit only through validation",
+  "caught": true,
+  "failures": 2,
+  "coverage": 67
+ },
+ {
+  "id": "M06",
+  "finding": "AR-02",
+  "mutation": "review → publication without Approve",
+  "expected_failing_check": "AR-02 publication reachable only after Approve",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M07",
+  "finding": "AR-03",
+  "mutation": "E49 (relay → Mongo audit) grouped under the PostgreSQL alias",
+  "expected_failing_check": "AR-03 every page-01 alias",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M08",
+  "finding": "AR-03",
+  "mutation": "alias route bent through an unrelated trust zone",
+  "expected_failing_check": "no edge route passes through a trust zone",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M09",
+  "finding": "AR-04",
+  "mutation": "second confirmation made unconditional (bypass branch removed)",
+  "expected_failing_check": "AR-04 second confirmation is a conditional branch",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M10",
+  "finding": "AR-04",
+  "mutation": "E43 ends on the worker group, not the validation entry",
+  "expected_failing_check": "AR-04 E43 enters the worker validation entry",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M11",
+  "finding": "AR-04",
+  "mutation": "automatic retry after uncertain commit",
+  "expected_failing_check": "AR-04 rollback and reconciliation drawn distinctly",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M12",
+  "finding": "AR-05",
+  "mutation": "relay writes straight to offline checkpoint storage",
+  "expected_failing_check": "AR-05 no direct relay → offline checkpoint edge",
+  "caught": true,
+  "failures": 2,
+  "coverage": 67
+ },
+ {
+  "id": "M13",
+  "finding": "AR-06",
+  "mutation": "E63 label reduced to predictions_ref",
+  "expected_failing_check": "AR-06 E63 label names",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M14",
+  "finding": "v1.0",
+  "mutation": "E02 source moved to the wrong node",
+  "expected_failing_check": "67/67 edges drawn on primary page",
+  "caught": true,
+  "failures": 3,
+  "coverage": 66
+ },
+ {
+  "id": "M15",
+  "finding": "v1.0",
+  "mutation": "E59 deleted",
+  "expected_failing_check": "67/67 edges drawn on primary page",
+  "caught": true,
+  "failures": 1,
+  "coverage": 66
+ },
+ {
+  "id": "M16",
+  "finding": "D-49",
+  "mutation": "E66 (C04 → ASR) deleted",
+  "expected_failing_check": "D-49 E66 drawn on p04",
+  "caught": true,
+  "failures": 3,
+  "coverage": 66
+ },
+ {
+  "id": "M17",
+  "finding": "D-49",
+  "mutation": "E67 retargeted from the ASR adapter to the LLM provider",
+  "expected_failing_check": "D-49 E67 drawn on p05",
+  "caught": true,
+  "failures": 3,
+  "coverage": 66
+ },
+ {
+  "id": "M18",
+  "finding": "D-49",
+  "mutation": "superseded \"text-only design\" wording restored on C04",
+  "expected_failing_check": "D-49 no superseded text-only",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M19",
+  "finding": "D-49",
+  "mutation": "E66 removed from the page-01 ASR alias",
+  "expected_failing_check": "D-49 page-01 ASR alias groups",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ },
+ {
+  "id": "M20",
+  "finding": "D-49",
+  "mutation": "ASR output wired straight to Schema publication",
+  "expected_failing_check": "model / ASR cells emit only",
+  "caught": true,
+  "failures": 2,
+  "coverage": 67
+ },
+ {
+  "id": "M21",
+  "finding": "D-49",
+  "mutation": "Live change request no longer authorized before ASR",
+  "expected_failing_check": "D-49 p05 change request",
+  "caught": true,
+  "failures": 1,
+  "coverage": 67
+ }
+]

@@ -1,0 +1,586 @@
+{
+ "fails": 0,
+ "automated": 95,
+ "manual": 1,
+ "vertices": 309,
+ "edges": 141,
+ "covered": 67,
+ "results": [
+  {
+   "name": "page count = 10",
+   "pass": true,
+   "detail": "found 10",
+   "group": "structural"
+  },
+  {
+   "name": "page 1 title",
+   "pass": true,
+   "detail": "01 Full System Architecture",
+   "group": "structural"
+  },
+  {
+   "name": "page 2 title",
+   "pass": true,
+   "detail": "02 Backend Component Architecture",
+   "group": "structural"
+  },
+  {
+   "name": "page 3 title",
+   "pass": true,
+   "detail": "03 AI & Analytics Pipeline",
+   "group": "structural"
+  },
+  {
+   "name": "page 4 title",
+   "pass": true,
+   "detail": "04 Schema Design & Approval Architecture",
+   "group": "structural"
+  },
+  {
+   "name": "page 5 title",
+   "pass": true,
+   "detail": "05 Live Database Management Architecture",
+   "group": "structural"
+  },
+  {
+   "name": "page 6 title",
+   "pass": true,
+   "detail": "06 Hybrid Storage & Governance Architecture",
+   "group": "structural"
+  },
+  {
+   "name": "page 7 title",
+   "pass": true,
+   "detail": "07 Security & Trust Boundaries",
+   "group": "structural"
+  },
+  {
+   "name": "page 8 title",
+   "pass": true,
+   "detail": "08 Deployment & Infrastructure",
+   "group": "structural"
+  },
+  {
+   "name": "page 9 title",
+   "pass": true,
+   "detail": "09 Research Evaluation Architecture",
+   "group": "structural"
+  },
+  {
+   "name": "page 10 title",
+   "pass": true,
+   "detail": "10 Audit, Backup & Recovery Architecture",
+   "group": "structural"
+  },
+  {
+   "name": "cell IDs unique (whole file)",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "parent/source/target references valid (same page)",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "every edge has a source and a target",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C01 auth_workspace labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C02 metadata_registry labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C03 analytics_orchestrator labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C04 schema_design_orchestrator labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C05 approval_service labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C06 report_archive labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C07 live_db_admin labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C08 security_audit labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C09 data_loader labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C10 safe_sql_gateway labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "module C11 evaluation_runner labelled",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-01 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-02 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-03 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-04 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-05 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-06 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-07 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "trust zone TB-08 drawn as zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "no unknown Cxx module IDs",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "no unknown TB zone IDs",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 1 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 2 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 3 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 4 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 5 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 6 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 7 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 8 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 9 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "page 10 carries exact project title",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "catalogue has 67 edges",
+   "pass": true,
+   "detail": "found 67",
+   "group": "structural"
+  },
+  {
+   "name": "67/67 edges drawn on primary page with correct direction and zones",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "no catalogue IDs outside E01–E67",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "no cross-boundary route outside catalogue zone pairs; local flows stay in one zone",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "forbidden paths absent, local flows included (UI/model/Nginx/research/worker/external rules)",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "AR-01 SQL proposal reaches a result only through C10 (no shortcut)",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 SQL proposal leaves only via E28 to C10",
+   "pass": true,
+   "detail": "p03_E28",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 confirmed q_ar reaches SQL only through the Answer-only gate",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 gate requires Answer permit and q_en",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 Abstain never reaches the gate, SQL or C10; Clarify only via a fresh resolver decision",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 Clarify loops to the same BIR, unresolved → Abstain",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 typed input skips ASR and the editable draft",
+   "pass": true,
+   "detail": "p03_L2t->p03_s_conf",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 voice path: input → editable draft → confirmed q_ar",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-01 every response arrow returns over its catalogue edge (no new route)",
+   "pass": true,
+   "detail": "p03_L19",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-02 direct Admin edit and new versions reach submit only through validation",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-02 Admin edit is revalidated (edit → validation)",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-02 validation branches pass → VALIDATED_DRAFT, fail → stays DRAFT; invalid cannot submit",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-02 review has separate approve / request-changes / reject branches",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-02 publication reachable only after Approve; never from reject / request changes",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-04 execution request only after the verified recovery artifact",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-04 second confirmation is a conditional branch (path to backup without it exists)",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-04 E43 enters the worker validation entry (mTLS + replay)",
+   "pass": true,
+   "detail": "p05_w1",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-04 worker reaches commit only through revalidation and the transaction",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-04 rollback and reconciliation drawn distinctly; no automatic retry edge",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-04 fixed inspection stays read-only (inspection → adapter → E40 only)",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-05 no direct relay → offline checkpoint edge",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-05 E51 split: relay → protected staging → offline custody",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-06 E63 label names frozen predictions and authorized gold",
+   "pass": true,
+   "detail": "E63 · handoff: frozen predictions&lt;br/&gt;ref + authorized gold ref / config",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-06 E64 label names gold, predictions and scoring outputs",
+   "pass": true,
+   "detail": "E64 · gold,&lt;br/&gt;predictions,&lt;br/&gt;outputs",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-06 no path from evaluation back to generation",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "model / ASR cells emit only E22 / E26 / E27 (no local or other edges)",
+   "pass": true,
+   "detail": "",
+   "group": "semantic workflow"
+  },
+  {
+   "name": "AR-03 every page-01 alias groups only edges whose source and destination it truly connects",
+   "pass": true,
+   "detail": "",
+   "group": "alias semantics"
+  },
+  {
+   "name": "no edge route passes through a trust zone unrelated to its endpoints",
+   "pass": true,
+   "detail": "",
+   "group": "routing semantics"
+  },
+  {
+   "name": "D-49 E66 drawn on p04: schema_design_orchestrator → Local ASR adapter, labelled I12",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 E67 drawn on p05: live_db_admin → Local ASR adapter",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 catalogue E66 = I12, TB-03→TB-03, authorize before ASR, local only, traced to D-49",
+   "pass": true,
+   "detail": "[\"I12\",\"TB-03\",\"TB-03\"]",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 catalogue E67 = I12, TB-03→TB-03, authorize before ASR, local only, traced to D-49",
+   "pass": true,
+   "detail": "[\"I12\",\"TB-03\",\"TB-03\"]",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 E66/E67 keep the E21 guard and security policy (same ASR path)",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 page-01 ASR alias groups E21, E66 and E67",
+   "pass": true,
+   "detail": "E21|E66|E67",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 p04/p05 ASR nodes receive only E66 / E67",
+   "pass": true,
+   "detail": "E66 | E67",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 no superseded text-only Schema Design wording in any page",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 p04 brief stage: typed or spoken with confirmed transcript",
+   "pass": true,
+   "detail": "Authorized brief Designer or Admin; typed or spoken (D-49); confirmed transcript",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 p05 change request: typed or spoken, authorized before any ASR or model call",
+   "pass": true,
+   "detail": "Admin change request typed or spoken (D-49); Admin + MFA before any ASR or model call",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "D-49 ASR not connected to approval / publication on p04",
+   "pass": true,
+   "detail": "",
+   "group": "D-49 voice input"
+  },
+  {
+   "name": "39 approved directions mapped",
+   "pass": true,
+   "detail": "found 39",
+   "group": "structural"
+  },
+  {
+   "name": "decision set equals the source pack set",
+   "pass": true,
+   "detail": "pack 39",
+   "group": "structural"
+  },
+  {
+   "name": "decision IDs present on each mapped detail page (presence only; not proof of the control)",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "no secrets / connection strings / tokens in the diagram",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "no e-mail addresses in the diagram",
+   "pass": true,
+   "detail": "",
+   "group": "structural"
+  },
+  {
+   "name": "scope terms: occurrences listed for human review",
+   "pass": null,
+   "detail": "mentions: fine-tun, FR-21; whether each is negated is a manual judgement",
+   "group": "manual review, not an automated pass"
+  },
+  {
+   "name": "editable vector cells only (no embedded images)",
+   "pass": true,
+   "detail": "0",
+   "group": "structural"
+  }
+ ]
+}

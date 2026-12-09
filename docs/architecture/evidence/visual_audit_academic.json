@@ -1,0 +1,19 @@
+{
+ "totals": {
+  "crossing": 0,
+  "overlap": 0,
+  "tooClose": 0,
+  "borderHug": 0,
+  "throughNode": 0,
+  "nodeHug": 0,
+  "arrowsClose": 0,
+  "cornerPort": 0,
+  "labelNearEdge": 0,
+  "labelNearTitle": 0,
+  "manyBends": 0,
+  "detour": 0
+ },
+ "pages": {
+  "a01": {}
+ }
+}

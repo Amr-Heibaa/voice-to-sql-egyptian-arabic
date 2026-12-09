@@ -5,6 +5,7 @@
 > - **Source:** `02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md` in `MIU_VoiceToSQL_V3_1_FINAL_REGISTRATION_READY_2026-10-23.zip`. **Original source SHA-256:** `5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6` (kept for provenance).
 > - **This is an amended derivative, not a byte-identical copy.** D-49 follows D-48 and records voice input everywhere: anything a user can type can also be spoken, at every level, including Schema Design and Live Database Management requests (§4, §5, §11.1, §11.6, FR-07, §18.1, Q06), superseding the D-42 text-only Schema Design boundary. D-48 follows D-47 and records the Project Team Leader's sixteen approved architecture decisions AD-01–AD-16 and the Zero Mandatory Paid Dependencies constraint (§17.3, cross-referenced in §14.6, §17, §22 and §27). D-47 follows D-46 and records the Project Team Leader's nine approved policy resolutions and academic-scope approval determination (§13.3 and §15.7). D-46 records Q08.1–Q08.12; D-45 records Q11.1–Q11.12, Q20.1–Q20.10 and NFR.1–NFR.7; D-44 records Q10.1–Q10.18. Earlier amendments and their provenance remain in the decision index and change records. **Derivative SHA-256:** `e2e514b210c8cffc5cc2e65f51a11a7429a4b9fcc72f436c7ee064238a26f5bd` (after D-48: `b708fbc590eaf08670b6898cc97030cc8a16fbcff153f2b9b52772f8f3cba73c`; after D-47: `402d34544cb3042f3d842cd61ece0b5b7cb0d255417b91ccc8a4102eea29623a`; after D-46: `b960eed93e1bc85193c80f2cd72f5cab4dbf87e8d05f71af828aa1d7268d3530`; after D-45: `399850fa83286a3e92e467caf28cd9738f3780af0a1d35f5f496fe41cba4f497`).
 > - D-49 changes an input-modality boundary only. It does not change requirement IDs (FR-07 wording only), the Abstract, v6, the D-46 research protocol (its voice experiments stay Ask Data only), or any authorization check, validation, preview, approval or confirmation, and it is not evidence of implementation.
+> - D-50 follows D-49 and records 23 Project Team Leader-approved (8 Dec 2026; recorded 9 Dec 2026) detailed architecture directions (CI-01–CI-08, IC-01–IC-09, SB-01–SB-06; §17.4) and the `docs/architecture/` design package. They refine the D-48 directions; they do not change scope, requirement IDs, the Abstract, the title or v6, and they are not evidence of implementation, deployment, physical database approval, grants, certificates, testing or measured results.
 > - D-48 records approved architecture design directions and acceptance boundaries. It is not evidence of implementation, deployment, physical database approval, analytical-view publication or grants, provider activation, measured hardware adequacy, verification results or research results, and it does not change FR-01–FR-24, existing requirement IDs, the Abstract or v6.
 > - D-46 records approved research design, planning counts and proposed targets; it does not establish any collected benchmark, recording, annotation, participant, ethics approval, experiment or result, and it does not change P2/P3/P4, S0/S1/S2, FR-01–FR-24, the Abstract or v6. It supersedes the DS-6/DS-7 split ratios, Sales decision distribution, security composition and voice allocation where §14.2 and §15.6 say so.
 > - D-45 records approved requirements, architectural decisions and initial targets; it does not establish implemented, deployed, tested, measured or security-certified functionality, and it does not change FR-01–FR-24, the Abstract, v6 or the Q08 counts.
@@ -12,7 +13,7 @@
 > - Status statements inside the block are dated 22–24 Oct 2026; the live status is [PROJECT_STATUS.md](../PROJECT_STATUS.md). Paths written as `docs/…`, `assets/…`, `README.md`, `PROJECT_STATUS.md`, `PROJECT_EVOLUTION.md` or `AGENTS.md` are repository paths; any `0x_…` path is explicitly labelled as part of the registration package and is not in this repository.
 > - Do **not** edit the block casually; follow the change protocol in [AGENTS.md](../AGENTS.md#5-change-protocol).
 
-<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="e2e514b210c8cffc5cc2e65f51a11a7429a4b9fcc72f436c7ee064238a26f5bd" amendment="D-31,D-33,D-40,D-41,D-42,D-43,D-44,D-45,D-46,D-47,D-48,D-49" -->
+<!-- BEGIN AMENDED DERIVATIVE source="02_CURRENT_SPECIFICATION/VOICE_TO_SQL_V3_1_TEAM_APPROVED_SPEC.md" source_sha256="5116f13cfe3909dcb37cb95cef0301e203ab6fbe45541292c23e6030c1c82fc6" derivative_sha256="4300bc479e88a97e5cfc27c49ca69ed5f80c7765a6da0b277af69735d654b9b5" amendment="D-31,D-33,D-40,D-41,D-42,D-43,D-44,D-45,D-46,D-47,D-48,D-49,D-50" -->
 # MIU Graduation Project — V3.1 Team-Approved Scope Specification and AI Agent Handover
 
 **Working project name:** Voice-to-SQL in Egyptian Arabic with Ambiguity-Aware Selective Answering: A Multi-Department AI Data Hub with Admin-Reviewed Schema Design  
@@ -960,6 +961,40 @@ The Project Team Leader approved the following sixteen architecture decisions on
 **Still SDD work and gates (D-48):** P-01 final research LLM/version and run configuration after the Development/Validation pilot, formal freeze, consent/ethics and matched conditions (AD-01, AD-14); P-02 exact component interfaces, API endpoints, DTO schemas, authentication and error semantics (AD-02); P-03 administrative-worker service identity, request authentication, replay/idempotency contract, network policy, operation states and isolation verification (AD-03, AD-04); P-04 outbox schema, delivery ordering, durable rejected-event path, HMAC sequencing, reconciliation, key rotation and independent checkpoints (AD-05, AD-06, AD-13); P-05 coordinated cross-store backup/restore runbook, retention-aware consistency and actual restore tests (AD-07, AD-13); P-06 exact DDL/operation/field allowlists, dependencies and physical grants with independent database review (AD-08, AD-09, AD-11); P-07 database-owner implementation of R1-S with cross-release inference tests, class-naming coordination (R4), independent peer review of the database design (R5) and a separate explicit publication decision (AD-06, AD-08, AD-09, AD-11); P-08 actual free-tier and licence checks, topology, credentials, hardware and measured NFRs, with no paid fallback (AD-01, AD-03, AD-10, AD-12, AD-14); P-09 benchmark assets, held-out vault custodians, ethics evidence and final frozen settings, still governed by D-46/D-47 (AD-01, AD-10, AD-14); P-10 the diagram interface/edge catalogue and trust boundaries, source QA and independent review (AD-15, AD-16). These may refine implementation but may not silently change AD-01–AD-16 or any earlier approved requirement.
 
 ---
+
+### 17.4 Detailed architecture, communication interfaces and security design (D-50; CI/IC/SB)
+
+Approved by the Project Team Leader on 8 Dec 2026 (CQP-37) and recorded in the repository under D-50 on 9 Dec 2026. These 23 directions refine D-48 AD-01–AD-16 under the Zero Mandatory Paid Dependencies constraint. The design package is `docs/architecture/` (component catalogue, internal and public interface drafts, communication edge catalogue, lifecycles, security and access policy, worker/outbox and recovery contracts, traceability, editable Draw.io sources). Detailed wire, physical and operating values not stated below remain open under P-01–P-10.
+
+| ID | Approved direction | Refines |
+|---|---|---|
+| CI-01 | Resource-oriented REST `/api/v1` with an OpenAPI contract | AD-02 |
+| CI-02 | REST with bounded background execution and client polling | AD-02 |
+| CI-03 | Typed Python Protocols and Pydantic DTOs between application modules | AD-02 |
+| CI-04 | Business outcomes (Answer / Clarify / Abstain) separate from HTTP technical errors | AD-02 |
+| CI-05 | Ollama over internal HTTP; local Faster-Whisper behind a typed adapter | AD-01, AD-02 |
+| CI-06 | Separate CLI/jobs for the data loader, research runs and scheduled backup | AD-02, AD-07, AD-10 |
+| CI-07 | OpenAPI plus a versioned DTO catalogue and a communication edge catalogue | AD-02, AD-15 |
+| CI-08 | Explicit versioning, correlation IDs, idempotency where applicable and conflict checks | AD-02, AD-04 |
+| IC-01 | PostgreSQL-backed durable job state with a bounded scheduler; no Redis or message broker | AD-02, AD-05 |
+| IC-02 | Unfinished running jobs become Interrupted; no blind replay; reauthorize before resuming | AD-04 |
+| IC-03 | Initial polling every 1–2 s, backoff to 5 s, honour `Retry-After` | AD-02 |
+| IC-04 | Strict DTOs, opaque IDs, exact decimal strings, version/hash checks | AD-02, AD-06 |
+| IC-05 | Idempotency scoped to user, action and content; initial ordinary receipt retention 24 h; administrative mutation protection independent | AD-04 |
+| IC-06 | Worker channel: local CA, mutual TLS, private network and durable replay protection | AD-04, AD-13 |
+| IC-07 | Five-minute confirmation window starts at the first confirmation; the second confirmation never extends it | AD-04, Q20.3 |
+| IC-08 | Single logical sequencer, durable event order, idempotent delivery and an independent failed-event ingress | AD-05 |
+| IC-09 | Version/hash checks, compare-and-set and reconciliation; no automatic artifact deletion | AD-06 |
+| SB-01 | Default-deny networks; internal HTTPS between Nginx and FastAPI; TLS to databases; component-specific egress | AD-03 |
+| SB-02 | Restricted local Faster-Whisper process separate from FastAPI; typed local ASR adapter retained | AD-01, AD-03 |
+| SB-03 | Offline local CA, distinct service certificates, protected versioned keys and rotation | AD-13 |
+| SB-04 | HMAC chain with independent offline checkpoints daily and at rotation, restore and governed purge | AD-05, AD-13 |
+| SB-05 | Coordinated maintenance barrier across all writers, encrypted recovery manifest, isolated restore | AD-07 |
+| SB-06 | Separate OS identities, mounts, credentials and profiles; restricted monitoring | AD-10, AD-13 |
+
+**Design inventory (D-50):** 11 canonical modules (§17.1, catalogue IDs C01–C11), 67 logical communication edges, 8 trust zones (TB-01–TB-08), 24 draft internal ports, draft OpenAPI (62 operations, 75 schemas). Under D-49, the Schema Design and Live Database Management modules use the same local ASR adapter as Ask Data (edges E66, E67) through the existing transcription operation. Authorization happens before audio admission and ASR. A confirmed transcript is single use and bound to the actor, session, purpose, workspace or proposed sandbox, target and version, and expected schema version, with the transcript fields an all-or-nothing group; the actor is re-authorized at consumption. Transcript confirmation is not approval, publication or live-change confirmation.
+
+**Boundary.** Approved design directions only. The OpenAPI document, DTOs, ports, worker/outbox wire contracts and physical grants are drafts; no physical database model, grant, certificate, key, network rule or view publication is approved or created. Static diagram checks (§ `docs/architecture/QA_AND_VALIDATION.md`) are not evidence of implementation, security, penetration, restore, performance, licence or research results.
 
 ## 18. UI/UX and the team-approved high-level overview figure
 

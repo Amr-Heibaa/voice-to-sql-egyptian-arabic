@@ -13,6 +13,8 @@
 >
 > **D-48** (8 Dec 2026, CQP-37) adds the approved architecture design baseline for AD-01–AD-16 under the Zero Mandatory Paid Dependencies constraint (Part A). Part B is unchanged. It is not implementation, deployment, physical database approval or verification evidence.
 >
+> **D-50** (directions approved 8 Dec 2026, recorded 9 Dec 2026, CQP-37) adds the detailed architecture, communication-interface and security design directions CI-01–CI-08, IC-01–IC-09 and SB-01–SB-06 (SPECIFICATION.md §17.4) and the design package in [architecture/](architecture/README.md), including the editable academic Figure 4.1 and the ten detailed Draw.io views. v6 above is unchanged and is not replaced. Not implementation, deployment or verification evidence.
+>
 > The normative processing order is [SPECIFICATION.md §8.1](SPECIFICATION.md); the conceptual architecture is SPECIFICATION.md §7.
 
 ## Approved High-Level System Overview (v6)
@@ -25,7 +27,7 @@
 
 ## Part A — System architecture and demonstration contract
 
-<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="ef27dd40ff6f9304f8394395c216556cf64ef9576dbc11ab634701fec9666c00" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45,D-46,D-47,D-48,D-49" -->
+<!-- BEGIN AMENDED DERIVATIVE source="03_ARCHITECTURE_AND_FIGMA/ARCHITECTURE_V3_1.md" source_sha256="78b9b9d456ed6ec251c576e0afc5f8e884a82c2f0e72091a8caec2d1843d043a" derivative_sha256="11792e4d225d81ef7a22619e0c38e198ce21d17da2a4b1fb4be36155ca8a90b2" amendment="D-31,D-40,D-41,D-42,D-43,D-44,D-45,D-46,D-47,D-48,D-49,D-50" -->
 # V3.1 System Architecture and Demonstration Contract
 
 **State:** planned/approved by team as the target architecture; **not implemented**.
@@ -55,6 +57,10 @@
 **Sales independence:** Sales research benchmark must run even if the Schema Design subsystem is unavailable.
 
 **HR independence:** HR must not be merely a voice prompt over Sales schema. It needs own data, metrics and permissions, demonstrating real context switching.
+
+## Detailed architecture design package (D-50; not implemented)
+
+The component catalogue, internal and public interface drafts, the communication edge catalogue (single source for edges), request lifecycles, trust zones TB-01–TB-08, access and data policy, worker/outbox and audit/recovery contracts, traceability and the editable diagrams live in [docs/architecture/](architecture/README.md). Academic Figure 4.1 (Composition Viewpoint) supports SDD Chapter 4.1.1; the ten detailed views do not replace other owners' use-case, class, sequence or database diagrams, nor a formal deployment diagram.
 
 ## RBAC (suggested permission model; exact IAM implementation not chosen)
 

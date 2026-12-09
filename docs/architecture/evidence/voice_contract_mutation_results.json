@@ -1,0 +1,205 @@
+[
+ {
+  "id": "V01",
+  "mutation": "purpose no longer required on audio admission",
+  "expected_failing_check": "AudioUpload.purpose required",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V02",
+  "mutation": "ask_data audio without workspace binding",
+  "expected_failing_check": "AudioUpload ask_data requires workspace_id",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V03",
+  "mutation": "target_id accepted without its expected version",
+  "expected_failing_check": "AudioUpload target_id and target_version",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V04",
+  "mutation": "client-supplied actor_level on audio upload",
+  "expected_failing_check": "AudioUpload has no client-supplied",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V05",
+  "mutation": "ASR runs before authorization (description reordered)",
+  "expected_failing_check": "transcribe: authorization of purpose",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V06",
+  "mutation": "transcript state loses CONSUMED (no single-use state)",
+  "expected_failing_check": "Transcript.state is DRAFT|CONSUMED|EXPIRED",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V07",
+  "mutation": "transcript not bound to a target",
+  "expected_failing_check": "Transcript bound to purpose",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V08",
+  "mutation": "SchemaBrief transcript fields no longer a complete group",
+  "expected_failing_check": "SchemaBrief accepts a confirmed transcript",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V09",
+  "mutation": "ChangeRequest loses confirmed=true",
+  "expected_failing_check": "ChangeRequest accepts a confirmed transcript",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V10",
+  "mutation": "cross-context reuse no longer rejected on live clarify",
+  "expected_failing_check": "every consuming operation",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V11",
+  "mutation": "transcript fields added to the live-change Confirm DTO",
+  "expected_failing_check": "approval / publication / mutation-confirmation DTOs",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V12",
+  "mutation": "step_up_id added to ChangeRequest (input confirmation mixed with step-up)",
+  "expected_failing_check": "transcript-consuming DTOs carry no approval",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V13",
+  "mutation": "new dedicated schema transcription endpoint",
+  "expected_failing_check": "no new endpoint",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V14",
+  "mutation": "\"Typed only\" restored on POST /schema-proposals",
+  "expected_failing_check": "no superseded text-only",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V15",
+  "mutation": "I08 no longer references the E67 ASR edge",
+  "expected_failing_check": "INTERFACE_CONTRACTS I06 / I08 / I12",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V16",
+  "mutation": "lifecycle loses authorization-before-admission order",
+  "expected_failing_check": "REQUEST_LIFECYCLES defines",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V17",
+  "mutation": "E67 catalogue row deleted",
+  "expected_failing_check": "edge catalogue has 67 rows",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V18",
+  "mutation": "E66 interface changed to I13 (LLM)",
+  "expected_failing_check": "E66 schema_design_orchestrator",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V19",
+  "mutation": "AudioUpload cannot carry proposed_sandbox_domain (new Schema Design brief)",
+  "expected_failing_check": "AudioUpload carries proposed_sandbox_domain",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V20",
+  "mutation": "live_change new request no longer needs expected_schema_version",
+  "expected_failing_check": "AudioUpload live_change",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V21",
+  "mutation": "ask_data audio can no longer bind an existing request",
+  "expected_failing_check": "AudioUpload ask_data requires workspace_id",
+  "caught": true,
+  "failures": 3
+ },
+ {
+  "id": "V22",
+  "mutation": "ChangeRequest: transcript_version no longer requires transcript_id",
+  "expected_failing_check": "ChangeRequest accepts a confirmed transcript",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V23",
+  "mutation": "Refine: text mode may carry transcript fields (mixed mode)",
+  "expected_failing_check": "Refine accepts a confirmed transcript",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V24",
+  "mutation": "Refine loses the single-use consumption rule",
+  "expected_failing_check": "every consuming operation: single use",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V25",
+  "mutation": "live change loses re-authorization at consumption",
+  "expected_failing_check": "every consuming operation: single use",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V26",
+  "mutation": "Refine loses its parent-request context binding",
+  "expected_failing_check": "consuming operations state their context binding",
+  "caught": true,
+  "failures": 1
+ },
+ {
+  "id": "V27",
+  "mutation": "component schema no longer valid JSON Schema 2020-12",
+  "expected_failing_check": "schema validation: all 75 component schemas pass",
+  "caught": true,
+  "failures": 4
+ },
+ {
+  "id": "V28",
+  "mutation": "Refine negative fixtures removed",
+  "expected_failing_check": "schema validation: every voice-consuming",
+  "caught": true,
+  "failures": 2
+ },
+ {
+  "id": "V29",
+  "mutation": "SchemaBrief accepts confirmed=true without transcript_id (fixture now passes)",
+  "expected_failing_check": "schema validation: 39 invalid D-49 fixtures are rejected",
+  "caught": true,
+  "failures": 2
+ }
+]
