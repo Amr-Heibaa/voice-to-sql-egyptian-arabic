@@ -6,6 +6,7 @@ Working diagrams for the SRS & SDD technical document (Chapter 3). They are draw
 |---|---|
 | [use-case/ClearQuery_UseCase.drawio](use-case/ClearQuery_UseCase.drawio) | Editable source of the system use case diagram (open in draw.io: File → Open from → Device) |
 | [use-case/ClearQuery_UseCase.png](use-case/ClearQuery_UseCase.png) | Exported image of the same diagram |
+| [class/](class/README.md) | Class diagram (CQP-35) v0.5: draw.io source (12 pages), presentation, academic, full integrated and detailed-view PDFs, FR traceability, class walkthrough, CQP-36 database alignment and CQP-34 cross-check notes. **Approved class design baseline (Project Team Leader, 15 Dec 2026)** |
 | [SEQUENCE_DIAGRAM_GUIDE.md](SEQUENCE_DIAGRAM_GUIDE.md) | Starting notes for whoever draws the sequence diagrams: what the use case leaves out on purpose and what each sequence diagram should show |
 
 ## Use case diagram: how it was made
@@ -30,4 +31,12 @@ Working diagrams for the SRS & SDD technical document (Chapter 3). They are draw
 
 Drafted with AI assistance on 7–8 Dec 2026 from the specification through D-48 plus the proposed D-49. It still needs the team's review before it goes into the technical document.
 
-Architecture diagrams (D-50: academic Figure 4.1 and the ten detailed views) are in [../architecture/diagrams/](../architecture/diagrams/); this folder keeps the use-case and sequence diagram work.
+## Class diagram (CQP-35)
+
+- **Status:** approved on 15 Dec 2026 by the Project Team Leader as the official class design baseline, covering 100 % of the approved scope. It is a design, not an implementation. Any change goes through the change-control process.
+- **One model, three levels:** a presentation page (30 classes), an academic page (47 classes) and the full integrated diagram (79 classes, 114 relationships), plus detailed Views 1–8. All of them, and both documents, are generated from one source model; the consistency check passes.
+- **Follow-ups, not blockers:** database alignment under CQP-36 (see `class/CQP-36_DB_Alignment_from_CQP-35.pdf`) and the cross-check with the sequence diagrams under CQP-34 (see `class/CQP-34_Cross-Check_with_CQP-35.pdf`).
+
+See [class/README.md](class/README.md) for the files, the Team Leader decisions applied and the checks.
+
+Architecture diagrams (D-50: academic Figure 4.1 and the ten detailed views) are in [../architecture/diagrams/](../architecture/diagrams/); this folder keeps the use-case, class and sequence diagram work.
