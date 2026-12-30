@@ -499,7 +499,7 @@ After:
 This session was run on the versions before D-52. The check of v1.1.3 / v1.2.4 is in §8.
 ````
 
-**Change 4** (`@@ -138,2 +139,17 @@`)
+**Change 4** (`@@ -138,2 +139,29 @@`)
 
 Before:
 
@@ -528,6 +528,18 @@ Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges;
 | Detailed v1.1.3 | Yes | 10 | 309 | 141 | 141 / 141 | 0 | 0 |
 
 All ten detailed pages lie inside their 2400 × 1350 page. Figure 4.1, p01 and p02 were viewed; the other pages were audited, not viewed. The first run found the page subtitles still reading v1.1.2 and two p01 groups both named "Application modules"; both were fixed and the detailed file was checked again. Every text label of both `.drawio` files is present in the matching PDF and SVG renders. This is not an independent human review.
+
+**Visual and print-size inspection (30 Dec 2026, AI-assisted):** all ten detailed v1.1.3 pages were viewed as PDF renders at 1800 px width. No text is hidden or unreadable and nothing leaves a page. Cosmetic only, unchanged from v1.1.2 because the geometry is identical: a few edge labels touch a box or zone border (for example p01 E44, p02 E19, p08 E22) and some p01 module boxes are adjacent with no gap. This supersedes "the other pages were audited, not viewed" above.
+
+Print size was calculated from the smallest font, not test-printed:
+
+| Figure | Paper and width | Smallest text | Reading |
+|---|---|---|---|
+| Detailed views (19 px of 2400) | A4 landscape, 277 mm | about 6.2 pt | Too small for comfortable reading |
+| Detailed views | A3 landscape, 400 mm | about 9.0 pt | Recommended |
+| Figure 4.1 (21 px of 1600) | A4, 160 mm wide | about 6.0 pt (most labels 6.8 pt) | Small; confirm with a physical print |
+
+No physical print test was made.
 ````
 
 ### `docs/architecture/TRACEABILITY.md`
@@ -919,8 +931,8 @@ Use the logical services of SPECIFICATION.md §17.1 (one FastAPI application wit
 | `docs/SPECIFICATION.md` | `3641a19a9b4a4278604707026905d8da1bcb074f0eca2702a5e3f3741f83fca3` |
 | `docs/architecture/COMPONENT_CATALOG.md` | `6c8c381330d1122009fea499d8e379261bfd28259565e4a014b0d145124cf9fb` |
 | `docs/architecture/D49_CONFORMANCE_TRACEABILITY.md` | `b48603ebc611a9e816f62ee95c8b923831efdbecb8bcc6266d6eb02c9a763dbf` |
-| `docs/architecture/QA_AND_VALIDATION.md` | `cacf16bf2c75ce294794954aa0edb7668e40203c1bc8840d54765345a5fe5c29` |
-| `docs/architecture/SHA256SUMS.txt` | `f11dfb9abbe8ef50b17b4deabbffbe860f0674fbb57ba447f5ee5aef94e875ca` |
+| `docs/architecture/QA_AND_VALIDATION.md` | `e36882548e5425af51c4ab3a35625a74f864a026fcfb8c5530b2478bf158e9c6` |
+| `docs/architecture/SHA256SUMS.txt` | `b45377069af01a2fff64d670bd65ddbf28a0284670f77828d67526d774c502b3` |
 | `docs/architecture/TRACEABILITY.md` | `f0d147d3ee7f74fbfbf233acc2a490146ea81807e5945140ecc23ae1c9cf1e90` |
 | `docs/architecture/diagrams/academic/CHAPTER_4_1_1_COMPOSITION_VIEWPOINT.md` | `3c56093c5fc6f8af495703d17d7100c1fe8ac3a2548e1b34701244a41cd85c19` |
 | `docs/architecture/diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.3.pdf` | `(removed)` |

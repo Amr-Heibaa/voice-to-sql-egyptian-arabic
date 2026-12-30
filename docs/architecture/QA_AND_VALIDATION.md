@@ -153,3 +153,15 @@ Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges;
 | Detailed v1.1.3 | Yes | 10 | 309 | 141 | 141 / 141 | 0 | 0 |
 
 All ten detailed pages lie inside their 2400 × 1350 page. Figure 4.1, p01 and p02 were viewed; the other pages were audited, not viewed. The first run found the page subtitles still reading v1.1.2 and two p01 groups both named "Application modules"; both were fixed and the detailed file was checked again. Every text label of both `.drawio` files is present in the matching PDF and SVG renders. This is not an independent human review.
+
+**Visual and print-size inspection (30 Dec 2026, AI-assisted):** all ten detailed v1.1.3 pages were viewed as PDF renders at 1800 px width. No text is hidden or unreadable and nothing leaves a page. Cosmetic only, unchanged from v1.1.2 because the geometry is identical: a few edge labels touch a box or zone border (for example p01 E44, p02 E19, p08 E22) and some p01 module boxes are adjacent with no gap. This supersedes "the other pages were audited, not viewed" above.
+
+Print size was calculated from the smallest font, not test-printed:
+
+| Figure | Paper and width | Smallest text | Reading |
+|---|---|---|---|
+| Detailed views (19 px of 2400) | A4 landscape, 277 mm | about 6.2 pt | Too small for comfortable reading |
+| Detailed views | A3 landscape, 400 mm | about 9.0 pt | Recommended |
+| Figure 4.1 (21 px of 1600) | A4, 160 mm wide | about 6.0 pt (most labels 6.8 pt) | Small; confirm with a physical print |
+
+No physical print test was made.
