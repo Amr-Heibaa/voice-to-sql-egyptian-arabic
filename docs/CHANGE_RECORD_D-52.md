@@ -115,17 +115,32 @@ After:
 | Technical design baseline (D-43) | **APPROVED SELECTIONS (2 Dec 2026), NOT IMPLEMENTED** | Python/FastAPI; React/TypeScript/Vite; PostgreSQL; MongoDB Community Edition; approved libraries, AI providers, visualization, testing, Layered Architecture with Modular Design (designation per D-52), REST standards and Docker Compose. Final evaluation LLM version and detailed SDD choices remain open |
 ````
 
-**Change 3** (`@@ -25,0 +26 @@`)
+**Change 3** (`@@ -23 +23 @@`)
 
 Before:
 
 ````text
-(none: inserted lines)
+| Architecture design baseline (D-48, CQP-37) | **APPROVED ARCHITECTURE DESIGN DIRECTIONS (8 Dec 2026), NOT IMPLEMENTED, DEPLOYED, PUBLISHED OR VERIFIED** | AD-01–AD-16 and the Zero Mandatory Paid Dependencies constraint (SPECIFICATION.md §17.3; ARCHITECTURE.md Part A; planned verification D48-V01–V15). Open contracts and gates P-01–P-10: research LLM, API/DTO contracts, worker authentication, outbox, backup runbook, allowlists/grants, database R1-S implementation with R4/R5, free-tier/hardware checks, benchmark assets and the diagram catalogue. No view published or granted; no hardware adequacy measured. CQP-37 is **not Done**: the Draw.io artifacts and independent review are outstanding |
 ````
 
 After:
 
 ````text
+| Architecture design baseline (D-48, CQP-37) | **APPROVED ARCHITECTURE DESIGN DIRECTIONS (8 Dec 2026), NOT IMPLEMENTED, DEPLOYED, PUBLISHED OR VERIFIED** | AD-01–AD-16 and the Zero Mandatory Paid Dependencies constraint (SPECIFICATION.md §17.3; ARCHITECTURE.md Part A; planned verification D48-V01–V15). Open contracts and gates P-01–P-10: research LLM, API/DTO contracts, worker authentication, outbox, backup runbook, allowlists/grants, database R1-S implementation with R4/R5, free-tier/hardware checks, benchmark assets and the diagram catalogue. No view published or granted; no hardware adequacy measured. CQP-37 completion status: see the D-50 row below |
+````
+
+**Change 4** (`@@ -25 +25,2 @@`)
+
+Before:
+
+````text
+| Detailed architecture & security design (D-50, CQP-37) | **APPROVED DESIGN DIRECTIONS (approved 8 Dec 2026, recorded 9 Dec 2026), NOT IMPLEMENTED, DEPLOYED OR VERIFIED; CQP-37 NOT DONE** | CI-01–CI-08, IC-01–IC-09, SB-01–SB-06; `docs/architecture/`; static QA only (95 diagram checks PASS, 1 MANUAL not counted as a pass, 21/21 mutations, 67/67 edges; 46/46 D-49 contract checks, 29/29 contract mutations; RT-V01–RT-V18 planned, not executed); independent human review pending |
+````
+
+After:
+
+````text
+| Detailed architecture & security design (D-50, CQP-37) | **APPROVED DESIGN DIRECTIONS (approved 8 Dec 2026, recorded 9 Dec 2026), NOT IMPLEMENTED, DEPLOYED OR VERIFIED. CQP-37: DONE IN JIRA (15 Dec 2026), DESIGN ONLY** | CI-01–CI-08, IC-01–IC-09, SB-01–SB-06; `docs/architecture/`; static QA only (95 diagram checks PASS, 1 MANUAL not counted as a pass, 21/21 mutations, 67/67 edges; 46/46 D-49 contract checks, 29/29 contract mutations; RT-V01–RT-V18 planned, not executed). Architecture design completed and approved through PR #17 (GitHub approval, merged 9 Dec 2026); design completion does not imply implementation. **Outstanding documentation evidence:** the University Drive link and the "Reviewed OK" comment required by the CQP-37 Definition of Done are not recorded in Jira |
 | Architecture designation (D-52) | **CONFIRMED BY THE PROJECT TEAM LEADER (30 Dec 2026)** | Layered Architecture with Modular Design; terminology only, no structural change; diagrams v1.1.3 / v1.2.4; independent human review pending |
 ````
 
@@ -925,7 +940,7 @@ Use the logical services of SPECIFICATION.md §17.1 (one FastAPI application wit
 | File | SHA-256 |
 |---|---|
 | `PROJECT_EVOLUTION.md` | `88f119cbd28f554befe2632b75f31e22c7fb1f394343a2c0ff44f07a96ae877b` |
-| `PROJECT_STATUS.md` | `510af9913e8a0016f8b71bb25f9dc02aebc336c3b28775b89cbef2785f9e1ef0` |
+| `PROJECT_STATUS.md` | `36bd9fbe34f567d97c0dc39796fd0be8f018ae23329b6d74970aa445c1b6d56e` |
 | `docs/ARCHITECTURE.md` | `3988492df6b580ff3cc2a6bf56d53ca4dcfe5a93d2de5cd69397ed8b3c8174c6` |
 | `docs/README.md` | `4c93b7391092b1be201ab32bfe091eccf1b4ad04244632bc1e9439ccb96c4da2` |
 | `docs/SPECIFICATION.md` | `3641a19a9b4a4278604707026905d8da1bcb074f0eca2702a5e3f3741f83fca3` |
@@ -961,3 +976,17 @@ This record and `CHANGE_PATCH_D-52.diff` are excluded (self-reference). The patc
 ## 8. Review status
 
 Static checks were run by an AI agent. Independent human review is **not performed**; an AI agent does not approve or merge. Not implementation or verification evidence.
+
+## 9. CQP-37 status reconciliation (separate from the terminology change)
+
+This is a status-only correction in `PROJECT_STATUS.md`, approved by the Project Team Leader on 30 December 2026 and carried in the same pull request. It is not part of the D-52 architecture designation and changes no design.
+
+| Item | Evidence |
+|---|---|
+| Jira status | CQP-37 moved from To Do to Done on 15 December 2026 |
+| Architecture design | PR #17 approved on GitHub (`abdallahjr111`, no written review comment) and merged on 9 December 2026 |
+| Implementation | None implied |
+| Not satisfied: University Drive link | Not recorded on CQP-37 |
+| Not satisfied: "Reviewed OK" comment | Not recorded on CQP-37 |
+
+The two missing items are not treated as met. Jira was not changed. `docs/architecture/QA_AND_VALIDATION.md` keeps its 9 December statement that CQP-37 was not Done as a dated record.
