@@ -88,4 +88,4 @@ An optional external language-model provider (Gemini) can be enabled for compari
 
 ## Limitations
 
-This viewpoint fixes the logical decomposition only. Wire formats, physical schemas, grants, certificates and capacity are open contracts. None of the planned verification checks has been executed. The previous version of the figure (v1.2.3, same geometry, two labels differ) opened without repair prompts in the free draw.io web editor (version 32.8.3, local device mode; see ../../QA_AND_VALIDATION.md section 6). This was an AI-assisted session, not an independent human review, which is still pending.
+This viewpoint fixes the logical decomposition only. Wire formats, physical schemas, grants, certificates and capacity are open contracts. None of the planned verification checks has been executed. The figure opened without repair prompts in the free draw.io web editor (version 32.8.3, local device mode; see ../../QA_AND_VALIDATION.md section 6). This was an AI-assisted session, not an independent human review, which is still pending.

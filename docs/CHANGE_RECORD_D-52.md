@@ -28,7 +28,7 @@ This is a terminology and architectural-description refinement, not a structural
 | "single monolithic database" | "single combined database" |
 | Figure 4.1 layer 3: "Application Layer: Modular Monolith" | "Application Layer (Modular)" |
 | Figure 4.1 subtitle: "Layered modular monolith" | "Layered Architecture with Modular Design" |
-| Detailed p01: "Modular monolith" | "Application modules" |
+| Detailed p01: "Modular monolith" | "Layered application" |
 | Detailed p02: "FastAPI Modular Monolith" | "FastAPI: Layered Architecture with Modular Design" |
 
 **Retained on purpose:** earlier change records and patches, and the D-43 row in PROJECT_EVOLUTION.md, record what was decided at the time. Records are not rewritten.
@@ -39,10 +39,10 @@ This is a terminology and architectural-description refinement, not a structural
 
 | File | SHA-256 |
 |---|---|
-| `docs/architecture/diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `832a9c242095069e6b054edece4ba2dcabb285d42e3dd4eea0244fa81013a09d` |
+| `docs/architecture/diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `51d822aaac9d2edebe9368d84bae89634c05b9308217428fc2f1fae7d1a025b5` |
 | `docs/architecture/diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.drawio` | `2ec8ec66743bbb921790d66e9768b1ad95c0ff01dce637297b8127d42fa075c2` |
 
-They replace v1.1.2 (`b0c57b40…3ada`) and v1.2.3 (`834f7ab5…2423`), which remain in Git history. Label changes only; see architecture/QA_AND_VALIDATION.md §8. The native draw.io check was not repeated on the new versions.
+They replace v1.1.2 (`b0c57b40…3ada`) and v1.2.3 (`834f7ab5…2423`), which remain in Git history. Label changes only (including the version in the page subtitles); see architecture/QA_AND_VALIDATION.md §8 for the native draw.io check of these versions.
 
 ## 5. Marked-block hashes
 
@@ -496,10 +496,10 @@ After:
 ````text
 ## 6. Native draw.io validation (9 Dec 2026, AI-assisted session, on v1.1.2 / v1.2.3)
 
-This session was run on the versions before D-52 and has **not** been repeated on v1.1.3 / v1.2.4.
+This session was run on the versions before D-52. The check of v1.1.3 / v1.2.4 is in §8.
 ````
 
-**Change 4** (`@@ -138,2 +139,8 @@`)
+**Change 4** (`@@ -138,2 +139,17 @@`)
 
 Before:
 
@@ -511,14 +511,23 @@ Before:
 After:
 
 ````text
-| `diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `832a9c242095069e6b054edece4ba2dcabb285d42e3dd4eea0244fa81013a09d` |
+| `diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `51d822aaac9d2edebe9368d84bae89634c05b9308217428fc2f1fae7d1a025b5` |
 | `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.drawio` | `2ec8ec66743bbb921790d66e9768b1ad95c0ff01dce637297b8127d42fa075c2` |
 
 ## 8. D-52 designation refinement (30 Dec 2026)
 
-v1.1.3 and v1.2.4 are generated from the same models with label changes only: two labels in the detailed views (p01 application group, p02 TB-03 title) and two in Figure 4.1 (layer 3 title, subtitle). Before the change, the v1.1.2 and v1.2.3 models were rebuilt and reproduced the committed `.drawio` files byte for byte; the new files differ from them in those four lines only.
+v1.1.3 and v1.2.4 are generated from the same models with label changes only: in the detailed views the p01 application group title, the p02 TB-03 title and the version in the ten page subtitles; in Figure 4.1 the layer 3 title and the subtitle. Cell ids, geometry, styles and connector endpoints are identical to the previous versions. Before the change, the v1.1.2 and v1.2.3 models were rebuilt and reproduced the committed `.drawio` files byte for byte; the new files differ from them in those labels only.
 
-Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges; `mutate.js` 21/21; `voice_contract_check.js` 46/46; `voice_contract_mutate.js` 29/29; render QA 0 route errors, overflows or label overlaps; visual audit totals unchanged (the same 8 detailed observations, 0 academic). Not re-run: the native draw.io session in §6.
+Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges; `mutate.js` 21/21; `voice_contract_check.js` 46/46; `voice_contract_mutate.js` 29/29; render QA 0 route errors, overflows or label overlaps; visual audit totals unchanged (the same 8 detailed observations, 0 academic).
+
+**Native draw.io check (30 Dec 2026, AI-assisted, free web editor 33.0.9 in device mode, files read from the pushed branch):**
+
+| File | Opens without repair | Pages | Vertices | Edges | Endpoints match the file | Dangling | In-editor audit issues |
+|---|---|---|---|---|---|---|---|
+| Academic v1.2.4 | Yes | 1 | 29 | 15 | 15 / 15 | 0 | 0 |
+| Detailed v1.1.3 | Yes | 10 | 309 | 141 | 141 / 141 | 0 | 0 |
+
+All ten detailed pages lie inside their 2400 × 1350 page. Figure 4.1, p01 and p02 were viewed; the other pages were audited, not viewed. The first run found the page subtitles still reading v1.1.2 and two p01 groups both named "Application modules"; both were fixed and the detailed file was checked again. Every text label of both `.drawio` files is present in the matching PDF and SVG renders. This is not an independent human review.
 ````
 
 ### `docs/architecture/TRACEABILITY.md`
@@ -667,20 +676,6 @@ After:
 | Concern | Engineering reference (`ClearQuery_Architecture_v1.1.3.drawio`) |
 ````
 
-**Change 8** (`@@ -91 +91 @@`)
-
-Before:
-
-````text
-This viewpoint fixes the logical decomposition only. Wire formats, physical schemas, grants, certificates and capacity are open contracts. None of the planned verification checks has been executed. The figure opened without repair prompts in the free draw.io web editor (version 32.8.3, local device mode; see ../../QA_AND_VALIDATION.md section 6). This was an AI-assisted session, not an independent human review, which is still pending.
-````
-
-After:
-
-````text
-This viewpoint fixes the logical decomposition only. Wire formats, physical schemas, grants, certificates and capacity are open contracts. None of the planned verification checks has been executed. The previous version of the figure (v1.2.3, same geometry, two labels differ) opened without repair prompts in the free draw.io web editor (version 32.8.3, local device mode; see ../../QA_AND_VALIDATION.md section 6). This was an AI-assisted session, not an independent human review, which is still pending.
-````
-
 ### `docs/architecture/scripts/academic/a4.js`
 
 **Change 1** (`@@ -5 +5 @@`)
@@ -791,6 +786,20 @@ After:
 const NAME = process.argv[4] || 'ClearQuery_Architecture_v1.1.3';
 ````
 
+**Change 2** (`@@ -48 +48 @@`)
+
+Before:
+
+````text
+  if (n.kind === 'title') return `<div style="text-align:left"><b style="font-size:34px;color:${NAVY}">${esc(p.no)} · ${esc(p.title)}</b><br/><span style="font-size:${MINF}px;color:#4A5873">${esc(TITLE)}${p.w < 2000 ? " — planned target design (CQP-37 v1.1)" : " — CQP-37 Architecture v1.1.2 · planned target design, not implementation, deployment or test evidence · draft for independent human review"}</span></div>`;
+````
+
+After:
+
+````text
+  if (n.kind === 'title') return `<div style="text-align:left"><b style="font-size:34px;color:${NAVY}">${esc(p.no)} · ${esc(p.title)}</b><br/><span style="font-size:${MINF}px;color:#4A5873">${esc(TITLE)}${p.w < 2000 ? " — planned target design (CQP-37 v1.1)" : " — CQP-37 Architecture v1.1.3 · planned target design, not implementation, deployment or test evidence · draft for independent human review"}</span></div>`;
+````
+
 ### `docs/architecture/scripts/detailed/check.js`
 
 **Change 1** (`@@ -9 +9 @@`)
@@ -834,7 +843,7 @@ Before:
 After:
 
 ````text
-  g('mono', 550, 430, 1010, 380, 'Application modules', { refs: ['Instrumented components'] });
+  g('mono', 550, 430, 1010, 380, 'Layered application', { refs: ['Instrumented components'] });
 ````
 
 **Change 3** (`@@ -116 +116 @@`)
@@ -910,27 +919,27 @@ Use the logical services of SPECIFICATION.md §17.1 (one FastAPI application wit
 | `docs/SPECIFICATION.md` | `3641a19a9b4a4278604707026905d8da1bcb074f0eca2702a5e3f3741f83fca3` |
 | `docs/architecture/COMPONENT_CATALOG.md` | `6c8c381330d1122009fea499d8e379261bfd28259565e4a014b0d145124cf9fb` |
 | `docs/architecture/D49_CONFORMANCE_TRACEABILITY.md` | `b48603ebc611a9e816f62ee95c8b923831efdbecb8bcc6266d6eb02c9a763dbf` |
-| `docs/architecture/QA_AND_VALIDATION.md` | `347ae2dc4abec49856310ad088129ba65fd319ba19d3786fc2ecc80b7916d403` |
-| `docs/architecture/SHA256SUMS.txt` | `750bcfcbf15f1e05d795f4dbb4313c349a36a636fe024c1ae28009ee9c8f9e6b` |
+| `docs/architecture/QA_AND_VALIDATION.md` | `cacf16bf2c75ce294794954aa0edb7668e40203c1bc8840d54765345a5fe5c29` |
+| `docs/architecture/SHA256SUMS.txt` | `f11dfb9abbe8ef50b17b4deabbffbe860f0674fbb57ba447f5ee5aef94e875ca` |
 | `docs/architecture/TRACEABILITY.md` | `f0d147d3ee7f74fbfbf233acc2a490146ea81807e5945140ecc23ae1c9cf1e90` |
-| `docs/architecture/diagrams/academic/CHAPTER_4_1_1_COMPOSITION_VIEWPOINT.md` | `d1cf7f1a46f74e7dc07e16360ce0e1ec701efe73015a01d6073272a86183f40e` |
+| `docs/architecture/diagrams/academic/CHAPTER_4_1_1_COMPOSITION_VIEWPOINT.md` | `3c56093c5fc6f8af495703d17d7100c1fe8ac3a2548e1b34701244a41cd85c19` |
 | `docs/architecture/diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.3.pdf` | `(removed)` |
 | `docs/architecture/diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.drawio` | `2ec8ec66743bbb921790d66e9768b1ad95c0ff01dce637297b8127d42fa075c2` |
 | `docs/architecture/diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.pdf` | `8ebfa9e85dd0083065253af5263bb2e92801a4142d9236d8b67e75d3d585dffa` |
 | `docs/architecture/diagrams/academic/Figure_4.1_System_Architecture.png` | `8d9621ed8450eecc4f5bafe11a573588ded799a10489f1abc70e8779edc23b8a` |
 | `docs/architecture/diagrams/academic/Figure_4.1_System_Architecture.svg` | `e013cdfbafc096d749b2d78c3e323615156c56d1a95ffe18dc851a7fb8e58337` |
-| `docs/architecture/diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `832a9c242095069e6b054edece4ba2dcabb285d42e3dd4eea0244fa81013a09d` |
-| `docs/architecture/diagrams/detailed/ClearQuery_Architecture_v1.1.3.pdf` | `2827d3129af895e360a094f4a8b62b25d80cf66d83a9a68ff26222c0db7015b8` |
-| `docs/architecture/diagrams/detailed/png/01_Full_System_Architecture.png` | `342c156a72ce513370d9213b514e781304d8ce401f294ed3c77c93f1df5c764a` |
-| `docs/architecture/diagrams/detailed/png/07_Security_and_Trust_Boundaries.png` | `1b8762924fdb74161e3e07bb6ffeceaaffc76c707a9b7bd83625d2f5e1a9d210` |
-| `docs/architecture/diagrams/detailed/png/08_Deployment_and_Infrastructure.png` | `2e66a999cf63b9a88f0fef3cfb960d0d6835b89f0b5f206938a3fd7a577a4898` |
+| `docs/architecture/diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `51d822aaac9d2edebe9368d84bae89634c05b9308217428fc2f1fae7d1a025b5` |
+| `docs/architecture/diagrams/detailed/ClearQuery_Architecture_v1.1.3.pdf` | `3aa67101cd93c77edd876b34c3c15e77514a11b77f4fbf2fce8afff78fe93d65` |
+| `docs/architecture/diagrams/detailed/png/01_Full_System_Architecture.png` | `c1ed592aa28f63489beccef10a7abef31f0bc48c3d78ee7d45a6a25410c8c20d` |
+| `docs/architecture/diagrams/detailed/png/07_Security_and_Trust_Boundaries.png` | `3ece1c55adfe6f6f843ff3c3c936f63a0f65c57389d7eaf6120ee068feb50ae4` |
+| `docs/architecture/diagrams/detailed/png/08_Deployment_and_Infrastructure.png` | `42a92601f923b9701bbcb1b24620327bce0f1edcd63298a8165a72be6e1e6a9b` |
 | `docs/architecture/scripts/academic/a4.js` | `8948a8fb1fb82810d3c5ec00ec9cbf6e9b62cea9a3b1bdaaf8be103ba268994d` |
 | `docs/architecture/scripts/academic/academic_model.js` | `60dcdaff19f835a477e75aeb9bc50e5c9a0217cb80abe5697ba8c5861add0db3` |
 | `docs/architecture/scripts/academic/build.js` | `85cdc7206bb450cac92248d28dc528cceee3f3155454e7f1aa75a6a7f0001cd9` |
 | `docs/architecture/scripts/academic/render.js` | `9d82166e2e5ca56a16d4696de8336c015e3c835cbacba8a83a92d37e3b437b51` |
-| `docs/architecture/scripts/detailed/build.js` | `4a9e79f3236054d0ac9c3ede2e3bcfcd6df41cb4447d3d85d6b79a284c587be2` |
+| `docs/architecture/scripts/detailed/build.js` | `fd52b5f1f10248862527dd0074ffcb19dc05d8d944c699c0d606e356b532a70b` |
 | `docs/architecture/scripts/detailed/check.js` | `053c52f169aba0d461622e8b3cbd0891117a2016f5ec59ce200e15d480839794` |
-| `docs/architecture/scripts/detailed/model.js` | `f6983016ab5c06c6e98769dc16a62311fd3a5cb0e55b81a605bbe0f5b9909a1f` |
+| `docs/architecture/scripts/detailed/model.js` | `374f85dbd2246e67b64390d896a703275d163e212c183736fcfe016e7fa80277` |
 | `docs/architecture/scripts/detailed/mutate.js` | `cfa508f0e949eee08dc59bc839b7a115ed5a48b5121c3c671120752b6a938e44` |
 | `docs/architecture/scripts/detailed/render.js` | `92273d342c3b281593beed62f2fd909f931259c738eba2322f6782ac338709f1` |
 | `docs/diagrams/SEQUENCE_DIAGRAM_GUIDE.md` | `db7f468bb541a9ab989027383ff91bf685fd33401e1863c7f981ab6d2c7387b5` |

@@ -117,7 +117,7 @@ Reproducibility was checked in a simulated `docs/architecture/` layout with no `
 
 ## 6. Native draw.io validation (9 Dec 2026, AI-assisted session, on v1.1.2 / v1.2.3)
 
-This session was run on the versions before D-52 and has **not** been repeated on v1.1.3 / v1.2.4.
+This session was run on the versions before D-52. The check of v1.1.3 / v1.2.4 is in §8.
 
 Editor: the official free draw.io web editor 32.8.3 in device mode, in the built-in browser pane of the Claude desktop app. No cloud storage and no export service were used, nothing was installed, and nothing was saved from the editor. Each file's SHA-256 was computed in the page and matched the file on disk before opening.
 
@@ -136,11 +136,20 @@ Editor: the official free draw.io web editor 32.8.3 in device mode, in the built
 
 | File | SHA-256 |
 |---|---|
-| `diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `832a9c242095069e6b054edece4ba2dcabb285d42e3dd4eea0244fa81013a09d` |
+| `diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `51d822aaac9d2edebe9368d84bae89634c05b9308217428fc2f1fae7d1a025b5` |
 | `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.drawio` | `2ec8ec66743bbb921790d66e9768b1ad95c0ff01dce637297b8127d42fa075c2` |
 
 ## 8. D-52 designation refinement (30 Dec 2026)
 
-v1.1.3 and v1.2.4 are generated from the same models with label changes only: two labels in the detailed views (p01 application group, p02 TB-03 title) and two in Figure 4.1 (layer 3 title, subtitle). Before the change, the v1.1.2 and v1.2.3 models were rebuilt and reproduced the committed `.drawio` files byte for byte; the new files differ from them in those four lines only.
+v1.1.3 and v1.2.4 are generated from the same models with label changes only: in the detailed views the p01 application group title, the p02 TB-03 title and the version in the ten page subtitles; in Figure 4.1 the layer 3 title and the subtitle. Cell ids, geometry, styles and connector endpoints are identical to the previous versions. Before the change, the v1.1.2 and v1.2.3 models were rebuilt and reproduced the committed `.drawio` files byte for byte; the new files differ from them in those labels only.
 
-Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges; `mutate.js` 21/21; `voice_contract_check.js` 46/46; `voice_contract_mutate.js` 29/29; render QA 0 route errors, overflows or label overlaps; visual audit totals unchanged (the same 8 detailed observations, 0 academic). Not re-run: the native draw.io session in §6.
+Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges; `mutate.js` 21/21; `voice_contract_check.js` 46/46; `voice_contract_mutate.js` 29/29; render QA 0 route errors, overflows or label overlaps; visual audit totals unchanged (the same 8 detailed observations, 0 academic).
+
+**Native draw.io check (30 Dec 2026, AI-assisted, free web editor 33.0.9 in device mode, files read from the pushed branch):**
+
+| File | Opens without repair | Pages | Vertices | Edges | Endpoints match the file | Dangling | In-editor audit issues |
+|---|---|---|---|---|---|---|---|
+| Academic v1.2.4 | Yes | 1 | 29 | 15 | 15 / 15 | 0 | 0 |
+| Detailed v1.1.3 | Yes | 10 | 309 | 141 | 141 / 141 | 0 | 0 |
+
+All ten detailed pages lie inside their 2400 × 1350 page. Figure 4.1, p01 and p02 were viewed; the other pages were audited, not viewed. The first run found the page subtitles still reading v1.1.2 and two p01 groups both named "Application modules"; both were fixed and the detailed file was checked again. Every text label of both `.drawio` files is present in the matching PDF and SVG renders. This is not an independent human review.
