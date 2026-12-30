@@ -1,7 +1,7 @@
 # D-50 — Static QA, mutation and native validation results
 
 Project: *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* · CQP-37 · 9 Dec 2026
-Scope: Engineering v1.1.2, Academic v1.2.3, Master Pack v1.0.1 (OpenAPI `1.0.0-draft.5`). All results were produced locally with Node 24 and are real outputs. Raw results are kept as JSON under `evidence/`; a fresh run writes to a scratch folder set by `CQ_WORK`.
+Scope: Engineering v1.1.3, Academic v1.2.4 (D-52 relabelled v1.1.2 / v1.2.3; see §8), Master Pack v1.0.1 (OpenAPI `1.0.0-draft.5`). All results were produced locally with Node 24 and are real outputs. Raw results are kept as JSON under `evidence/`; a fresh run writes to a scratch folder set by `CQ_WORK`.
 **This is design QA only.** Nothing has been implemented, deployed, penetration-tested, restore-tested, benchmarked, licence-verified or evaluated. CQP-37 is not Done.
 
 ## 1. Summary
@@ -102,7 +102,6 @@ Each mutation runs on a scratch copy; the source files are never modified.
 ## 5. Reproduce
 
 ```bash
-cd ClearQuery_CQP37_Architecture_v1.1.2/scripts
 # from docs/architecture/scripts/detailed (repository layout); CQ_WORK is an empty scratch folder outside the repository
 export CQ_WORK=$SCRATCH/w
 node check.js ../../diagrams/detailed ../../COMMUNICATION_EDGE_CATALOG.csv ../../../SPECIFICATION.md
@@ -116,7 +115,9 @@ Reproducibility was checked in a simulated `docs/architecture/` layout with no `
 
 `render.js` / `a4.js` need a local Chrome or Chromium; the exports are headless-Chrome renders, not draw.io exports.
 
-## 6. Native draw.io validation (9 Dec 2026, AI-assisted session)
+## 6. Native draw.io validation (9 Dec 2026, AI-assisted session, on v1.1.2 / v1.2.3)
+
+This session was run on the versions before D-52 and has **not** been repeated on v1.1.3 / v1.2.4.
 
 Editor: the official free draw.io web editor 32.8.3 in device mode, in the built-in browser pane of the Claude desktop app. No cloud storage and no export service were used, nothing was installed, and nothing was saved from the editor. Each file's SHA-256 was computed in the page and matched the file on disk before opening.
 
@@ -135,5 +136,11 @@ Editor: the official free draw.io web editor 32.8.3 in device mode, in the built
 
 | File | SHA-256 |
 |---|---|
-| `diagrams/detailed/ClearQuery_Architecture_v1.1.2.drawio` | `b0c57b407df819bc2dedbee958d397e03caca12a097cdbdd4e312a6e61983ada` |
-| `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.3.drawio` | `834f7ab5c2a40d2910db0c6802ff24f34d7b929bb8c96a0e2a8642ad11f02423` |
+| `diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `832a9c242095069e6b054edece4ba2dcabb285d42e3dd4eea0244fa81013a09d` |
+| `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.drawio` | `2ec8ec66743bbb921790d66e9768b1ad95c0ff01dce637297b8127d42fa075c2` |
+
+## 8. D-52 designation refinement (30 Dec 2026)
+
+v1.1.3 and v1.2.4 are generated from the same models with label changes only: two labels in the detailed views (p01 application group, p02 TB-03 title) and two in Figure 4.1 (layer 3 title, subtitle). Before the change, the v1.1.2 and v1.2.3 models were rebuilt and reproduced the committed `.drawio` files byte for byte; the new files differ from them in those four lines only.
+
+Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges; `mutate.js` 21/21; `voice_contract_check.js` 46/46; `voice_contract_mutate.js` 29/29; render QA 0 route errors, overflows or label overlaps; visual audit totals unchanged (the same 8 detailed observations, 0 academic). Not re-run: the native draw.io session in §6.

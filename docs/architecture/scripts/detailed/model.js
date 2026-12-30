@@ -1,4 +1,4 @@
-// ClearQuery CQP-37 architecture model v1.1.2 (D-49 voice input: E66/E67) — single source for all ten pages.
+// ClearQuery CQP-37 architecture model v1.1.3 (D-49 voice input: E66/E67; D-52 architecture designation labels) — single source for all ten pages.
 // Coordinates are absolute logical units (multiples of 10). refs = CSV endpoint names a node stands for (used by check.js).
 'use strict';
 const W = 2400, H = 1350;
@@ -58,7 +58,7 @@ page('01', 'Full System Architecture', ({ n, z, g, e }) => {
   z('tb03', 'TB-03', 530, 290, 1040, 530, 'TB-03 Application (one FastAPI process)');
   n('llm', 'app', 1050, 330, 250, 80, 'Unified LLM provider', '', { refs: R.llm, fs: 22 });
   n('asr', 'app', 1310, 330, 250, 80, 'Local ASR adapter', '', { refs: R.asr, fs: 22 });
-  g('mono', 550, 430, 1010, 380, 'Modular monolith', { refs: ['Instrumented components'] });
+  g('mono', 550, 430, 1010, 380, 'Application modules', { refs: ['Instrumented components'] });
   n('api', 'app', 560, 480, 150, 120, 'FastAPI API', 'REST /api/v1', { refs: R.api, fs: 22 });
   n('c01', 'mod', 560, 640, 150, 150, 'C01 auth_workspace', '① authorization gate', { refs: R.c01, cid: 'C01', fs: 22, role: 'auth_gate' });
   g('mods', 820, 470, 720, 330, 'Application modules', { refs: ['Application modules'] });
@@ -113,7 +113,7 @@ page('01', 'Full System Architecture', ({ n, z, g, e }) => {
 
 // ---------------------------------------------------------------- page 02
 page('02', 'Backend Component Architecture', ({ n, z, g, e }) => {
-  z('tb03', 'TB-03', 30, 110, 1560, 1060, 'TB-03 Application — FastAPI Modular Monolith (one process; typed Python Protocols + Pydantic v2 DTOs; CI-03)');
+  z('tb03', 'TB-03', 30, 110, 1560, 1060, 'TB-03 Application — FastAPI: Layered Architecture with Modular Design (one process; typed Python Protocols + Pydantic v2 DTOs; CI-03)');
   n('api', 'app', 60, 500, 240, 200, 'FastAPI API (routing)', 'REST /api/v1 · OpenAPI (CI-01, CI-07); business outcomes separate from HTTP errors (CI-04); correlation IDs, idempotency, conflict checks (CI-08)', { refs: R.api });
   [
     ['c01', 'C01 auth_workspace', 'I01 / I02 · mandatory gate for protected routes'], ['c03', 'C03 analytics_orchestrator', 'I04 · Ask Data pipeline'],

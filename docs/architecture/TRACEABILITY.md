@@ -29,7 +29,7 @@ The third column says where each item is drawn.
 | Direction | Pages | Visible control on the drawings |
 |---|---|---|
 | AD-01 | 03, 08, 09 | Local Ollama/Faster-Whisper; Gemini optional and off; matched research provider |
-| AD-02 | 01, 02, 07 | REST /api/v1 + typed in-process ports I01–I24 (modular monolith) |
+| AD-02 | 01, 02, 07 | REST /api/v1 + typed in-process ports I01–I24 (one FastAPI application) |
 | AD-03 | 01, 07, 08 | Nginx sole entry; local Compose; per-zone networks |
 | AD-04 | 05, 07, 08 | Isolated Admin Worker, mTLS, exclusive db_manager, single outstanding mutation |
 | AD-05 | 05, 10 | Mutation + receipt + outbox in one transaction; relay retries delivery only |
@@ -150,10 +150,10 @@ P-06 and P-07 keep their conditions: the database owner's implementation of R1-S
 
 ## 8. Figure captions (for the SDD figure list)
 
-**Figure 4.1 System Architecture (Composition Viewpoint)** (`diagrams/academic/`). Simplified portrait figure for the chapter body: the layered modular monolith with C01–C11, the eight trust zones and the essential permitted relationships. No edge IDs, endpoints, DTOs or procedures. Pages 01–10 below are the engineering reference (landscape, full page or appendix).
+**Figure 4.1 System Architecture (Composition Viewpoint)** (`diagrams/academic/`). Simplified portrait figure for the chapter body: the Layered Architecture with Modular Design, with C01–C11, the eight trust zones and the essential permitted relationships. No edge IDs, endpoints, DTOs or procedures. Pages 01–10 below are the engineering reference (landscape, full page or appendix).
 
 
-1. **Full System Architecture.** Overview of the eight trust zones, the FastAPI modular monolith with C01–C08 and C10, the operations and research entrypoints C09 and C11, and grouped catalogue aliases.
+1. **Full System Architecture.** Overview of the eight trust zones, the FastAPI application with C01–C08 and C10, the operations and research entrypoints C09 and C11, and grouped catalogue aliases.
 2. **Backend Component Architecture.** API routing to the modules through typed ports I01–I24, the shared job coordinator, and separate entrypoints.
 3. **AI & Analytics Pipeline.** The Ask Data path is anchored on the confirmed Arabic q_ar. Typed input skips ASR and the editable draft. Clarify loops once and otherwise ends in Abstain. Only an Answer decision opens the SQL gate, and rows come back only through C10 on approved read-only views.
 4. **Schema Design & Approval Architecture.** Typed or spoken (D-49, E66), proposal-only design versions; every new version, including a direct Admin edit, is revalidated; exact-version review with separate approve, request-changes and reject branches; publication is a separate explicit metadata-only action after approval. No DDL.

@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const [OUT, CSV, DECSRC, SCR] = process.argv.slice(2).map(p => path.resolve(p));
-const FILE = process.env.CQ_DRAWIO || 'ClearQuery_Architecture_v1.1.2.drawio';
+const FILE = process.env.CQ_DRAWIO || 'ClearQuery_Architecture_v1.1.3.drawio';
 const WORK = process.env.CQ_WORK ? path.resolve(process.env.CQ_WORK) : path.join(OUT, '_work');
 const base = fs.readFileSync(path.join(OUT, FILE), 'utf8');
 

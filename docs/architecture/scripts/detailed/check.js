@@ -6,7 +6,7 @@ const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const WORK = process.env.CQ_WORK ? path.resolve(process.env.CQ_WORK) : path.join(OUT, '_work');
 const CSV = process.argv[3] || path.join(WORK, 'COMMUNICATION_EDGE_CATALOG.csv');
 const DECSRC = process.argv[4];
-const xml = fs.readFileSync(path.join(OUT, process.env.CQ_DRAWIO || 'ClearQuery_Architecture_v1.1.2.drawio'), 'utf8');
+const xml = fs.readFileSync(path.join(OUT, process.env.CQ_DRAWIO || 'ClearQuery_Architecture_v1.1.3.drawio'), 'utf8');
 const res = []; let fails = 0;
 const ok = (name, pass, detail = '', group = 'structural') => { res.push({ name, pass, detail, group }); if (!pass) fails++; };
 const manual = (name, detail) => res.push({ name, pass: null, detail, group: 'manual review, not an automated pass' });

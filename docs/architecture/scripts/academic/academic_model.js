@@ -1,4 +1,4 @@
-// Figure 4.1 (v1.2.3; D-49 label only: Schema Design input is voice and text; same components, layout and relationships as v1.2.2): simplified academic System Architecture for SDD Chapter 4.1.1.
+// Figure 4.1 (v1.2.4: D-52 designation labels; v1.2.3: D-49 label only: Schema Design input is voice and text; same components, layout and relationships as v1.2.2): simplified academic System Architecture for SDD Chapter 4.1.1.
 // Portrait A4 text block: 1000 x 1450 units placed 6.3 in wide => 1 unit = 0.4536 pt; min text 21 units = 9.5 pt.
 // Five layers; human-readable names only (canonical IDs are mapped in Chapter_4_1_1_Composition_Viewpoint_Draft.md).
 'use strict';
@@ -23,8 +23,8 @@ n('nginx', 'app', C[0], 370, CW, 100, 'Nginx', 'single entry point');
 n('api', 'app', C[1], 370, CW, 100, 'FastAPI REST', 'request routing');
 n('auth', 'mod', C[2], 370, CW, 100, 'Auth and Workspace', 'authentication, RBAC, workspace');
 
-// 3 Application: modular monolith
-g('L3', 20, 510, 960, 470, '3  Application Layer: Modular Monolith');
+// 3 Application: functional modules
+g('L3', 20, 510, 960, 470, '3  Application Layer (Modular)');
 n('ana', 'mod', K[0], 550, K[2] + KW - K[0], 100, 'Analytics Orchestrator', 'BIR and ambiguity resolution: Answer / Clarify / Abstain', { tone: 'warn' });
 n('sdo', 'mod', K[3], 550, KW, 100, 'Schema Design Orchestrator');
 n('gw', 'mod', K[0], 690, KW, 130, 'Safe SQL Gateway', 'read-only, validated SQL');
@@ -65,5 +65,5 @@ e('r13', 'aud', 'mongo', 'audit read-only', { srcSides: [1], dstSides: [3] });
 e('r14', 'load', 'pg', 'import', { srcSides: [3], dstSides: [1] });
 e('r15', 'eval', 'snap');
 
-const P = [{ no: 'Figure 4.1', id: 'a01', title: 'System Architecture', head: ['ClearQuery System Architecture', 'Layered modular monolith · planned target design'], w: W, h: H, nodes, edges }];
+const P = [{ no: 'Figure 4.1', id: 'a01', title: 'System Architecture', head: ['ClearQuery System Architecture', 'Layered Architecture with Modular Design · planned target design'], w: W, h: H, nodes, edges }];
 module.exports = { P, W, H, TITLE, FONTS: { edge: 21, min: 21, cont: 22 } };

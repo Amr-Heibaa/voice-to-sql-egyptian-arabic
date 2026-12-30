@@ -22,7 +22,7 @@ for (const p of pages) {
   execFileSync(CHROME, [...base, `--window-size=${p.w},${p.h}`, `--force-device-scale-factor=${SCALE}`, '--virtual-time-budget=3000', `--screenshot=${png}`, url(html)], { stdio: 'ignore' });
   qa[p.id].png = { file: path.relative(OUT, png), size: pngSize(png) };
 }
-const pdf = path.join(OUT, (process.argv[4] || 'ClearQuery_Architecture_v1.1.2') + '.pdf');
+const pdf = path.join(OUT, (process.argv[4] || 'ClearQuery_Architecture_v1.1.3') + '.pdf');
 execFileSync(CHROME, [...base, '--no-pdf-header-footer', '--virtual-time-budget=5000', `--print-to-pdf=${pdf}`, url(path.join(WORK, 'all.html'))], { stdio: 'ignore' });
 const pdfPages = (fs.readFileSync(pdf, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
 fs.writeFileSync(path.join(WORK, 'render_qa.json'), JSON.stringify({ chrome: CHROME, scale: SCALE, pdf: { file: path.basename(pdf), pages: pdfPages, bytes: fs.statSync(pdf).size }, pages: qa }, null, 1));
