@@ -45,7 +45,7 @@ function legendCompact() {
 }
 function nodeHtml(p, n) {
   const fs_ = Math.max(n.fs || 17, MINF);
-  if (n.kind === 'title') return `<div style="text-align:left"><b style="font-size:34px;color:${NAVY}">${esc(p.no)} · ${esc(p.title)}</b><br/><span style="font-size:${MINF}px;color:#4A5873">${esc(TITLE)}${p.w < 2000 ? " — planned target design (CQP-37 v1.1)" : " — CQP-37 Architecture v1.1.2 · planned target design, not implementation, deployment or test evidence · draft for independent human review"}</span></div>`;
+  if (n.kind === 'title') return `<div style="text-align:left"><b style="font-size:34px;color:${NAVY}">${esc(p.no)} · ${esc(p.title)}</b><br/><span style="font-size:${MINF}px;color:#4A5873">${esc(TITLE)}${p.w < 2000 ? " — planned target design (CQP-37 v1.1)" : " — CQP-37 Architecture v1.1.3 · planned target design, not implementation, deployment or test evidence · draft for independent human review"}</span></div>`;
   if (n.kind === 'legend') return p.no === '01' ? legendHtml() : legendCompact();
   if (isCont(n)) return wbr(n.t);
   if (n.kind === 'note' || n.kind === 'deny') {

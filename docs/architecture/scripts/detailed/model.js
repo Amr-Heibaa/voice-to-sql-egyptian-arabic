@@ -58,7 +58,7 @@ page('01', 'Full System Architecture', ({ n, z, g, e }) => {
   z('tb03', 'TB-03', 530, 290, 1040, 530, 'TB-03 Application (one FastAPI process)');
   n('llm', 'app', 1050, 330, 250, 80, 'Unified LLM provider', '', { refs: R.llm, fs: 22 });
   n('asr', 'app', 1310, 330, 250, 80, 'Local ASR adapter', '', { refs: R.asr, fs: 22 });
-  g('mono', 550, 430, 1010, 380, 'Application modules', { refs: ['Instrumented components'] });
+  g('mono', 550, 430, 1010, 380, 'Layered application', { refs: ['Instrumented components'] });
   n('api', 'app', 560, 480, 150, 120, 'FastAPI API', 'REST /api/v1', { refs: R.api, fs: 22 });
   n('c01', 'mod', 560, 640, 150, 150, 'C01 auth_workspace', '① authorization gate', { refs: R.c01, cid: 'C01', fs: 22, role: 'auth_gate' });
   g('mods', 820, 470, 720, 330, 'Application modules', { refs: ['Application modules'] });
