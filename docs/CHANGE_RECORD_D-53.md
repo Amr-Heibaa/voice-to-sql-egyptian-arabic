@@ -70,9 +70,23 @@ Differences from v1.2.4 that belong to this record: Spring Boot REST; Speech-to-
 
 ## 7. Effect on the database
 
-The architecture and the change to Java add no new table to the database design. PostgreSQL and MongoDB stay. The storage that the figure shows is already named in the class-to-table mapping of database design v0.6 (`diagrams/class/CQP-36_DB_Alignment_from_CQP-35.pdf`): `governance.transactional_outbox`, `governance.ai_jobs`, `governance.load_batches`, `audit_logs`, `job_results`, `conversations` and `saved_reports`.
+Checked on 31 December 2026 against database design v0.7 (CQP-36, 16 December 2026). v0.7 is a proposed design. Its files are not in this repository, and its independent human review and final acceptance are still open.
 
-The four changes listed in that note come from the class diagram, not from this decision, and stay with CQP-36. The v0.6 files themselves were not available for this check.
+- The architecture and the change to Java add, remove or rename **no table**. PostgreSQL and MongoDB stay.
+- The four changes that the class diagram asked for (`diagrams/class/CQP-36_DB_Alignment_from_CQP-35.pdf`) are already in v0.7.
+- The PostgreSQL tests of the package were run again in a temporary offline container and gave the same totals, with no failure. This used PostgreSQL 16.9; the design targets PostgreSQL 18. MongoDB was checked statically only. This tests the design, not an implementation.
+
+Small additions requested from CQP-36 for the 60%:
+
+| Addition | Why |
+|---|---|
+| `iam.accounts.must_change_password` | One-time password of a new account |
+| `iam.step_up_grants` | A step-up that works once for five minutes |
+| `request_id` and `job_id` in conversation messages | Link a message to its stored result |
+| `rows_loaded` and `rows_rejected` in `governance.load_batches` | Row counts of a load |
+| `units_sold` metric and a view with the quantity | Named in SPECIFICATION.md, missing in v0.7 |
+
+**Open problem.** Cost, gross profit, margin, stock value and turnover stay hidden until the disclosure check of the design passes. On random test data of about 200,000 sales lines and 400 products, the check had not finished after 282 seconds and was stopped. Proposal: a Java operator command after each load, for store-month and company-month only. The Team Leader and the owner of CQP-36 decide.
 
 ## 8. Documents to update after approval
 
@@ -91,4 +105,6 @@ No marked block was edited, so these places still describe the Python backend. U
 
 - Approval by the Project Team Leader, including the separate code repository (D-53.7) and the Java data generator. The Team Leader had suggested Python for the generator.
 - Message to the supervisor or the TA about the new stack.
+- The method for the disclosure check (section 7), before the approved views are built.
+- Independent review and final acceptance of database design v0.7.
 - License, size and hardware needs of the three speech models have to be checked on their official pages before the trial.
