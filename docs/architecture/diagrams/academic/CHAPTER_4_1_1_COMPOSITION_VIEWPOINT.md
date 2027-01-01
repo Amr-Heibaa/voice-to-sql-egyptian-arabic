@@ -1,12 +1,12 @@
-# 4.1.1 Composition Viewpoint (draft v1.2.3 for independent review)
+# 4.1.1 Composition Viewpoint (draft v1.2.4 for independent review)
 
 *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic*
 
-> Status: draft SDD section. It describes the **planned target design**; it does not report implementation, deployment, measurement or test results. The main figure is Figure 4.1 (`ClearQuery_System_Architecture_Academic_v1.2.3.drawio`). Details are in the ten engineering reference diagrams of `ClearQuery_Architecture_v1.1.2.drawio` ("page NN" below), which are not reproduced here.
+> Status: draft SDD section. It describes the **planned target design**; it does not report implementation, deployment, measurement or test results. The main figure is Figure 4.1 (`ClearQuery_System_Architecture_Academic_v1.2.4.drawio`). Details are in the ten engineering reference diagrams of `ClearQuery_Architecture_v1.1.3.drawio` ("page NN" below), which are not reproduced here.
 
 ## Architecture pattern
 
-ClearQuery is planned as a **layered modular monolith**. One FastAPI application process contains the FastAPI REST layer, Auth and Workspace, and the eight application modules of layer 3. These are separate logical modules that communicate through typed in-process interfaces. Layers 2 and 3 of Figure 4.1 are therefore two layers of the same process, not separate services. The Isolated Admin Worker, the local AI services, the operational tools (Data Loader, Outbox Relay, backup, monitoring) and the research processes run as separate processes outside the monolith. The process sits behind a single web entry point and uses local AI services and two data stores. The figure has five parts: the presentation layer, the API and access control layer, the application layer, the infrastructure and data layer, and the supporting components. The supporting components (operational tools and an isolated research environment) run outside the Live request path.
+ClearQuery is planned with a **Layered Architecture with Modular Design**. One FastAPI application process contains the FastAPI REST layer, Auth and Workspace, and the eight application modules of layer 3. These are separate logical modules that communicate through typed in-process interfaces. Layers 2 and 3 of Figure 4.1 are therefore two layers of the same process, not separate services. The Isolated Admin Worker, the local AI services, the operational tools (Data Loader, Outbox Relay, backup, monitoring) and the research processes run as separate processes outside that application. The process sits behind a single web entry point and uses local AI services and two data stores. The figure has five parts: the presentation layer, the API and access control layer, the application layer, the infrastructure and data layer, and the supporting components. The supporting components (operational tools and an isolated research environment) run outside the Live request path.
 
 ## System decomposition
 
@@ -15,8 +15,8 @@ ClearQuery is planned as a **layered modular monolith**. One FastAPI application
 | Layer | Components in Figure 4.1 |
 |---|---|
 | 1 Presentation | React web chat interface with three application modes: Ask Data (voice and text), AI Schema Design (voice and text, D-49) and Administration. The business workspaces are Sales, Inventory and HR. |
-| 2 API and access control | Nginx (single entry point); FastAPI REST API and Auth and Workspace, both inside the monolith |
-| 3 Application (modular monolith) | Analytics Orchestrator, Schema Design Orchestrator, Approval Service, Metadata Registry, Safe SQL Gateway, Report Archive, Live DB Admin, Security Audit |
+| 2 API and access control | Nginx (single entry point); FastAPI REST API and Auth and Workspace, both inside the FastAPI application |
+| 3 Application (functional modules) | Analytics Orchestrator, Schema Design Orchestrator, Approval Service, Metadata Registry, Safe SQL Gateway, Report Archive, Live DB Admin, Security Audit |
 | 4 Infrastructure and data | Local AI Services (Faster-Whisper speech recognition and the Qwen3 model on Ollama), PostgreSQL, MongoDB, Isolated Admin Worker |
 | 5 Supporting and isolated | Data Loader with backup and monitoring tools; Evaluation Runner with immutable research snapshots in a separate research environment |
 
@@ -36,7 +36,7 @@ ClearQuery is planned as a **layered modular monolith**. One FastAPI application
 | Safe SQL Gateway | C10 `safe_sql_gateway` |
 | Evaluation Runner | C11 `evaluation_runner` (separate research entrypoint) |
 
-Nginx, the FastAPI REST layer (part of the monolith), the local AI services, the Isolated Admin Worker, the data stores, the backup and monitoring tools and the research snapshots are supporting infrastructure, not business modules.
+Nginx, the FastAPI REST layer (part of the FastAPI application), the local AI services, the Isolated Admin Worker, the data stores, the backup and monitoring tools and the research snapshots are supporting infrastructure, not business modules.
 
 ## Subsystem responsibilities
 
@@ -67,14 +67,14 @@ An optional external language-model provider (Gemini) can be enabled for compari
 
 ## Design rationale
 
-- **Why a modular monolith.** The planned system is built by a small student team and runs as a local demonstration on one machine. A single process with strict module boundaries keeps deployment, debugging and data consistency simple. For an administrative change, one PostgreSQL transaction atomically contains the business mutation, its operation receipt and the outbox event. Delivery of the audit event to MongoDB happens after commit, through the Outbox Relay. It is not part of that transaction, and no distributed transaction across PostgreSQL and MongoDB is used. The modules still have explicit interfaces, so they could be separated later if that ever became necessary.
+- **Why a layered, modular design in one application.** The planned system is built by a small student team and runs as a local demonstration on one machine. A single process with strict module boundaries keeps deployment, debugging and data consistency simple. For an administrative change, one PostgreSQL transaction atomically contains the business mutation, its operation receipt and the outbox event. Delivery of the audit event to MongoDB happens after commit, through the Outbox Relay. It is not part of that transaction, and no distributed transaction across PostgreSQL and MongoDB is used. The modules still have explicit interfaces, so they could be separated later if that ever became necessary.
 - **Why not microservices.** At this scale, microservices would add network calls, distributed transactions, service discovery and extra operational work without a matching benefit. The current requirements do not need independent scaling or independent deployment of the modules. The process separations in the design exist for security and operations, not for scaling: the local AI services, the Isolated Admin Worker and the research environment run separately so that model output and research work can never reach the Live database directly, and the operational tools run under their own identities.
 - **Security by construction.** Authorization comes before any routing. Analytics is read-only through one gateway. Interactive administrative live changes go only through one isolated worker. Research cannot reach the Live system. These distinctions follow from the read-only and Admin governance rules in ARCHITECTURE.md.
 - **Arabic-anchored ambiguity handling.** BIR and the Answer / Clarify / Abstain decision sit inside the Analytics Orchestrator, before any SQL. This keeps the research contribution in one place where it can be evaluated.
 
 ## Where the details are
 
-| Concern | Engineering reference (`ClearQuery_Architecture_v1.1.2.drawio`) |
+| Concern | Engineering reference (`ClearQuery_Architecture_v1.1.3.drawio`) |
 |---|---|
 | Full system and module interfaces | pages 01, 02 |
 | Ask Data pipeline (BIR, Answer / Clarify / Abstain, SQL gate) | page 03 |

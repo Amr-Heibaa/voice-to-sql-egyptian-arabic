@@ -12,7 +12,7 @@
 
 ## 2. Suggested lifelines
 
-Use the logical services of SPECIFICATION.md §17.1 (one Modular Monolith, not microservices). Show only the lifelines a diagram needs.
+Use the logical services of SPECIFICATION.md §17.1 (one FastAPI application with a Layered Architecture with Modular Design, not microservices). Show only the lifelines a diagram needs.
 
 | Lifeline | Role |
 |---|---|

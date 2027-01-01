@@ -1,6 +1,6 @@
 # ClearQuery component catalogue v1.0
 Status: Approved design directions AD-01–16 (D-48) and CI-01–08, IC-01–09, SB-01–06 (Project Team Leader, 8 Dec 2026; recorded under D-50 on 9 Dec 2026). Detailed wire/physical contracts are design drafts, not implementation. D-48 (PR #14) and D-49 voice input are merged; this package is recorded under D-50, and precedence follows AGENTS.md section 1.
-The eleven backend names are canonical §17.1. IDs C01–C11 and supporting subcomponent names are local design identifiers, not requirement IDs or code packages. Application-module calls inside the Modular Monolith are in-process; the isolated administrative worker is the exception. Operational and inference process connections are outside that rule. An operational process/adapter is not an extra application role or microservice.
+The eleven backend names are canonical §17.1. IDs C01–C11 and supporting subcomponent names are local design identifiers, not requirement IDs or code packages. Application-module calls inside the single FastAPI application are in-process; the isolated administrative worker is the exception. Operational and inference process connections are outside that rule. An operational process/adapter is not an extra application role or microservice.
 
 | ID | Canonical module | Owns / provides | Consumes | Persistence / authority |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Supporting nodes: Web UI, Nginx, FastAPI routing, local ASR adapter (in API) and
 
 Frozen input/output invariants: original q_ar is immutable for each request; clarification updates the same BIR with recorded user choice; semantic refinement creates a linked request; display-only reuse does not execute SQL. Only Answer authorizes SQL generation. No LLM has DB execution capability. No schema artifact can cause physical DDL. FR-21 excluded. The CQP-36 physical model and R1-S implementation remain unapproved.
 
-## Drawn on pages (detailed views v1.1.2)
+## Drawn on pages (detailed views v1.1.3)
 
 Page numbers come from the model. They list every page where the module is drawn as a labelled node or group.
 

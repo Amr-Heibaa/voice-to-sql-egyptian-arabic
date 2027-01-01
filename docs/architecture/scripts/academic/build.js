@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 // optional: node build.js <outDir> <model.js> <drawioName>  (default: the ten-page engineering model)
 const { P, TITLE, FONTS = {} } = require(process.argv[3] ? require('path').resolve(process.argv[3]) : './model');
-const NAME = process.argv[4] || 'ClearQuery_System_Architecture_Academic_v1.2.3';
+const NAME = process.argv[4] || 'ClearQuery_System_Architecture_Academic_v1.2.4';
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const WORK = process.env.CQ_WORK ? path.resolve(process.env.CQ_WORK) : path.join(OUT, '_work');
 for (const d of [WORK, path.join(OUT, 'svg')]) fs.mkdirSync(d, { recursive: true });

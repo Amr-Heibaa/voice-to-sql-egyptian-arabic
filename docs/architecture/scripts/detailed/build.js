@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 // optional: node build.js <outDir> <model.js> <drawioName>  (default: the ten-page engineering model)
 const { P, TITLE, FONTS = {} } = require(process.argv[3] ? require('path').resolve(process.argv[3]) : './model');
-const NAME = process.argv[4] || 'ClearQuery_Architecture_v1.1.2';
+const NAME = process.argv[4] || 'ClearQuery_Architecture_v1.1.3';
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const WORK = process.env.CQ_WORK ? path.resolve(process.env.CQ_WORK) : path.join(OUT, '_work');
 for (const d of [WORK, path.join(OUT, 'svg')]) fs.mkdirSync(d, { recursive: true });
@@ -45,7 +45,7 @@ function legendCompact() {
 }
 function nodeHtml(p, n) {
   const fs_ = Math.max(n.fs || 17, MINF);
-  if (n.kind === 'title') return `<div style="text-align:left"><b style="font-size:34px;color:${NAVY}">${esc(p.no)} · ${esc(p.title)}</b><br/><span style="font-size:${MINF}px;color:#4A5873">${esc(TITLE)}${p.w < 2000 ? " — planned target design (CQP-37 v1.1)" : " — CQP-37 Architecture v1.1.2 · planned target design, not implementation, deployment or test evidence · draft for independent human review"}</span></div>`;
+  if (n.kind === 'title') return `<div style="text-align:left"><b style="font-size:34px;color:${NAVY}">${esc(p.no)} · ${esc(p.title)}</b><br/><span style="font-size:${MINF}px;color:#4A5873">${esc(TITLE)}${p.w < 2000 ? " — planned target design (CQP-37 v1.1)" : " — CQP-37 Architecture v1.1.3 · planned target design, not implementation, deployment or test evidence · draft for independent human review"}</span></div>`;
   if (n.kind === 'legend') return p.no === '01' ? legendHtml() : legendCompact();
   if (isCont(n)) return wbr(n.t);
   if (n.kind === 'note' || n.kind === 'deny') {

@@ -2,7 +2,7 @@
 // Usage: node scripts/a4.js <outDir> <pdfName>
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
-const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..')), NAME = process.argv[3] || 'ClearQuery_System_Architecture_Academic_v1.2.3';
+const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..')), NAME = process.argv[3] || 'ClearQuery_System_Architecture_Academic_v1.2.4';
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].find(fs.existsSync);
 const svg = fs.readFileSync(path.join(OUT, 'svg', 'Figure_4.1_System_Architecture.svg'), 'utf8').replace(/^<\?xml[^>]*>\s*/, '');
 const W = process.env.CQ_WORK ? path.resolve(process.env.CQ_WORK) : path.join(OUT, '_work'), url = f => 'file:///' + f.replace(/\\/g, '/');

@@ -1,7 +1,7 @@
 # D-50 — Static QA, mutation and native validation results
 
 Project: *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* · CQP-37 · 9 Dec 2026
-Scope: Engineering v1.1.2, Academic v1.2.3, Master Pack v1.0.1 (OpenAPI `1.0.0-draft.5`). All results were produced locally with Node 24 and are real outputs. Raw results are kept as JSON under `evidence/`; a fresh run writes to a scratch folder set by `CQ_WORK`.
+Scope: Engineering v1.1.3, Academic v1.2.4 (D-52 relabelled v1.1.2 / v1.2.3; see §8), Master Pack v1.0.1 (OpenAPI `1.0.0-draft.5`). All results were produced locally with Node 24 and are real outputs. Raw results are kept as JSON under `evidence/`; a fresh run writes to a scratch folder set by `CQ_WORK`.
 **This is design QA only.** Nothing has been implemented, deployed, penetration-tested, restore-tested, benchmarked, licence-verified or evaluated. CQP-37 is not Done.
 
 ## 1. Summary
@@ -102,7 +102,6 @@ Each mutation runs on a scratch copy; the source files are never modified.
 ## 5. Reproduce
 
 ```bash
-cd ClearQuery_CQP37_Architecture_v1.1.2/scripts
 # from docs/architecture/scripts/detailed (repository layout); CQ_WORK is an empty scratch folder outside the repository
 export CQ_WORK=$SCRATCH/w
 node check.js ../../diagrams/detailed ../../COMMUNICATION_EDGE_CATALOG.csv ../../../SPECIFICATION.md
@@ -116,7 +115,9 @@ Reproducibility was checked in a simulated `docs/architecture/` layout with no `
 
 `render.js` / `a4.js` need a local Chrome or Chromium; the exports are headless-Chrome renders, not draw.io exports.
 
-## 6. Native draw.io validation (9 Dec 2026, AI-assisted session)
+## 6. Native draw.io validation (9 Dec 2026, AI-assisted session, on v1.1.2 / v1.2.3)
+
+This session was run on the versions before D-52. The check of v1.1.3 / v1.2.4 is in §8.
 
 Editor: the official free draw.io web editor 32.8.3 in device mode, in the built-in browser pane of the Claude desktop app. No cloud storage and no export service were used, nothing was installed, and nothing was saved from the editor. Each file's SHA-256 was computed in the page and matched the file on disk before opening.
 
@@ -135,5 +136,32 @@ Editor: the official free draw.io web editor 32.8.3 in device mode, in the built
 
 | File | SHA-256 |
 |---|---|
-| `diagrams/detailed/ClearQuery_Architecture_v1.1.2.drawio` | `b0c57b407df819bc2dedbee958d397e03caca12a097cdbdd4e312a6e61983ada` |
-| `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.3.drawio` | `834f7ab5c2a40d2910db0c6802ff24f34d7b929bb8c96a0e2a8642ad11f02423` |
+| `diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `51d822aaac9d2edebe9368d84bae89634c05b9308217428fc2f1fae7d1a025b5` |
+| `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.drawio` | `2ec8ec66743bbb921790d66e9768b1ad95c0ff01dce637297b8127d42fa075c2` |
+
+## 8. D-52 designation refinement (30 Dec 2026)
+
+v1.1.3 and v1.2.4 are generated from the same models with label changes only: in the detailed views the p01 application group title, the p02 TB-03 title and the version in the ten page subtitles; in Figure 4.1 the layer 3 title and the subtitle. Cell ids, geometry, styles and connector endpoints are identical to the previous versions. Before the change, the v1.1.2 and v1.2.3 models were rebuilt and reproduced the committed `.drawio` files byte for byte; the new files differ from them in those labels only.
+
+Re-run on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges; `mutate.js` 21/21; `voice_contract_check.js` 46/46; `voice_contract_mutate.js` 29/29; render QA 0 route errors, overflows or label overlaps; visual audit totals unchanged (the same 8 detailed observations, 0 academic).
+
+**Native draw.io check (30 Dec 2026, AI-assisted, free web editor 33.0.9 in device mode, files read from the pushed branch):**
+
+| File | Opens without repair | Pages | Vertices | Edges | Endpoints match the file | Dangling | In-editor audit issues |
+|---|---|---|---|---|---|---|---|
+| Academic v1.2.4 | Yes | 1 | 29 | 15 | 15 / 15 | 0 | 0 |
+| Detailed v1.1.3 | Yes | 10 | 309 | 141 | 141 / 141 | 0 | 0 |
+
+All ten detailed pages lie inside their 2400 × 1350 page. Figure 4.1, p01 and p02 were viewed; the other pages were audited, not viewed. The first run found the page subtitles still reading v1.1.2 and two p01 groups both named "Application modules"; both were fixed and the detailed file was checked again. Every text label of both `.drawio` files is present in the matching PDF and SVG renders. This is not an independent human review.
+
+**Visual and print-size inspection (30 Dec 2026, AI-assisted):** all ten detailed v1.1.3 pages were viewed as PDF renders at 1800 px width. No text is hidden or unreadable and nothing leaves a page. Cosmetic only, unchanged from v1.1.2 because the geometry is identical: a few edge labels touch a box or zone border (for example p01 E44, p02 E19, p08 E22) and some p01 module boxes are adjacent with no gap. This supersedes "the other pages were audited, not viewed" above.
+
+Print size was calculated from the smallest font, not test-printed:
+
+| Figure | Paper and width | Smallest text | Reading |
+|---|---|---|---|
+| Detailed views (19 px of 2400) | A4 landscape, 277 mm | about 6.2 pt | Too small for comfortable reading |
+| Detailed views | A3 landscape, 400 mm | about 9.0 pt | Recommended |
+| Figure 4.1 (21 px of 1600) | A4, 160 mm wide | about 6.0 pt (most labels 6.8 pt) | Small; confirm with a physical print |
+
+No physical print test was made.
