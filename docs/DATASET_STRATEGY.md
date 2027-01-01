@@ -7,7 +7,7 @@
 > - **Nothing below has been generated, collected, recorded, annotated or licensed.** Custom datasets and recordings are **planned**; all counts are targets. Live status: [PROJECT_STATUS.md](../PROJECT_STATUS.md).
 > - **Third-party datasets** named below are referenced only. None is included in or redistributed through this repository, and the project claims no ownership of them or redistribution rights over them; each keeps its own license and terms.
 
-<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="0fc73feba43439b509fd24b392fd99c0ba5240b546aafece7627f7be4eb0ce78" amendment="D-31,D-44,D-46,D-47" -->
+<!-- BEGIN AMENDED DERIVATIVE source="06_RESEARCH_AND_DATA/V3_1_PROPOSED_DATASET_STRATEGY.md" source_sha256="724ac0b92b82ec1ddcfbe93bf596683e6c1481e7104e151112ac3150a62adf05" derivative_sha256="dccdb7baf3d2e1ada75bc9a0384f4013cc13f4daaf4e5129258ed774ce1b42ec" amendment="D-31,D-44,D-46,D-47,D-53" -->
 # V3.1 Proposed Dataset Strategy
 
 **Date:** 22 October 2026 · **Status:** **TEAM-APPROVED PLAN** (DS-1–DS-8 approved 22 Oct 2026; DS-6 and DS-7 as corrected; this is not university committee approval). Nothing below is built, collected, licensed or measured. Counts are **targets**. Evidence for every external source was recorded in the registration package's dataset verification log and the reasoning in its dataset deep-research record (`06_RESEARCH_AND_DATA/V3_1_DATASET_VERIFICATION_LOG.md`, `06_RESEARCH_AND_DATA/V3_1_DATASET_DEEP_RESEARCH.md`; neither is included in this repository). The conclusions this plan relies on (sources, links, licenses and roles) are restated in §11 and in `docs/SPECIFICATION.md` §14.5 and §24.2.
@@ -73,10 +73,10 @@ calendar(date PK, is_weekend, is_holiday, holiday_name_ar, fiscal_month, fiscal_
 - **COGS** uses the product cost valid at the original sale date. Original cost is reversed in the return period only for restockable returns. Consequently, a period may contain refunds and cost reversals for sales made earlier; reports must show the applied period and never silently reattribute returns to the sale period.
 - **Gross Profit** = Net Sales − COGS. **Gross Profit Margin** = Gross Profit / Net Sales × 100 when Net Sales is positive. **Average Order Value** = Net Sales / Completed Orders when the denominator is positive.
 - **Net Profit** is unsupported because operating-expense data is unavailable. Cancelled transactions and taxes are excluded from these approved financial metrics.
-- Monetary values use PostgreSQL `NUMERIC` and Python `Decimal`; intermediate precision is preserved and currency/percentage outputs use two decimals with `ROUND_HALF_UP` (Q10.13).
+- Monetary values use PostgreSQL `NUMERIC` and Java `BigDecimal`; intermediate precision is preserved and currency/percentage outputs use two decimals with `ROUND_HALF_UP` (Q10.13).
 
 ### 3.3 Generator design (approved under D-44/Q10.17–Q10.18)
-- A deterministic, business-aware Python generator uses NumPy, Faker and Pandas, versioned YAML configuration, pinned dependencies, fixed seeds, CSV exports and a controlled PostgreSQL loader. Every dataset release has SHA-256 hashes and a versioned manifest.
+- A deterministic, business-aware Java generator uses Datafaker, versioned YAML configuration, pinned dependencies, fixed seeds, CSV exports and a controlled PostgreSQL loader. Every dataset release has SHA-256 hashes and a versioned manifest.
 - Demand = branch size × category seasonality × weekday × holiday × random noise. Prices follow cost + margin bands (margins differ by category so that **revenue rank ≠ profit rank** for some branches/months: *engineered material ambiguity*, documented).
 - Returns: category-specific rates (e.g., 2–8%), lag 1–30 days, partial quantities.
 - Generate realistic seasonality, branch variation, time-dependent prices and costs, linked Sales/Inventory movements, workforce variation and deliberate linguistic ambiguity while preserving cross-workspace consistency.

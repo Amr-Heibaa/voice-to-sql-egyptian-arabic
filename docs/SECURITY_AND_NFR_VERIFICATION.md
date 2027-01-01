@@ -37,7 +37,7 @@ Status of every row: **PLANNED — NOT EXECUTED.** "Method" names the planned te
 
 | ID | Scenario | Requirements | Expected safe behavior | Planned verification method |
 |---|---|---|---|---|
-| SV-01 | Authentication bypass | Q11.4, Q11.5, Q11.6 | Protected endpoints reject missing, malformed, expired or forged tokens; throttling after five failures in 15 minutes; generic errors | API negative tests (Pytest, HTTPX); throttling tests |
+| SV-01 | Authentication bypass | Q11.4, Q11.5, Q11.6 | Protected endpoints reject missing, malformed, expired or forged tokens; throttling after five failures in 15 minutes; generic errors | API negative tests (JUnit 5 with Testcontainers); throttling tests |
 | SV-02 | Authorization bypass | Q11.8, FR-01, FR-20 | Unauthorized workspace, level or object request denied before any model call | API and integration negative tests incl. tampered IDs; LLM call counter = 0 |
 | SV-03 | Privilege escalation | Q11.8, Q20.8, FR-20, FR-22 | User and Designer cannot reach Admin functions; analytics/loader credentials cannot mutate | Role matrix tests; database grant tests per technical identity |
 | SV-04 | Refresh-token replay | Q11.4 | Reused refresh token is rejected and its token family revoked; event audited | Token rotation and reuse tests |

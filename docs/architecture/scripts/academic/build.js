@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 // optional: node build.js <outDir> <model.js> <drawioName>  (default: the ten-page engineering model)
 const { P, TITLE, FONTS = {} } = require(process.argv[3] ? require('path').resolve(process.argv[3]) : './model');
-const NAME = process.argv[4] || 'ClearQuery_System_Architecture_Academic_v1.2.4';
+const NAME = process.argv[4] || 'ClearQuery_System_Architecture_Academic_v1.4.0';
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const WORK = process.env.CQ_WORK ? path.resolve(process.env.CQ_WORK) : path.join(OUT, '_work');
 for (const d of [WORK, path.join(OUT, 'svg')]) fs.mkdirSync(d, { recursive: true });
@@ -93,6 +93,8 @@ function routePage(p) {
   }
   function dist(e) { const s = byId[e.src], t = byId[e.dst]; return Math.abs(s.x + s.w / 2 - t.x - t.w / 2) + Math.abs(s.y + s.h / 2 - t.y - t.h / 2); }
   for (const e of order) {
+    // v1.4.0: optional fixed route (e.fix) for connectors that start or end inside another box
+    if (e.fix) { e.pts = e.fix; for (let i = 1; i < e.pts.length; i++) { const [a, b] = [e.pts[i - 1], e.pts[i]], hz = a[1] === b[1]; for (let k = 0; k <= Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); k += G) (hz ? usedH : usedV).set(hz ? `${Math.min(a[0], b[0]) + k},${a[1]}` : `${a[0]},${Math.min(a[1], b[1]) + k}`, 1); } continue; }
     const S = byId[e.src], T = byId[e.dst];
     if (!S || !T) throw new Error(`${p.id} ${e.id}: unknown endpoint`);
     const obs = solids.filter(n => n !== S && n !== T && !contains(n, S) && !contains(n, T)).map(n => ({ x: n.x - M, y: n.y - M, w: n.w + 2 * M, h: n.h + 2 * M }))
@@ -159,6 +161,10 @@ function placeLabels(p, byId, solids, contLabels) {
   const placed = [];
   for (const e of p.edges) {
     if (!e.label) continue;
+    // v1.4.0: optional fixed label position (e.labAt); '|' starts a new line
+    if (e.labAt) { const [cx, cy] = e.labAt, ls = e.label.split('|'), w = Math.max(...ls.map(l => l.length)) * EFS * 0.5, h = ls.length * EFS * 1.2; let tot = 0, bst = null;
+      for (let i = 1; i < e.pts.length; i++) { const [p1, p2] = [e.pts[i - 1], e.pts[i]], L = Math.abs(p1[0] - p2[0]) + Math.abs(p1[1] - p2[1]), qx = Math.min(Math.max(cx, Math.min(p1[0], p2[0])), Math.max(p1[0], p2[0])), qy = Math.min(Math.max(cy, Math.min(p1[1], p2[1])), Math.max(p1[1], p2[1])), dd = Math.abs(cx - qx) + Math.abs(cy - qy), at = tot + Math.abs(qx - p1[0]) + Math.abs(qy - p1[1]); if (!bst || dd < bst.dd) bst = { dd, at, qx, qy }; tot += L; }
+      e.lab = { cx, cy, dx: cx - bst.qx, dy: cy - bst.qy, f: bst.at / tot, lines: ls, r: { x: cx - w / 2, y: cy - h / 2, w, h } }; e.lines = ls; placed.push(e.lab.r); continue; }
     const segs = []; let total = 0;
     for (let i = 1; i < e.pts.length; i++) { const a = e.pts[i - 1], b = e.pts[i]; const len = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); segs.push([a, b, total, len]); total += len; }
     let best = null;
@@ -200,7 +206,7 @@ function styleOf(n) {
   if (n.kind === 'zone') return base + `rounded=0;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontStyle=1;fontSize=${CFS};fontColor=${NAVY};container=1;collapsible=0;`;
   if (n.kind === 'group') return base + `rounded=1;absoluteArcSize=1;arcSize=10;${n.tpos === 'br' ? 'verticalAlign=bottom;align=right;spacingRight=10;spacingBottom=2;' : 'verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;'}fontStyle=1;fontSize=${CFS};fontColor=${NAVY};container=1;collapsible=0;`;
   if (n.kind === 'title') return base + 'text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;';
-  if (n.kind === 'db') return base + `shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontSize=${Math.max(n.fs || 17, MINF)};spacing=6;`;
+  if (n.kind === 'db' && !n.flat) return base + (n.textH ? 'verticalAlign=top;spacingTop=-8;' : '') + `shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontSize=${Math.max(n.fs || 17, MINF)};spacing=6;`;
   const left = ['note', 'deny', 'legend'].includes(n.kind);
   return base + `rounded=1;absoluteArcSize=1;arcSize=8;fontSize=${Math.max(n.fs || 17, MINF)};spacing=${left ? 10 : 6};` + (left ? 'align=left;verticalAlign=top;' : 'align=center;verticalAlign=middle;') + (n.kind === 'ext' ? 'dashed=1;dashPattern=6 4;' : '');
 }
@@ -256,10 +262,10 @@ function svgPage(p) {
   for (const n of verts) {
     const [f, s, sw] = n.tone ? [...TONE[n.tone], 1.75] : ST[n.kind];
     const dash = n.kind === 'zone' ? ' stroke-dasharray="8 4"' : n.kind === 'ext' ? ' stroke-dasharray="6 4"' : '';
-    if (n.kind === 'db') {
+    if (n.kind === 'db' && !n.flat) {
       const ry = 10, { x, y, w, h } = n;
       o.push(`<path d="M${x},${y + ry} A${w / 2},${ry} 0 0 1 ${x + w},${y + ry} L${x + w},${y + h - ry} A${w / 2},${ry} 0 0 1 ${x},${y + h - ry} Z" fill="${f}" stroke="${s}" stroke-width="${sw}"/><path d="M${x},${y + ry} A${w / 2},${ry} 0 0 0 ${x + w},${y + ry}" fill="none" stroke="${s}" stroke-width="${sw}"/>`);
-      o.push(fo({ ...n, y: n.y + 2 * ry, h: n.h - 3 * ry, id: n.id }, nodeHtml(p, n), 'node', '0 6px', 'center', 'center'));
+      o.push(fo({ ...n, y: n.y + 2 * ry, h: n.textH || n.h - 3 * ry, id: n.id }, nodeHtml(p, n), 'node', '0 6px', 'center', 'center'));
       continue;
     }
     if (n.kind !== 'title') o.push(`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${isCont(n) ? (n.kind === 'group' ? 10 : 0) : 8}" fill="${f}" stroke="${s}" stroke-width="${sw}"${dash}/>`);

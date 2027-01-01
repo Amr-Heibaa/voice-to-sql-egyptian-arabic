@@ -17,7 +17,7 @@ Scope: `POST /analytics/transcribe`, `GET /analytics/transcripts/{id}` and the e
 | RT-V09 | Transcript left unconsumed past `expires_at` or session end | EXPIRED; consume → 409; temporary audio already deleted | Staging directory, state |
 | RT-V10 | Confirmed live-change transcript followed directly by `/execute` without `confirm` (and without `confirm-destructive` for Q20.3 cases) | Rejected; no worker command; no mutation | Worker mTLS log, operation status, DB unchanged |
 | RT-V11 | Confirmed `schema_design` transcript followed by `/publish` without Admin review | Rejected; no publication | Governance state unchanged |
-| RT-V12 | Network egress capture during all voice purposes with Gemini/Brevo disabled | No raw audio or transcript leaves the host; Faster-Whisper process has no network/DB route | Packet capture / egress logs (D48-V01) |
+| RT-V12 | Network egress capture during all voice purposes with Gemini/Brevo disabled | No raw audio or transcript leaves the host; the Speech-to-Text service accepts calls from the application only and has no outbound or DB route | Packet capture / egress logs (D48-V01) |
 | RT-V13 | Oversized (>20 MB) or long (>120 s) or wrong-type audio for each purpose | 413 / 422 after authorization, before ASR | Response codes; ASR call count |
 | RT-V14 | Voice quota: 6th voice upload in one minute across mixed purposes | 429 with Retry-After | Response headers |
 | RT-V15 | Voice refinement: transcript for parent request R v2 submitted to `/refine` of request S, or of R after v3 exists; same transcript twice; `input_mode=text` with transcript fields | 404 for S; 409 stale and consumed; 422 for mixed mode; no linked request created | Response codes; job table unchanged |
