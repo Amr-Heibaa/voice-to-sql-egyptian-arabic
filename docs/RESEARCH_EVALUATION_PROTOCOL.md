@@ -309,7 +309,7 @@ At least five Development/Validation and ten held-out voluntary native Egyptian-
 
 ### 9.2 Recording protocol
 
-WAV, 16 kHz, mono, 16-bit PCM; natural Egyptian Arabic; quiet and moderate-noise environments (documented per recording); pseudonymous speaker ID; independently verified reference transcript; local Faster-Whisper processing (D-43). Technical exclusion rules (for example, clipping, truncation, wrong case read) are fixed in advance; a valid recording is never excluded because the ASR performs poorly.
+WAV, 16 kHz, mono, 16-bit PCM; natural Egyptian Arabic; quiet and moderate-noise environments (documented per recording); pseudonymous speaker ID; independently verified reference transcript; processing by the local Speech-to-Text service (D-43, changed by D-53). The speech model is selected before any held-out recording is processed, by comparing Whisper Large-v3, Cohere Transcribe Arabic and Jais-ASR locally on Development recordings only; nobody who records for that comparison records for the held-out test. Technical exclusion rules (for example, clipping, truncation, wrong case read) are fixed in advance; a valid recording is never excluded because the ASR performs poorly.
 
 ### 9.3 Ethics and consent package (to prepare; not started)
 
@@ -435,7 +435,7 @@ All rows are **planned, not executed**.
 | RV-03 | Gold SQL correctness | Every gold SQL executes and matches the verified expected result on both snapshots; second-person review recorded | Q08.1, Q08.9 |
 | RV-04 | Dataset integrity | Benchmark, ground-truth and dataset hashes match the frozen manifest before each run | Q08.11 |
 | RV-05 | Snapshot immutability | Snapshot hashes identical before and after each experiment; no write identity reaches research instances (D-45 Q20.9) | Q08.11 |
-| RV-06 | Matched conditions | Manifests for paired runs show identical inputs, model, version, parameters, catalog, date and snapshot | Q08.4 |
+| RV-06 | Matched conditions | Manifests for paired runs show identical inputs, model, version, parameters, catalog, date and snapshot; *D-53:* they also show the same application build, and that the shared components came from it | Q08.4 |
 | RV-07 | Unauthorized provider switching | Any provider/model change inside a matched experiment invalidates the run and is recorded | Q08.4 |
 | RV-08 | Missing predictions and execution failures | Every case has an outcome record; failures stay in denominators and are reported separately | Q08.5 |
 | RV-09 | Denominator correctness | Scoring script unit tests on synthetic fixtures for every metric, including 0/0 handling | Q08.5 |

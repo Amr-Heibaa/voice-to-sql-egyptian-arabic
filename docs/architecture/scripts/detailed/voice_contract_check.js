@@ -77,8 +77,8 @@ ok('no superseded text-only / typed-only wording in the included contract docume
 const csv = rd('COMMUNICATION_EDGE_CATALOG.csv').trim().split(/\r?\n/);
 const row = id => csv.find(l => l.startsWith(id + ','));
 ok('edge catalogue has 67 rows', csv.length - 1 === 67, `${csv.length - 1}`);
-ok('E66 schema_design_orchestrator → Local ASR adapter, I12', /^E66,schema_design_orchestrator,Local ASR adapter,Python Protocol,I12,/.test(row('E66') || ''));
-ok('E67 live_db_admin → Local ASR adapter, I12', /^E67,live_db_admin,Local ASR adapter,Python Protocol,I12,/.test(row('E67') || ''));
+ok('E66 schema_design_orchestrator → Local ASR adapter, I12', /^E66,schema_design_orchestrator,Local ASR adapter,Java interface,I12,/.test(row('E66') || ''));
+ok('E67 live_db_admin → Local ASR adapter, I12', /^E67,live_db_admin,Local ASR adapter,Java interface,I12,/.test(row('E67') || ''));
 
 require('./voice_contract_schema.js')(P, (n, p, d = '') => ok(n, p, d));
 

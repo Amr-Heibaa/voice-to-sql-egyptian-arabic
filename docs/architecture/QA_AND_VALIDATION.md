@@ -1,7 +1,7 @@
 # D-50 — Static QA, mutation and native validation results
 
 Project: *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* · CQP-37 · 9 Dec 2026
-Scope: Engineering v1.1.3, Academic v1.2.4 (D-52 relabelled v1.1.2 / v1.2.3; see §8), Master Pack v1.0.1 (OpenAPI `1.0.0-draft.5`). All results were produced locally with Node 24 and are real outputs. Raw results are kept as JSON under `evidence/`; a fresh run writes to a scratch folder set by `CQ_WORK`.
+Scope: Engineering v1.2.0, Academic v1.4.0 (D-52 relabelled v1.1.2 / v1.2.3, see §8; D-53 changed the technology labels and Figure 4.1, see §9), Master Pack v1.0.1 (OpenAPI `1.0.0-draft.5`). All results were produced locally with Node 24 and are real outputs. Raw results are kept as JSON under `evidence/`; a fresh run writes to a scratch folder set by `CQ_WORK`.
 **This is design QA only.** Nothing has been implemented, deployed, penetration-tested, restore-tested, benchmarked, licence-verified or evaluated. CQP-37 is not Done.
 
 ## 1. Summary
@@ -9,13 +9,13 @@ Scope: Engineering v1.1.3, Academic v1.2.4 (D-52 relabelled v1.1.2 / v1.2.3; see
 | Check | Result | Evidence |
 |---|---|---|
 | `build.js` / `render.js` (engineering) | 10 pages, 141 drawn edges, 0 route errors; 0 text overflow, 0 label overlaps | scratch render result, not kept |
-| `build.js` / `a4.js` (academic) | 1 figure, 15 relationships, 0 route errors, A4 PDF; min font ≈ 9.52 pt at 160 mm | `evidence/` (render QA is a scratch result, not kept) |
+| `build.js` / `a4.js` (academic) | 1 figure, 22 connectors, 0 route errors, A4 PDF; min font ≈ 8.9 pt at 150 mm | `evidence/` (render QA is a scratch result, not kept) |
 | `check.js` | **95 PASS** (84 inherited + 11 D-49), **1 MANUAL**, **0 FAIL**; coverage **67/67**; 309 vertices, 141 edges | `evidence/check_results.json` |
 | `mutate.js` | **21/21 caught** (M01–M15 inherited, M16–M21 D-49) | `evidence/mutation_results.json` |
 | `voice_contract_check.js` (Master Pack) | **46/46 PASS** (42 text/structure checks + 4 JSON Schema checks with Ajv 8.20: 75/75 schemas pass the Draft 2020-12 meta-schema; 27 valid fixtures accepted; 39 invalid rejected) | `evidence/voice_contract_results.json` |
 | `voice_contract_mutate.js` | **29/29 caught** (V01–V18 plus V19–V29 for review findings F-01 and F-02) | `evidence/voice_contract_mutation_results.json` |
 | `visual_audit.js` (engineering) | The same **8** pre-existing routing observations as the accepted v1.1.1 (same IDs); no new issue | `evidence/visual_audit_detailed.json` |
-| `visual_audit.js` (academic) | **0** in every category | `evidence/visual_audit_academic.json` |
+| `visual_audit.js` (academic) | **3** accepted observations (see §9); **0** in every other category | `evidence/visual_audit_academic.json` |
 | `compare_edges.js` vs accepted v1.1.1 / v1.2.2 | Only the intended differences: +E66, +E67, +2 ASR vertices, relabels, version stamps | `CHANGE_RECORD_D-50.md` §4 |
 | OpenAPI draft.5 | 62 operations, 58 paths, 75 schemas; all 751 local `$ref` resolve; no new endpoint | `voice_contract_results.json` (VC-01, VC-02) |
 | Native draw.io 32.8.3 (single in-browser session) | 11 diagrams open with no repair or warning prompt; 0 in-editor issues; 0 dangling; 156/156 directions; 3 edit tests undone | §6 below |
@@ -136,8 +136,8 @@ Editor: the official free draw.io web editor 32.8.3 in device mode, in the built
 
 | File | SHA-256 |
 |---|---|
-| `diagrams/detailed/ClearQuery_Architecture_v1.1.3.drawio` | `51d822aaac9d2edebe9368d84bae89634c05b9308217428fc2f1fae7d1a025b5` |
-| `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.2.4.drawio` | `2ec8ec66743bbb921790d66e9768b1ad95c0ff01dce637297b8127d42fa075c2` |
+| `diagrams/detailed/ClearQuery_Architecture_v1.2.0.drawio` | `ff110a1b771d39ec99483b7d3eb9d2f697125aad73539c90101341fbe88b124d` |
+| `diagrams/academic/ClearQuery_System_Architecture_Academic_v1.4.0.drawio` | `b10fc265abe922902e1c1cbcc6e984687a7a7a74523120b5032977176dd7744e` |
 
 ## 8. D-52 designation refinement (30 Dec 2026)
 
@@ -165,3 +165,17 @@ Print size was calculated from the smallest font, not test-printed:
 | Figure 4.1 (21 px of 1600) | A4, 160 mm wide | about 6.0 pt (most labels 6.8 pt) | Small; confirm with a physical print |
 
 No physical print test was made.
+
+## 9. D-53 Java backend labels and Figure 4.1 (v1.2.0 / v1.4.0)
+
+**Detailed views v1.2.0.** Labels only: 23 of the file's lines differ from v1.1.3 (the version in ten page subtitles and thirteen labels). Cell ids, box geometry, styles, routes and connector endpoints are identical; one label (E22 on page 03) sits a few units away because its text is longer. E22 is now labelled HTTP instead of IPC, and only "E22" on page 08.
+
+**Figure 4.1 v1.4.0.** Compared with v1.2.4 it changes the technology labels to Spring Boot and a Python Speech-to-Text service, regroups the layer 3 boxes, and adds two nodes (Transactional Outbox, Outbox Relay) and seven connectors: three for the audit-event path (E44, E48, E49) and four service links (E20, E29, E24/E66, E25/E67). All of them were already in the edge catalogue. It has 31 vertices and 22 edges. v1.3.0 was a draft and was never added to this repository.
+
+- Regression: the v1.1.3 and v1.2.4 generators reproduced the committed `.drawio` files byte for byte, and the new academic `build.js` with the v1.2.4 model also reproduced v1.2.4.
+- Checks on the new versions: `check.js` 95 PASS / 1 MANUAL / 0 FAIL, 67/67 edges; `mutate.js` 21/21; `voice_contract_check.js` 46/46; `voice_contract_mutate.js` 29/29.
+- Render check: 0 route errors and 0 text overflows in both files; 0 label overlaps in the detailed views. In Figure 4.1 one label ("one transaction") lies inside the PostgreSQL box on purpose.
+- Visual audit: the detailed views keep the same 8 observations. Figure 4.1 has 3 accepted ones: r5 crosses r9, r22 runs close to the layer 4 border, and r17 leaves the outbox through the PostgreSQL box around it.
+- Native draw.io check (31 Dec 2026, AI-assisted, free web editor in embedded mode): both files opened without a repair or warning prompt. Page, vertex and edge counts, ids, labels, geometry and endpoints matched the files, with 0 dangling edges. In Figure 4.1 one box was moved, its connectors followed, and the move was undone. The PostgreSQL text was partly hidden in the editor; a text offset in the `.drawio` file fixed it, and the PNG and SVG did not change.
+- Viewed as images: Figure 4.1 and detailed pages 01, 02, 03, 07 and 08. The other detailed pages were checked by the scripts only.
+- Not done: a print on paper and an independent human review.

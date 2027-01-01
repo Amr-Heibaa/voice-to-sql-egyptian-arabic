@@ -1,4 +1,4 @@
-// ClearQuery CQP-37 architecture model v1.1.3 (D-49 voice input: E66/E67; D-52 architecture designation labels) — single source for all ten pages.
+// ClearQuery CQP-37 architecture model v1.2.0 (D-49 voice input: E66/E67; D-52 architecture designation labels; D-53 Java backend labels) — single source for all ten pages.
 // Coordinates are absolute logical units (multiples of 10). refs = CSV endpoint names a node stands for (used by check.js).
 'use strict';
 const W = 2400, H = 1350;
@@ -27,11 +27,11 @@ const P = [];
 function page(no, title, build) { const m = mk(); build(m); P.push({ no, id: 'p' + no, title, w: W, h: H, nodes: m.nodes, edges: m.edges }); }
 
 const R = {
-  actors: ['User / Designer / Admin'], webui: ['Web UI'], nginx: ['Nginx'], api: ['FastAPI API'],
+  actors: ['User / Designer / Admin'], webui: ['Web UI'], nginx: ['Nginx'], api: ['Spring Boot API'],
   c01: ['auth_workspace'], c02: ['metadata_registry'], c03: ['analytics_orchestrator'], c04: ['schema_design_orchestrator'],
   c05: ['approval_service'], c06: ['report_archive'], c07: ['live_db_admin'], c08: ['security_audit'], c09: ['data_loader'],
   c10: ['safe_sql_gateway'], c11: ['evaluation_runner'], jobc: ['AI job coordinator'], asr: ['Local ASR adapter'],
-  fw: ['Faster-Whisper'], llm: ['Unified LLM provider'], ollama: ['Ollama'], gemini: ['Gemini Free'], mail: ['Mail adapter'],
+  fw: ['Speech-to-Text service'], llm: ['Unified LLM provider'], ollama: ['Ollama'], gemini: ['Gemini Free'], mail: ['Mail adapter'],
   mailpit: ['Mailpit'], brevo: ['Brevo'], insp: ['Live inspection adapter'], worker: ['Isolated Admin Worker'],
   backup: ['Backup service'], relay: ['Outbox Relay'], recon: ['Reconciliation Job'], operator: ['Operator'],
   prov: ['Metadata/DB provisioning tools'], obs: ['Observability stack'], cust: ['Research custodian'],
@@ -52,14 +52,14 @@ page('01', 'Full System Architecture', ({ n, z, g, e }) => {
   n('brevo', 'ext', 780, 150, 220, 100, 'Brevo SMTP', 'conditional (p. 08)', { refs: R.brevo, fs: 22 });
   z('tb04', 'TB-04', 1030, 110, 540, 150, 'TB-04 Inference');
   n('ollama', 'inf', 1050, 150, 250, 100, 'Ollama · Qwen3 8B', 'no DB access', { refs: R.ollama, fs: 22 });
-  n('fw', 'inf', 1310, 150, 250, 100, 'Faster-Whisper', 'credential-free', { refs: R.fw, fs: 22 });
+  n('fw', 'inf', 1310, 150, 250, 100, 'Speech-to-Text service', 'Python, credential-free', { refs: R.fw, fs: 22 });
   z('tb05', 'TB-05', 1600, 110, 270, 240, 'TB-05 Privileged');
   n('worker', 'priv', 1620, 160, 240, 170, 'Isolated Admin Worker', 'mTLS; only db_manager holder', { refs: R.worker, fs: 22 });
-  z('tb03', 'TB-03', 530, 290, 1040, 530, 'TB-03 Application (one FastAPI process)');
+  z('tb03', 'TB-03', 530, 290, 1040, 530, 'TB-03 Application (one Spring Boot process)');
   n('llm', 'app', 1050, 330, 250, 80, 'Unified LLM provider', '', { refs: R.llm, fs: 22 });
   n('asr', 'app', 1310, 330, 250, 80, 'Local ASR adapter', '', { refs: R.asr, fs: 22 });
   g('mono', 550, 430, 1010, 380, 'Layered application', { refs: ['Instrumented components'] });
-  n('api', 'app', 560, 480, 150, 120, 'FastAPI API', 'REST /api/v1', { refs: R.api, fs: 22 });
+  n('api', 'app', 560, 480, 150, 120, 'Spring Boot API', 'REST /api/v1', { refs: R.api, fs: 22 });
   n('c01', 'mod', 560, 640, 150, 150, 'C01 auth_workspace', '① authorization gate', { refs: R.c01, cid: 'C01', fs: 22, role: 'auth_gate' });
   g('mods', 820, 470, 720, 330, 'Application modules', { refs: ['Application modules'] });
   const gx = [830, 1070, 1310], gy = [520, 610, 710];
@@ -113,8 +113,8 @@ page('01', 'Full System Architecture', ({ n, z, g, e }) => {
 
 // ---------------------------------------------------------------- page 02
 page('02', 'Backend Component Architecture', ({ n, z, g, e }) => {
-  z('tb03', 'TB-03', 30, 110, 1560, 1060, 'TB-03 Application — FastAPI: Layered Architecture with Modular Design (one process; typed Python Protocols + Pydantic v2 DTOs; CI-03)');
-  n('api', 'app', 60, 500, 240, 200, 'FastAPI API (routing)', 'REST /api/v1 · OpenAPI (CI-01, CI-07); business outcomes separate from HTTP errors (CI-04); correlation IDs, idempotency, conflict checks (CI-08)', { refs: R.api });
+  z('tb03', 'TB-03', 30, 110, 1560, 1060, 'TB-03 Application — Spring Boot: Layered Architecture with Modular Design (one process; typed Java interfaces + validated DTOs; CI-03)');
+  n('api', 'app', 60, 500, 240, 200, 'Spring Boot API', 'REST /api/v1 · OpenAPI (CI-01, CI-07); business outcomes separate from HTTP errors (CI-04); correlation IDs, idempotency, conflict checks (CI-08)', { refs: R.api });
   [
     ['c01', 'C01 auth_workspace', 'I01 / I02 · mandatory gate for protected routes'], ['c03', 'C03 analytics_orchestrator', 'I04 · Ask Data pipeline'],
     ['c06', 'C06 report_archive', 'I05 · history, saved reports, versions'], ['c04', 'C04 schema_design_orchestrator', 'I06 · typed or spoken design brief'],
@@ -124,7 +124,7 @@ page('02', 'Backend Component Architecture', ({ n, z, g, e }) => {
   n('c02', 'mod', 960, 150, 300, 90, 'C02 metadata_registry', 'I11 · approved catalog, publication mapping', { refs: R.c02, cid: 'C02', fs: 16 });
   n('c10', 'mod', 960, 270, 300, 90, 'C10 safe_sql_gateway', 'I14 · guard + read-only execution', { refs: R.c10, cid: 'C10', fs: 16 });
   g('adp', 960, 400, 300, 460, 'Shared adapters (in-process)');
-  n('asr', 'app', 980, 440, 260, 90, 'Local ASR adapter', 'I12 → isolated Faster-Whisper', { refs: R.asr, fs: 15 });
+  n('asr', 'app', 980, 440, 260, 90, 'Local ASR adapter', 'I12 → isolated Speech-to-Text service', { refs: R.asr, fs: 15 });
   n('llm', 'app', 980, 540, 260, 90, 'Unified LLM provider', 'I13 → Ollama / optional Gemini', { refs: R.llm, fs: 15 });
   n('insp', 'app', 980, 640, 260, 90, 'Live inspection adapter', 'I15 · fixed code, no raw SQL', { refs: R.insp, fs: 15 });
   n('mail', 'app', 980, 740, 260, 90, 'Mail adapter', 'I03 · conditional recovery mail', { refs: R.mail, fs: 15 });
@@ -142,7 +142,7 @@ page('02', 'Backend Component Architecture', ({ n, z, g, e }) => {
   z('tb07', 'TB-07', 1630, 370, 360, 180, 'TB-07 Operations');
   n('c09', 'mod', 1650, 410, 320, 120, 'C09 data_loader', 'separate restricted CLI entrypoint; same codebase; no public endpoint', { refs: R.c09, cid: 'C09', fs: 16 });
   z('tb08', 'TB-08', 2010, 370, 360, 180, 'TB-08 Research');
-  n('c11', 'mod', 2030, 410, 320, 120, 'C11 evaluation_runner', 'separate research entrypoint; same codebase; no Live access', { refs: R.c11, cid: 'C11', fs: 16 });
+  n('c11', 'mod', 2030, 410, 320, 120, 'C11 evaluation_runner', 'separate research entrypoint; Python tools; no Live access', { refs: R.c11, cid: 'C11', fs: 16 });
   z('tb05', 'TB-05', 1630, 580, 740, 150, 'TB-05 Privileged execution');
   n('worker', 'priv', 1650, 620, 700, 90, 'Isolated Admin Worker', 'same codebase, separate process — the only exception to in-process module calls (AD-02, AD-04)', { refs: R.worker, fs: 16 });
   n('rules', 'note', 1630, 760, 740, 410, 'Composition rules', [
@@ -203,7 +203,7 @@ page('03', 'AI & Analytics Pipeline', ({ n, z, g, e }) => {
   n('gnote', 'member', 2040, 150, 310, 110, 'No paid fallback', 'no automatic provider switching; restricted egress', { fs: 15 });
   z('tb04', 'TB-04', 1660, 310, 710, 300, 'TB-04 Inference (isolated processes)');
   n('ollama', 'inf', 1700, 350, 300, 100, 'Ollama · Qwen3 8B (default)', 'same-host private HTTP; pinned config', { refs: R.ollama, fs: 16 });
-  n('fw', 'inf', 1700, 470, 300, 110, 'Faster-Whisper Large-v3', 'separate credential-free process; no raw audio egress', { refs: R.fw, fs: 16 });
+  n('fw', 'inf', 1700, 470, 300, 110, 'Speech-to-Text service (Python)', 'separate credential-free process; no raw audio egress', { refs: R.fw, fs: 16 });
   n('inote', 'member', 2040, 350, 310, 230, 'Inference boundary', 'authorized minimal input only; no tool authority; no DB, worker or credentials; outputs are proposals (SB-02, CI-05)', { fs: 15 });
   z('tb06', 'TB-06', 1660, 650, 710, 520, 'TB-06 Persistence');
   n('pgv', 'db', 1700, 700, 340, 200, 'PostgreSQL approved read-only views', 'Sales / Inventory / HR; versioned; candidate views denied by default', { refs: ['PostgreSQL live approved views'], fs: 16 });
@@ -231,7 +231,7 @@ page('03', 'AI & Analytics Pipeline', ({ n, z, g, e }) => {
   e('L20', 'local', 's_ref', 's_res', '');
   e('E20', 'cat', 'c03g', 'c02', 'E20 · I11 approved catalog');
   e('E21', 'cat', 'c03g', 'asr', 'E21 · I12 voice only');
-  e('E22', 'cat', 'asr', 'fw', 'E22 · IPC');
+  e('E22', 'cat', 'asr', 'fw', 'E22 · HTTP');
   e('E23', 'cat', 'c03g', 'llm', 'E23 · I13');
   e('E26', 'cat', 'llm', 'ollama', 'E26 · same-host private HTTP');
   e('E27', 'opt', 'llm', 'gemini', 'E27 · optional HTTPS');
@@ -410,7 +410,7 @@ page('07', 'Security & Trust Boundaries', ({ n, z, e }) => {
   n('nginx', 'app', 360, 330, 150, 170, 'Nginx OSS', 'only exposed listener; strips spoofed forwarding headers', { refs: R.nginx, fs: 16 });
   z('tb03', 'TB-03', 560, 110, 650, 430, 'TB-03 Application');
   n('t3', 'member', 580, 160, 610, 130, 'Members', 'C02–C08, C10, AI job coordinator, ASR / LLM / mail / inspection adapters; no db_manager; no arbitrary SQL');
-  n('api', 'app', 640, 330, 200, 170, 'FastAPI API', 'trusts only the configured proxy', { refs: R.api, fs: 16 });
+  n('api', 'app', 640, 330, 200, 170, 'Spring Boot API', 'trusts only the configured proxy', { refs: R.api, fs: 16 });
   n('c01', 'mod', 980, 330, 210, 170, 'C01 auth_workspace', 'session, role, workspace and object checks; MFA; deny before any model call', { refs: R.c01, cid: 'C01', fs: 16 });
   z('tb06', 'TB-06', 1240, 110, 400, 430, 'TB-06 Persistence');
   n('t6', 'member', 1260, 160, 360, 130, 'Members', 'live business schemas, MongoDB documents + audit; restricted roles / pools');
@@ -454,7 +454,7 @@ page('08', 'Deployment & Infrastructure', ({ n, z, g, e }) => {
   z('net_edge', 'TB-02', 50, 200, 300, 300, 'TB-02 · edge network', { net: true });
   n('nginx', 'app', 70, 270, 220, 170, 'Nginx OSS container', 'the only published listener; verified TLS', { refs: R.nginx, fs: 16 });
   z('net_app', 'TB-03', 380, 200, 690, 640, 'TB-03 · application network', { net: true });
-  g('apip', 400, 250, 650, 570, 'FastAPI API process (C01–C08, C10, job coordinator, adapters)', { refs: ['FastAPI API', 'Instrumented components'] });
+  g('apip', 400, 250, 650, 570, 'Spring Boot API process (C01–C08, C10, jobs, adapters)', { refs: ['Spring Boot API', 'Instrumented components'] });
   n('c01', 'mod', 420, 300, 240, 100, 'C01 auth_workspace', 'recovery mail intents only', { refs: R.c01, cid: 'C01', fs: 16 });
   n('inproc', 'member', 420, 430, 240, 370, 'Also in-process', 'C02–C06, C08, C10 modules, AI job coordinator and live inspection adapter (logical separation, not OS isolation)', { fs: 15 });
   n('mail', 'app', 780, 300, 250, 100, 'Mail adapter', 'I03; no business or research data', { refs: R.mail, fs: 16 });
@@ -463,7 +463,7 @@ page('08', 'Deployment & Infrastructure', ({ n, z, g, e }) => {
   n('c07', 'mod', 780, 700, 250, 100, 'C07 live_db_admin', 'I08', { refs: R.c07, cid: 'C07', fs: 16 });
   n('netp', 'note', 1100, 210, 760, 140, 'Network policy (SB-01)', ['default-deny membership and egress; only Nginx is published; no host network or docker.sock sharing', 'multi-homed components: IP forwarding prohibited; negative reachability to be tested'], { fs: 15 });
   z('net_inf', 'TB-04', 1100, 380, 360, 310, 'TB-04 · inference network', { net: true });
-  n('fw', 'inf', 1120, 420, 320, 110, 'Faster-Whisper process', 'restricted, credential-free; no egress', { refs: R.fw, fs: 16 });
+  n('fw', 'inf', 1120, 420, 320, 110, 'Speech-to-Text service (Python)', 'restricted, credential-free; no egress', { refs: R.fw, fs: 16 });
   n('ollama', 'inf', 1120, 560, 320, 110, 'Ollama process', 'same-host private HTTP; models pre-provisioned by operator', { refs: R.ollama, fs: 16 });
   z('net_wkr', 'TB-05', 1100, 700, 360, 160, 'TB-05 · worker network', { net: true });
   n('worker', 'priv', 1120, 750, 300, 90, 'Isolated Admin Worker', 'private mTLS endpoint; no Nginx route', { refs: R.worker, fs: 15 });
@@ -489,7 +489,7 @@ page('08', 'Deployment & Infrastructure', ({ n, z, g, e }) => {
   e('E08', 'opt', 'mail', 'brevo', 'E08 · TLS SMTP 465, disabled by default', { srcSides: [3] });
   e('E65', 'cat', 'apip', 'obs', 'E65 · OTel / Prometheus / logs (sanitized); also worker, relay, jobs', { srcSides: [1], dstSides: [3] });
   e('E03', 'cat', 'nginx', 'apip', 'E03 · HTTPS', { secondary: true });
-  e('E22', 'cat', 'asr', 'fw', 'E22 · IPC', { secondary: true });
+  e('E22', 'cat', 'asr', 'fw', 'E22', { secondary: true });
   e('E26', 'cat', 'llm', 'ollama', 'E26', { secondary: true });
   e('E43', 'cat', 'c07', 'worker', 'E43', { secondary: true });
   e('E44', 'cat', 'worker', 'pg', 'E44 · TLS', { secondary: true });

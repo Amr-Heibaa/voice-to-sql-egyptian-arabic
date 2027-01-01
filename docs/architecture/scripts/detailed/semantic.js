@@ -64,7 +64,7 @@ module.exports = ({ pages, cells, cat, ok, refsOf, zoneOf, chain }) => {
   ok('AR-06 no path from evaluation back to generation', !reach(p9, stands(p9, 'Evaluation Runner'), stands(p9, 'Experiment Runner')), '', S);
 
   // ---------- model / ASR cells hold no execution authority (all pages, local flows included)
-  const MODEL = ['Unified LLM provider', 'Local ASR adapter', 'Ollama', 'Faster-Whisper', 'Gemini Free'];
+  const MODEL = ['Unified LLM provider', 'Local ASR adapter', 'Ollama', 'Speech-to-Text service', 'Gemini Free'];
   const bad = Object.values(cells).filter(e => e.edge === '1' && MODEL.some(m => (cells[e.source].cq_refs || '').split('|').includes(m)) && !['E22', 'E26', 'E27'].includes(e.cq_edge) && !(e.cq_aliases || '').split('|').every(x => ['E22', 'E26', 'E27'].includes(x)));
   ok('model / ASR cells emit only E22 / E26 / E27 (no local or other edges)', bad.length === 0, bad.map(e => e.id).join(' '), S);
 

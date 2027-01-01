@@ -51,7 +51,7 @@
 
 For every measured P2-versus-P4 comparison, freeze the same LLM provider, exact model version and relevant configuration for both pipelines; never switch providers within that comparison. Final model/version selection and free-tier availability remain unverified until the pilot is reviewed.
 
-**Approved evaluation tooling (D-43; not implementation evidence):** Pytest, HTTPX, Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook. D-46 (Q08.11) adds SciPy and Matplotlib, YAML/JSON configurations, JSONL/CSV results and SHA-256 manifests; no paid tracking platform. The final research-evaluation LLM model/version remains subject to pilot benchmarking and free-tier availability; every run must record the exact provider, model, version and configuration.
+**Approved evaluation tooling (D-43, changed by D-53; not implementation evidence):** JUnit 5, MockMvc, Testcontainers and ArchUnit for the Java backend; Pytest and HTTPX for the Python speech service and evaluation tools; Vitest, Playwright, Pandas, NumPy, scikit-learn, JiWER and Jupyter Notebook. D-46 (Q08.11) adds SciPy and Matplotlib, YAML/JSON configurations, JSONL/CSV results and SHA-256 manifests; no paid tracking platform. The final research-evaluation LLM model/version remains subject to pilot benchmarking and free-tier availability; every run must record the exact provider, model, version and configuration.
 
 ### A.4 Metrics (definitions: SPEC §15.2 and DATA §7.4)
 
