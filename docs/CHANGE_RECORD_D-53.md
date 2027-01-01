@@ -24,7 +24,7 @@ Not changed: the designation Layered Architecture with Modular Design (D-52), th
 | D-53.4 | The speech model is chosen by a local trial of **Whisper Large-v3, Cohere Transcribe Arabic and Jais-ASR**. The choice uses development recordings only. People who record for the trial do not record the held-out test | D-43 Q09.6 (Whisper Large-v3 fixed in advance) | Approved as a trial. The model is not selected |
 | D-53.5 | Dependency rules for the 4 layers (section 4) | Adds detail to D-52 | Approved |
 | D-53.6 | SQL that the gateway refuses is not sent back to the model for another try. The request becomes a guided Abstain | Confirms SPECIFICATION.md §8.1 step 10 | Approved |
-| D-53.7 | The code lives in a **new, separate repository that holds code only**: `clearquery-app`, private. This repository stays the home of the documents | Answers the open question in CONTRIBUTING.md about where code lives; confirmed by the owner | Approved |
+| D-53.7 | The code lives in a **new, separate repository that holds code only**: `clearquery-app`, private (name note, 1 Jan 2027: it was created as `sayeddabdou/Clear-Query-Grad`). This repository stays the home of the documents | Answers the open question in CONTRIBUTING.md about where code lives; confirmed by the owner | Approved |
 | D-53.8 | Order of work for the 60% implementation (section 5) | Order only; no requirement is removed | Approved for the January 60% version only |
 
 **Why Java.** The team knows Java better than Python, and every member has to be able to explain their own code. Speech recognition stays in Python because its libraries are there.

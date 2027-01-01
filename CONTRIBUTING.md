@@ -2,7 +2,7 @@
 
 This is the team's official workflow (D-35, approved by the student on 24 Oct 2026). It applies to every human contributor and every AI coding agent. The project rules themselves live in [AGENTS.md](AGENTS.md); this file only describes **how** changes reach `main`.
 
-> **Current stage:** SRS & SDD (Project Team Leader, 1 Dec 2026). The Proposal phase is completed (registration form accepted; Proposal Document, Presentation and 10% PoC submitted; Proposal Discussion passed). Full system implementation is **NOT STARTED** ([PROJECT_STATUS.md](PROJECT_STATUS.md)). Do not start coding, generating data or creating infrastructure unless that task has been explicitly authorized. System code lives in the separate private repository `clearquery-app`, which holds code only (D-53.7). This repository holds the documents.
+> **Current stage:** SRS & SDD (Project Team Leader, 1 Dec 2026). The Proposal phase is completed (registration form accepted; Proposal Document, Presentation and 10% PoC submitted; Proposal Discussion passed). The completed full system does not exist yet; the January 60% version is being built in parallel (Jira epic `CQP-40`, [PROJECT_STATUS.md](PROJECT_STATUS.md)). Do not start coding, generating data or creating infrastructure unless that task has been explicitly authorized. System code lives in the separate private repository `sayeddabdou/Clear-Query-Grad`, which holds code only (D-53.7). This repository holds the documents.
 
 ## 1. The workflow
 
