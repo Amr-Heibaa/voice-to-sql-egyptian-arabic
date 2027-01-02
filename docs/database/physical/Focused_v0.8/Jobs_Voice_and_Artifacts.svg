@@ -1,0 +1,433 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2892" height="1776" viewBox="-72 -182 2892 1776" font-family="Segoe UI, Arial, sans-serif">
+<title>ClearQuery Database Schema v0.8 | AI Jobs, Voice Transcripts, Artifacts and Reconciliation</title><rect x="-72" y="-182" width="2892" height="1776" fill="#ffffff"/>
+<text x="0" y="-96" font-size="30" font-weight="700" fill="#162c42" text-anchor="start">ClearQuery Database Schema v0.8 | AI Jobs, Voice Transcripts, Artifacts and Reconciliation</text>
+<text x="0" y="-72.0" font-size="15.0" font-weight="400" fill="#6b6b6b" text-anchor="start">Proposed design.</text>
+<text x="0" y="40" font-size="28" font-weight="700" fill="#20334e" text-anchor="start">GOVERNANCE: VOICE AND LOADS</text>
+<text x="756" y="40" font-size="28" font-weight="700" fill="#20334e" text-anchor="start">CORE AND IAM (REFERENCED)</text>
+<text x="1512" y="40" font-size="28" font-weight="700" fill="#20334e" text-anchor="start">GOVERNANCE: JOBS AND ARTIFACTS</text>
+<g fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="miter">
+<path id="rel_artifact_references_accounts" d="M2220 372L2100 372L2100 912L1284 912"/>
+<path id="rel_artifact_references_workspaces" d="M2220 348L2076 348L2076 888L1332 888L1332 624L1284 624"/>
+<path id="rel_load_batches_workspaces" d="M528 756L852 756L852 708"/>
+<path id="rel_voice_transcripts_workspaces" d="M528 420L852 420L852 528"/>
+<path id="rel_ai_jobs_sessions" d="M1512 108L1284 108"/>
+<path id="rel_ai_jobs_workspaces" d="M1512 468L1188 468L1188 528"/>
+<path id="rel_ai_jobs_artifact_references" d="M2040 108L2220 108"/>
+<path id="rel_voice_transcripts_sessions" d="M528 108L756 108"/>
+<path id="rel_sessions_accounts" d="M756 252L708 252L708 888L756 888"/>
+<path id="rel_reconciliation_findings_artifact_references" d="M2316 624L2316 516"/>
+<path id="rel_reconciliation_findings_reconciliation_runs" d="M2340 1080L2340 1188"/>
+<path d="M2220 365L2206 372L2220 379"/><circle cx="2201" cy="372" r="5" fill="#fff"/>
+<path d="M1292 919L1292 905"/>
+<circle cx="1301" cy="912" r="5" fill="#fff"/>
+<path d="M2220 341L2206 348L2220 355"/><circle cx="2201" cy="348" r="5" fill="#fff"/>
+<path d="M1292 631L1292 617"/>
+<circle cx="1301" cy="624" r="5" fill="#fff"/>
+<path d="M528 763L542 756L528 749"/><circle cx="547" cy="756" r="5" fill="#fff"/>
+<path d="M859 716L845 716"/>
+<path d="M859 722L845 722"/>
+<path d="M528 427L542 420L528 413"/><circle cx="547" cy="420" r="5" fill="#fff"/>
+<path d="M845 520L859 520"/>
+<circle cx="852" cy="511" r="5" fill="#fff"/>
+<path d="M1512 101L1498 108L1512 115"/><circle cx="1493" cy="108" r="5" fill="#fff"/>
+<path d="M1292 115L1292 101"/>
+<path d="M1298 115L1298 101"/>
+<path d="M1512 461L1498 468L1512 475"/><circle cx="1493" cy="468" r="5" fill="#fff"/>
+<path d="M1181 520L1195 520"/>
+<circle cx="1188" cy="511" r="5" fill="#fff"/>
+<path d="M2040 115L2054 108L2040 101"/><circle cx="2059" cy="108" r="5" fill="#fff"/>
+<path d="M2212 101L2212 115"/>
+<circle cx="2203" cy="108" r="5" fill="#fff"/>
+<path d="M528 115L542 108L528 101"/><circle cx="547" cy="108" r="5" fill="#fff"/>
+<path d="M748 101L748 115"/>
+<path d="M742 101L742 115"/>
+<path d="M756 245L742 252L756 259"/><circle cx="737" cy="252" r="5" fill="#fff"/>
+<path d="M748 881L748 895"/>
+<path d="M742 881L742 895"/>
+<path d="M2309 624L2316 610L2323 624"/><circle cx="2316" cy="605" r="5" fill="#fff"/>
+<path d="M2323 524L2309 524"/>
+<circle cx="2316" cy="533" r="5" fill="#fff"/>
+<path d="M2347 1080L2340 1094L2333 1080"/><circle cx="2340" cy="1099" r="5" fill="#fff"/>
+<path d="M2333 1180L2347 1180"/>
+<path d="M2333 1174L2347 1174"/>
+</g>
+<g id="governance.voice_transcripts"><rect x="0" y="84" width="528" height="516" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 85h526v37h-526z" fill="#e2edf4"/><path d="M0 122h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="110" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">voice_transcripts</text>
+<text x="512" y="109" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">governance</text>
+<text x="16" y="153" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="153" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">transcript_id</text>
+<text x="308" y="153" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M16 161.5h496" stroke="#ededed"/>
+<text x="72" y="181" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">transcript_version</text>
+<text x="308" y="181" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M16 189.5h496" stroke="#ededed"/>
+<text x="16" y="209" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="209" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">account_id</text>
+<text x="308" y="209" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M16 217.5h496" stroke="#ededed"/>
+<text x="16" y="237" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="237" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">session_id</text>
+<text x="308" y="237" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M16 245.5h496" stroke="#ededed"/>
+<text x="72" y="265" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">purpose</text>
+<text x="308" y="265" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M16 273.5h496" stroke="#ededed"/>
+<text x="16" y="293" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="293" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">workspace_id</text>
+<text x="308" y="293" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M16 301.5h496" stroke="#ededed"/>
+<text x="72" y="321" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sandbox_domain</text>
+<text x="308" y="321" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(40)</text>
+<path d="M16 329.5h496" stroke="#ededed"/>
+<text x="72" y="349" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">target_id</text>
+<text x="308" y="349" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M16 357.5h496" stroke="#ededed"/>
+<text x="72" y="377" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">target_version</text>
+<text x="308" y="377" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M16 385.5h496" stroke="#ededed"/>
+<text x="72" y="405" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">expected_schema_version</text>
+<text x="308" y="405" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 413.5h496" stroke="#ededed"/>
+<text x="72" y="433" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">draft_text</text>
+<text x="308" y="433" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 441.5h496" stroke="#ededed"/>
+<text x="72" y="461" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">state</text>
+<text x="308" y="461" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M16 469.5h496" stroke="#ededed"/>
+<text x="72" y="489" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">created_at</text>
+<text x="308" y="489" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M16 497.5h496" stroke="#ededed"/>
+<text x="72" y="517" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">expires_at</text>
+<text x="308" y="517" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M16 525.5h496" stroke="#ededed"/>
+<text x="72" y="545" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">consumed_at</text>
+<text x="308" y="545" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M16 553.5h496" stroke="#ededed"/>
+<text x="72" y="573" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">consumed_by_request</text>
+<text x="308" y="573" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+</g>
+<g id="governance.load_batches"><rect x="0" y="708" width="528" height="408" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 709h526v37h-526z" fill="#e2edf4"/><path d="M0 746h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="734" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">load_batches</text>
+<text x="512" y="733" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">governance</text>
+<text x="16" y="777" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="777" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">load_id</text>
+<text x="308" y="777" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M16 785.5h496" stroke="#ededed"/>
+<text x="16" y="805" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="805" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">workspace_id</text>
+<text x="308" y="805" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M16 813.5h496" stroke="#ededed"/>
+<text x="72" y="833" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">source_sha256</text>
+<text x="308" y="833" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character(64)</text>
+<path d="M16 841.5h496" stroke="#ededed"/>
+<text x="72" y="861" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">mapping_version</text>
+<text x="308" y="861" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 869.5h496" stroke="#ededed"/>
+<text x="72" y="889" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">dataset_release_id</text>
+<text x="308" y="889" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 897.5h496" stroke="#ededed"/>
+<text x="72" y="917" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">status</text>
+<text x="308" y="917" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M16 925.5h496" stroke="#ededed"/>
+<text x="72" y="945" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">started_at</text>
+<text x="308" y="945" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M16 953.5h496" stroke="#ededed"/>
+<text x="72" y="973" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">completed_at</text>
+<text x="308" y="973" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M16 981.5h496" stroke="#ededed"/>
+<text x="72" y="1001" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">coverage_from</text>
+<text x="308" y="1001" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M16 1009.5h496" stroke="#ededed"/>
+<text x="72" y="1029" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">coverage_to</text>
+<text x="308" y="1029" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M16 1037.5h496" stroke="#ededed"/>
+<text x="72" y="1057" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">rows_loaded</text>
+<text x="308" y="1057" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 1065.5h496" stroke="#ededed"/>
+<text x="72" y="1085" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">rows_rejected</text>
+<text x="308" y="1085" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+</g>
+<g id="iam.sessions"><rect x="756" y="84" width="528" height="288" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M757 85h526v37h-526z" fill="#e5edf9"/><path d="M756 122h528" stroke="#333333" stroke-width="1"/>
+<text x="772" y="110" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">sessions</text>
+<text x="1268" y="109" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">iam</text>
+<text x="772" y="153" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="828" y="153" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">session_id</text>
+<text x="1064" y="153" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M772 161.5h496" stroke="#ededed"/>
+<text x="772" y="181" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="828" y="181" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">account_id</text>
+<text x="1064" y="181" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M772 189.5h496" stroke="#ededed"/>
+<text x="828" y="209" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">issued_at</text>
+<text x="1064" y="209" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M772 217.5h496" stroke="#ededed"/>
+<text x="828" y="237" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">last_seen_at</text>
+<text x="1064" y="237" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M772 245.5h496" stroke="#ededed"/>
+<text x="828" y="265" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">expires_at</text>
+<text x="1064" y="265" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M772 273.5h496" stroke="#ededed"/>
+<text x="828" y="293" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">revoked_at</text>
+<text x="1064" y="293" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M772 301.5h496" stroke="#ededed"/>
+<text x="828" y="321" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">mfa_verified_at</text>
+<text x="1064" y="321" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M772 329.5h496" stroke="#ededed"/>
+<text x="828" y="349" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">last_step_up_at</text>
+<text x="1064" y="349" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+</g>
+<g id="core.workspaces"><rect x="756" y="528" width="528" height="180" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M757 529h526v37h-526z" fill="#e9edf3"/><path d="M756 566h528" stroke="#333333" stroke-width="1"/>
+<text x="772" y="554" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">workspaces</text>
+<text x="1268" y="553" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">core</text>
+<text x="772" y="597" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="828" y="597" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">workspace_id</text>
+<text x="1064" y="597" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M772 605.5h496" stroke="#ededed"/>
+<text x="772" y="625" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="828" y="625" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">company_id</text>
+<text x="1064" y="625" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(40)</text>
+<path d="M772 633.5h496" stroke="#ededed"/>
+<text x="828" y="653" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">display_name</text>
+<text x="1064" y="653" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(32)</text>
+<path d="M772 661.5h496" stroke="#ededed"/>
+<text x="828" y="681" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">is_active</text>
+<text x="1064" y="681" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="iam.accounts"><rect x="756" y="864" width="528" height="288" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M757 865h526v37h-526z" fill="#e5edf9"/><path d="M756 902h528" stroke="#333333" stroke-width="1"/>
+<text x="772" y="890" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">accounts</text>
+<text x="1268" y="889" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">iam</text>
+<text x="772" y="933" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="828" y="933" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">account_id</text>
+<text x="1064" y="933" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M772 941.5h496" stroke="#ededed"/>
+<text x="828" y="961" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">email</text>
+<text x="1064" y="961" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(320)</text>
+<path d="M772 969.5h496" stroke="#ededed"/>
+<text x="828" y="989" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">password_hash</text>
+<text x="1064" y="989" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M772 997.5h496" stroke="#ededed"/>
+<text x="772" y="1017" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="828" y="1017" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">level_code</text>
+<text x="1064" y="1017" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M772 1025.5h496" stroke="#ededed"/>
+<text x="828" y="1045" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">is_active</text>
+<text x="1064" y="1045" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+<path d="M772 1053.5h496" stroke="#ededed"/>
+<text x="828" y="1073" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">created_at</text>
+<text x="1064" y="1073" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M772 1081.5h496" stroke="#ededed"/>
+<text x="828" y="1101" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">must_change_password</text>
+<text x="1064" y="1101" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+<path d="M772 1109.5h496" stroke="#ededed"/>
+<text x="828" y="1129" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">row_version</text>
+<text x="1064" y="1129" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+</g>
+<g id="governance.ai_jobs"><rect x="1512" y="84" width="528" height="768" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1513 85h526v37h-526z" fill="#e2edf4"/><path d="M1512 122h528" stroke="#333333" stroke-width="1"/>
+<text x="1528" y="110" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">ai_jobs</text>
+<text x="2024" y="109" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">governance</text>
+<text x="1528" y="153" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="1584" y="153" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">job_id</text>
+<text x="1820" y="153" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M1528 161.5h496" stroke="#ededed"/>
+<text x="1584" y="181" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">request_id</text>
+<text x="1820" y="181" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M1528 189.5h496" stroke="#ededed"/>
+<text x="1584" y="209" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">correlation_id</text>
+<text x="1820" y="209" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M1528 217.5h496" stroke="#ededed"/>
+<text x="1528" y="237" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="1584" y="237" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">account_id</text>
+<text x="1820" y="237" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M1528 245.5h496" stroke="#ededed"/>
+<text x="1528" y="265" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="1584" y="265" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">session_id</text>
+<text x="1820" y="265" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M1528 273.5h496" stroke="#ededed"/>
+<text x="1584" y="293" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">purpose</text>
+<text x="1820" y="293" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M1528 301.5h496" stroke="#ededed"/>
+<text x="1584" y="321" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">action</text>
+<text x="1820" y="321" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(24)</text>
+<path d="M1528 329.5h496" stroke="#ededed"/>
+<text x="1528" y="349" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="1584" y="349" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">workspace_id</text>
+<text x="1820" y="349" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M1528 357.5h496" stroke="#ededed"/>
+<text x="1584" y="377" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sandbox_domain</text>
+<text x="1820" y="377" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(40)</text>
+<path d="M1528 385.5h496" stroke="#ededed"/>
+<text x="1584" y="405" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">target_id</text>
+<text x="1820" y="405" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M1528 413.5h496" stroke="#ededed"/>
+<text x="1584" y="433" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">target_version</text>
+<text x="1820" y="433" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M1528 441.5h496" stroke="#ededed"/>
+<text x="1584" y="461" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">input_sha256</text>
+<text x="1820" y="461" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character(64)</text>
+<path d="M1528 469.5h496" stroke="#ededed"/>
+<text x="1584" y="489" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">idempotency_key</text>
+<text x="1820" y="489" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(80)</text>
+<path d="M1528 497.5h496" stroke="#ededed"/>
+<text x="1584" y="517" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">idem_expires_at</text>
+<text x="1820" y="517" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M1528 525.5h496" stroke="#ededed"/>
+<text x="1584" y="545" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">state</text>
+<text x="1820" y="545" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M1528 553.5h496" stroke="#ededed"/>
+<text x="1584" y="573" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">queued_at</text>
+<text x="1820" y="573" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M1528 581.5h496" stroke="#ededed"/>
+<text x="1584" y="601" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">queue_deadline_at</text>
+<text x="1820" y="601" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M1528 609.5h496" stroke="#ededed"/>
+<text x="1584" y="629" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">started_at</text>
+<text x="1820" y="629" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M1528 637.5h496" stroke="#ededed"/>
+<text x="1584" y="657" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">finished_at</text>
+<text x="1820" y="657" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M1528 665.5h496" stroke="#ededed"/>
+<text x="1584" y="685" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">lease_owner</text>
+<text x="1820" y="685" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M1528 693.5h496" stroke="#ededed"/>
+<text x="1584" y="713" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">fence_token</text>
+<text x="1820" y="713" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1528 721.5h496" stroke="#ededed"/>
+<text x="1584" y="741" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">lease_expires_at</text>
+<text x="1820" y="741" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M1528 749.5h496" stroke="#ededed"/>
+<text x="1584" y="769" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cancel_requested_at</text>
+<text x="1820" y="769" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M1528 777.5h496" stroke="#ededed"/>
+<text x="1528" y="797" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="1584" y="797" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">result_ref_id</text>
+<text x="1820" y="797" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1528 805.5h496" stroke="#ededed"/>
+<text x="1584" y="825" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">error_code</text>
+<text x="1820" y="825" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(48)</text>
+</g>
+<g id="governance.artifact_references"><rect x="2220" y="84" width="528" height="432" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M2221 85h526v37h-526z" fill="#e2edf4"/><path d="M2220 122h528" stroke="#333333" stroke-width="1"/>
+<text x="2236" y="110" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">artifact_references</text>
+<text x="2732" y="109" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">governance</text>
+<text x="2236" y="153" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="2292" y="153" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">ref_id</text>
+<text x="2528" y="153" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M2236 161.5h496" stroke="#ededed"/>
+<text x="2292" y="181" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">artifact_category</text>
+<text x="2528" y="181" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(24)</text>
+<path d="M2236 189.5h496" stroke="#ededed"/>
+<text x="2292" y="209" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">owner_component</text>
+<text x="2528" y="209" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M2236 217.5h496" stroke="#ededed"/>
+<text x="2292" y="237" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">mongo_collection</text>
+<text x="2528" y="237" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M2236 245.5h496" stroke="#ededed"/>
+<text x="2292" y="265" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">document_id</text>
+<text x="2528" y="265" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M2236 273.5h496" stroke="#ededed"/>
+<text x="2292" y="293" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">doc_version</text>
+<text x="2528" y="293" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M2236 301.5h496" stroke="#ededed"/>
+<text x="2292" y="321" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">content_sha256</text>
+<text x="2528" y="321" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character(64)</text>
+<path d="M2236 329.5h496" stroke="#ededed"/>
+<text x="2292" y="349" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">ref_state</text>
+<text x="2528" y="349" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M2236 357.5h496" stroke="#ededed"/>
+<text x="2292" y="377" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">row_version</text>
+<text x="2528" y="377" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M2236 385.5h496" stroke="#ededed"/>
+<text x="2236" y="405" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="2292" y="405" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">account_id</text>
+<text x="2528" y="405" font-size="14" font-weight="400" fill="#444444" text-anchor="start">uuid</text>
+<path d="M2236 413.5h496" stroke="#ededed"/>
+<text x="2236" y="433" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="2292" y="433" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">workspace_id</text>
+<text x="2528" y="433" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M2236 441.5h496" stroke="#ededed"/>
+<text x="2292" y="461" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">created_at</text>
+<text x="2528" y="461" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M2236 469.5h496" stroke="#ededed"/>
+<text x="2292" y="489" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">state_changed_at</text>
+<text x="2528" y="489" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+</g>
+<g id="governance.reconciliation_findings"><rect x="2220" y="624" width="528" height="456" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M2221 625h526v37h-526z" fill="#e2edf4"/><path d="M2220 662h528" stroke="#333333" stroke-width="1"/>
+<text x="2236" y="650" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">reconciliation_findings</text>
+<text x="2732" y="649" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">governance</text>
+<text x="2236" y="693" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="2292" y="693" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">finding_id</text>
+<text x="2528" y="693" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M2236 701.5h496" stroke="#ededed"/>
+<text x="2236" y="721" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="2292" y="721" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">run_id</text>
+<text x="2528" y="721" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M2236 729.5h496" stroke="#ededed"/>
+<text x="2236" y="749" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="2292" y="749" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">ref_id</text>
+<text x="2528" y="749" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M2236 757.5h496" stroke="#ededed"/>
+<text x="2292" y="777" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">mongo_collection</text>
+<text x="2528" y="777" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M2236 785.5h496" stroke="#ededed"/>
+<text x="2292" y="805" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">document_id</text>
+<text x="2528" y="805" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M2236 813.5h496" stroke="#ededed"/>
+<text x="2292" y="833" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">doc_version</text>
+<text x="2528" y="833" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M2236 841.5h496" stroke="#ededed"/>
+<text x="2292" y="861" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">finding_kind</text>
+<text x="2528" y="861" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(24)</text>
+<path d="M2236 869.5h496" stroke="#ededed"/>
+<text x="2292" y="889" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">expected_sha256</text>
+<text x="2528" y="889" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character(64)</text>
+<path d="M2236 897.5h496" stroke="#ededed"/>
+<text x="2292" y="917" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">observed_sha256</text>
+<text x="2528" y="917" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character(64)</text>
+<path d="M2236 925.5h496" stroke="#ededed"/>
+<text x="2292" y="945" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">detected_at</text>
+<text x="2528" y="945" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M2236 953.5h496" stroke="#ededed"/>
+<text x="2292" y="973" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">resolution</text>
+<text x="2528" y="973" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M2236 981.5h496" stroke="#ededed"/>
+<text x="2292" y="1001" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">resolved_at</text>
+<text x="2528" y="1001" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M2236 1009.5h496" stroke="#ededed"/>
+<text x="2292" y="1029" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">resolved_by</text>
+<text x="2528" y="1029" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M2236 1037.5h496" stroke="#ededed"/>
+<text x="2292" y="1057" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">evidence_ref</text>
+<text x="2528" y="1057" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+</g>
+<g id="governance.reconciliation_runs"><rect x="2220" y="1188" width="528" height="264" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M2221 1189h526v37h-526z" fill="#e2edf4"/><path d="M2220 1226h528" stroke="#333333" stroke-width="1"/>
+<text x="2236" y="1214" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">reconciliation_runs</text>
+<text x="2732" y="1213" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">governance</text>
+<text x="2236" y="1257" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="2292" y="1257" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">run_id</text>
+<text x="2528" y="1257" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M2236 1265.5h496" stroke="#ededed"/>
+<text x="2292" y="1285" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">started_at</text>
+<text x="2528" y="1285" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M2236 1293.5h496" stroke="#ededed"/>
+<text x="2292" y="1313" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">finished_at</text>
+<text x="2528" y="1313" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M2236 1321.5h496" stroke="#ededed"/>
+<text x="2292" y="1341" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">scope</text>
+<text x="2528" y="1341" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M2236 1349.5h496" stroke="#ededed"/>
+<text x="2292" y="1369" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">checked</text>
+<text x="2528" y="1369" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M2236 1377.5h496" stroke="#ededed"/>
+<text x="2292" y="1397" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">findings</text>
+<text x="2528" y="1397" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M2236 1405.5h496" stroke="#ededed"/>
+<text x="2292" y="1425" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">run_by</text>
+<text x="2528" y="1425" font-size="14" font-weight="400" fill="#444444" text-anchor="start">name</text>
+</g>
+<g fill="none" stroke="#333333" stroke-width="1.6"><path d="M0 1527h70M8 1520v14M14 1520v14"/></g>
+<text x="82" y="1532" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">one, mandatory</text>
+<g fill="none" stroke="#333333" stroke-width="1.6"><path d="M215 1527h70M223 1520v14"/><circle cx="232" cy="1527" r="5" fill="#fff"/></g>
+<text x="297" y="1532" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">zero or one</text>
+<g fill="none" stroke="#333333" stroke-width="1.6"><path d="M405 1527h70M405 1520l14 7l-14 7"/><circle cx="424" cy="1527" r="5" fill="#fff"/></g>
+<text x="487" y="1532" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">zero or many</text>
+<text x="610" y="1532" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">PK: primary key, FK: foreign key</text>
+</svg>

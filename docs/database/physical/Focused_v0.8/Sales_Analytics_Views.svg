@@ -1,0 +1,467 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2280" height="2556" viewBox="-120 -182 2280 2556" font-family="Segoe UI, Arial, sans-serif">
+<title>ClearQuery Database Schema v0.8 | Sales Analytics Views and Their Sources</title><rect x="-120" y="-182" width="2280" height="2556" fill="#ffffff"/>
+<text x="-48" y="-96" font-size="30" font-weight="700" fill="#162c42" text-anchor="start">ClearQuery Database Schema v0.8 | Sales Analytics Views and Their Sources</text>
+<text x="-48" y="-72.0" font-size="15.0" font-weight="400" fill="#6b6b6b" text-anchor="start">Proposed design.</text>
+<text x="0" y="40" font-size="28" font-weight="700" fill="#20334e" text-anchor="start">SOURCE TABLES</text>
+<text x="780" y="40" font-size="28" font-weight="700" fill="#20334e" text-anchor="start">SALES ANALYTICS</text>
+<g fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="miter">
+<path id="rel_vw_sales_events_v1_product_costs" d="M780 1104L612 1104L612 1116L528 1116" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_stores_v1_stores" d="M780 108L528 108" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_products_v1_products" d="M780 492L576 492L576 504L528 504" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v2_sales_lines" d="M780 1656L636 1656L636 1704L528 1704" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v2_sales_headers" d="M780 1488L528 1488" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v3_vw_sales_events_v2" d="M1560 1476L1440 1476L1440 1536L1308 1536" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v1_sales_headers" d="M780 1248L660 1248L660 1416L528 1416" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_products_v1_product_categories" d="M780 588L576 588L576 864L528 864" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v2_product_costs" d="M780 1512L636 1512L636 1164L528 1164" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v2_returns" d="M924 1788L924 1992L528 1992" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_store_sales_v3_vw_sales_events_v2" d="M1560 1116L1416 1116L1416 1512L1308 1512" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v1_sales_lines" d="M780 1224L612 1224L612 1680L528 1680" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_completed_orders_v1_sales_headers" d="M780 900L588 900L588 1368L528 1368" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="dep_units_sold_sales_lines" d="M1560 1764L1344 1764L1344 1824L612 1824L612 1800L528 1800" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_sales_events_v1_returns" d="M780 1200L564 1200L564 1308L-48 1308L-48 1992L0 1992" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_store_sales_v2_vw_sales_events_v2" d="M1560 720L1380 720L1380 1488L1308 1488" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="rel_vw_store_sales_v1_vw_sales_events_v1" d="M1560 276L1356 276L1356 1104L1308 1104" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path id="dep_units_sold_sales_headers" d="M1560 1692L1344 1692L1344 1428L660 1428L660 1440L528 1440" stroke-dasharray="9 5" stroke-width="1.4"/>
+<path d="M541 1110L528 1116L541 1122"/>
+<path d="M541 102L528 108L541 114"/>
+<path d="M541 498L528 504L541 510"/>
+<path d="M541 1698L528 1704L541 1710"/>
+<path d="M541 1482L528 1488L541 1494"/>
+<path d="M1321 1530L1308 1536L1321 1542"/>
+<path d="M541 1410L528 1416L541 1422"/>
+<path d="M541 858L528 864L541 870"/>
+<path d="M541 1158L528 1164L541 1170"/>
+<path d="M541 1986L528 1992L541 1998"/>
+<path d="M1321 1506L1308 1512L1321 1518"/>
+<path d="M541 1674L528 1680L541 1686"/>
+<path d="M541 1362L528 1368L541 1374"/>
+<path d="M541 1794L528 1800L541 1806"/>
+<path d="M-13 1998L0 1992L-13 1986"/>
+<path d="M1321 1482L1308 1488L1321 1494"/>
+<path d="M1321 1098L1308 1104L1321 1110"/>
+<path d="M541 1434L528 1440L541 1446"/>
+</g>
+<g id="shared.stores"><rect x="0" y="84" width="528" height="324" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 85h526v37h-526z" fill="#e9edf3"/><path d="M0 122h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="110" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">stores</text>
+<text x="512" y="109" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">shared</text>
+<text x="16" y="153" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="153" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="308" y="153" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 161.5h496" stroke="#ededed"/>
+<text x="72" y="181" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_code</text>
+<text x="308" y="181" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(32)</text>
+<path d="M16 189.5h496" stroke="#ededed"/>
+<text x="72" y="209" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_ar</text>
+<text x="308" y="209" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 217.5h496" stroke="#ededed"/>
+<text x="72" y="237" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_en</text>
+<text x="308" y="237" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 245.5h496" stroke="#ededed"/>
+<text x="72" y="265" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">city</text>
+<text x="308" y="265" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 273.5h496" stroke="#ededed"/>
+<text x="72" y="293" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">region</text>
+<text x="308" y="293" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 301.5h496" stroke="#ededed"/>
+<text x="72" y="321" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">opened_on</text>
+<text x="308" y="321" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M16 329.5h496" stroke="#ededed"/>
+<text x="72" y="349" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">closed_on</text>
+<text x="308" y="349" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M16 357.5h496" stroke="#ededed"/>
+<text x="72" y="377" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">is_warehouse</text>
+<text x="308" y="377" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="shared.products"><rect x="0" y="480" width="528" height="288" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 481h526v37h-526z" fill="#e9edf3"/><path d="M0 518h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="506" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">products</text>
+<text x="512" y="505" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">shared</text>
+<text x="16" y="549" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="549" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="308" y="549" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 557.5h496" stroke="#ededed"/>
+<text x="72" y="577" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sku</text>
+<text x="308" y="577" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M16 585.5h496" stroke="#ededed"/>
+<text x="72" y="605" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_ar</text>
+<text x="308" y="605" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 613.5h496" stroke="#ededed"/>
+<text x="72" y="633" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_en</text>
+<text x="308" y="633" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 641.5h496" stroke="#ededed"/>
+<text x="16" y="661" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="661" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">category_id</text>
+<text x="308" y="661" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 669.5h496" stroke="#ededed"/>
+<text x="72" y="689" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">brand</text>
+<text x="308" y="689" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 697.5h496" stroke="#ededed"/>
+<text x="72" y="717" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">list_price</text>
+<text x="308" y="717" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric(18,4)</text>
+<path d="M16 725.5h496" stroke="#ededed"/>
+<text x="72" y="745" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">is_active</text>
+<text x="308" y="745" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="shared.product_categories"><rect x="0" y="840" width="528" height="180" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 841h526v37h-526z" fill="#e9edf3"/><path d="M0 878h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="866" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">product_categories</text>
+<text x="512" y="865" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">shared</text>
+<text x="16" y="909" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="909" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">category_id</text>
+<text x="308" y="909" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 917.5h496" stroke="#ededed"/>
+<text x="72" y="937" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_ar</text>
+<text x="308" y="937" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 945.5h496" stroke="#ededed"/>
+<text x="72" y="965" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_en</text>
+<text x="308" y="965" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M16 973.5h496" stroke="#ededed"/>
+<text x="16" y="993" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="993" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">parent_id</text>
+<text x="308" y="993" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+</g>
+<g id="sales.product_costs"><rect x="0" y="1092" width="528" height="180" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 1093h526v37h-526z" fill="#dbf1e9"/><path d="M0 1130h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="1118" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">product_costs</text>
+<text x="512" y="1117" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales</text>
+<text x="16" y="1161" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK FK</text>
+<text x="72" y="1161" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="308" y="1161" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 1169.5h496" stroke="#ededed"/>
+<text x="16" y="1189" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="1189" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">valid_from</text>
+<text x="308" y="1189" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M16 1197.5h496" stroke="#ededed"/>
+<text x="72" y="1217" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">valid_to</text>
+<text x="308" y="1217" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M16 1225.5h496" stroke="#ededed"/>
+<text x="72" y="1245" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">unit_cost</text>
+<text x="308" y="1245" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric(18,4)</text>
+</g>
+<g id="sales.sales_headers"><rect x="0" y="1344" width="528" height="240" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 1345h526v37h-526z" fill="#dbf1e9"/><path d="M0 1382h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="1370" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">sales_headers</text>
+<text x="512" y="1369" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales</text>
+<text x="16" y="1413" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="1413" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">sale_id</text>
+<text x="308" y="1413" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 1421.5h496" stroke="#ededed"/>
+<text x="16" y="1441" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="1441" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="308" y="1441" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 1449.5h496" stroke="#ededed"/>
+<text x="72" y="1469" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sold_at</text>
+<text x="308" y="1469" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M16 1477.5h496" stroke="#ededed"/>
+<text x="72" y="1497" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">channel</text>
+<text x="308" y="1497" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M16 1505.5h496" stroke="#ededed"/>
+<text x="72" y="1525" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">header_discount_amt</text>
+<text x="308" y="1525" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric(18,4)</text>
+<path d="M16 1533.5h496" stroke="#ededed"/>
+<text x="72" y="1553" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">status</text>
+<text x="308" y="1553" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+</g>
+<g id="sales.sales_lines"><rect x="0" y="1656" width="528" height="240" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 1657h526v37h-526z" fill="#dbf1e9"/><path d="M0 1694h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="1682" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">sales_lines</text>
+<text x="512" y="1681" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales</text>
+<text x="16" y="1725" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="1725" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">sale_line_id</text>
+<text x="308" y="1725" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 1733.5h496" stroke="#ededed"/>
+<text x="16" y="1753" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="1753" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sale_id</text>
+<text x="308" y="1753" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 1761.5h496" stroke="#ededed"/>
+<text x="16" y="1781" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="1781" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="308" y="1781" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 1789.5h496" stroke="#ededed"/>
+<text x="72" y="1809" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">quantity</text>
+<text x="308" y="1809" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M16 1817.5h496" stroke="#ededed"/>
+<text x="72" y="1837" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">unit_price</text>
+<text x="308" y="1837" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric(18,4)</text>
+<path d="M16 1845.5h496" stroke="#ededed"/>
+<text x="72" y="1865" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">line_discount_amt</text>
+<text x="308" y="1865" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric(18,4)</text>
+</g>
+<g id="sales.returns"><rect x="0" y="1968" width="528" height="264" fill="#fff" stroke="#333333" stroke-width="1.5"/><path d="M1 1969h526v37h-526z" fill="#dbf1e9"/><path d="M0 2006h528" stroke="#333333" stroke-width="1"/>
+<text x="16" y="1994" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">returns</text>
+<text x="512" y="1993" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales</text>
+<text x="16" y="2037" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">PK</text>
+<text x="72" y="2037" font-size="14.5" font-weight="600" fill="#1a1a1a" text-anchor="start">return_id</text>
+<text x="308" y="2037" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 2045.5h496" stroke="#ededed"/>
+<text x="16" y="2065" font-size="11.5" font-weight="700" fill="#444444" text-anchor="start">FK</text>
+<text x="72" y="2065" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sale_line_id</text>
+<text x="308" y="2065" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M16 2073.5h496" stroke="#ededed"/>
+<text x="72" y="2093" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returned_at</text>
+<text x="308" y="2093" font-size="14" font-weight="400" fill="#444444" text-anchor="start">timestamp with time zone</text>
+<path d="M16 2101.5h496" stroke="#ededed"/>
+<text x="72" y="2121" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returned_qty</text>
+<text x="308" y="2121" font-size="14" font-weight="400" fill="#444444" text-anchor="start">integer</text>
+<path d="M16 2129.5h496" stroke="#ededed"/>
+<text x="72" y="2149" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">refund_amt</text>
+<text x="308" y="2149" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric(18,4)</text>
+<path d="M16 2157.5h496" stroke="#ededed"/>
+<text x="72" y="2177" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">reason_code</text>
+<text x="308" y="2177" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(40)</text>
+<path d="M16 2185.5h496" stroke="#ededed"/>
+<text x="72" y="2205" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">restockable</text>
+<text x="308" y="2205" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="sales_analytics.vw_stores_v1"><rect x="780" y="84" width="528" height="240" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M781 85h526v37h-526z" fill="#edf7f3"/><path d="M780 122h528" stroke="#333333" stroke-width="1"/>
+<text x="796" y="110" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_stores_v1</text>
+<text x="1292" y="109" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="852" y="153" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1088" y="153" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 161.5h496" stroke="#ededed"/>
+<text x="852" y="181" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_code</text>
+<text x="1088" y="181" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(32)</text>
+<path d="M796 189.5h496" stroke="#ededed"/>
+<text x="852" y="209" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_ar</text>
+<text x="1088" y="209" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M796 217.5h496" stroke="#ededed"/>
+<text x="852" y="237" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_en</text>
+<text x="1088" y="237" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M796 245.5h496" stroke="#ededed"/>
+<text x="852" y="265" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">city</text>
+<text x="1088" y="265" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M796 273.5h496" stroke="#ededed"/>
+<text x="852" y="293" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">region</text>
+<text x="1088" y="293" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+</g>
+<g id="sales_analytics.vw_products_v1"><rect x="780" y="420" width="528" height="288" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M781 421h526v37h-526z" fill="#edf7f3"/><path d="M780 458h528" stroke="#333333" stroke-width="1"/>
+<text x="796" y="446" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_products_v1</text>
+<text x="1292" y="445" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="852" y="489" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="1088" y="489" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 497.5h496" stroke="#ededed"/>
+<text x="852" y="517" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sku</text>
+<text x="1088" y="517" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(64)</text>
+<path d="M796 525.5h496" stroke="#ededed"/>
+<text x="852" y="545" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_ar</text>
+<text x="1088" y="545" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M796 553.5h496" stroke="#ededed"/>
+<text x="852" y="573" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">name_en</text>
+<text x="1088" y="573" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M796 581.5h496" stroke="#ededed"/>
+<text x="852" y="601" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">category_id</text>
+<text x="1088" y="601" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 609.5h496" stroke="#ededed"/>
+<text x="852" y="629" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">category_name_ar</text>
+<text x="1088" y="629" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M796 637.5h496" stroke="#ededed"/>
+<text x="852" y="657" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">category_name_en</text>
+<text x="1088" y="657" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+<path d="M796 665.5h496" stroke="#ededed"/>
+<text x="852" y="685" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">brand</text>
+<text x="1088" y="685" font-size="14" font-weight="400" fill="#444444" text-anchor="start">text</text>
+</g>
+<g id="sales_analytics.vw_completed_orders_v1"><rect x="780" y="804" width="528" height="180" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M781 805h526v37h-526z" fill="#edf7f3"/><path d="M780 842h528" stroke="#333333" stroke-width="1"/>
+<text x="796" y="830" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_completed_orders_v1</text>
+<text x="1292" y="829" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="852" y="873" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">order_date</text>
+<text x="1088" y="873" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M796 881.5h496" stroke="#ededed"/>
+<text x="852" y="901" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1088" y="901" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 909.5h496" stroke="#ededed"/>
+<text x="852" y="929" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">channel</text>
+<text x="1088" y="929" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M796 937.5h496" stroke="#ededed"/>
+<text x="852" y="957" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">completed_orders</text>
+<text x="1088" y="957" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+</g>
+<g id="sales_analytics.vw_sales_events_v1"><rect x="780" y="1080" width="528" height="288" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M781 1081h526v37h-526z" fill="#edf7f3"/><path d="M780 1118h528" stroke="#333333" stroke-width="1"/>
+<text x="796" y="1106" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_sales_events_v1</text>
+<text x="1292" y="1105" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="852" y="1149" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">event_date</text>
+<text x="1088" y="1149" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M796 1157.5h496" stroke="#ededed"/>
+<text x="852" y="1177" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1088" y="1177" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 1185.5h496" stroke="#ededed"/>
+<text x="852" y="1205" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="1088" y="1205" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 1213.5h496" stroke="#ededed"/>
+<text x="852" y="1233" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_sales</text>
+<text x="1088" y="1233" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1241.5h496" stroke="#ededed"/>
+<text x="852" y="1261" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">discounts</text>
+<text x="1088" y="1261" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1269.5h496" stroke="#ededed"/>
+<text x="852" y="1289" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returns</text>
+<text x="1088" y="1289" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1297.5h496" stroke="#ededed"/>
+<text x="852" y="1317" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cogs</text>
+<text x="1088" y="1317" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1325.5h496" stroke="#ededed"/>
+<text x="852" y="1345" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cost_missing</text>
+<text x="1088" y="1345" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="sales_analytics.vw_sales_events_v2"><rect x="780" y="1464" width="528" height="324" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M781 1465h526v37h-526z" fill="#edf7f3"/><path d="M780 1502h528" stroke="#333333" stroke-width="1"/>
+<text x="796" y="1490" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_sales_events_v2</text>
+<text x="1292" y="1489" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="852" y="1533" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">event_date</text>
+<text x="1088" y="1533" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M796 1541.5h496" stroke="#ededed"/>
+<text x="852" y="1561" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1088" y="1561" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 1569.5h496" stroke="#ededed"/>
+<text x="852" y="1589" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">channel</text>
+<text x="1088" y="1589" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M796 1597.5h496" stroke="#ededed"/>
+<text x="852" y="1617" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="1088" y="1617" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M796 1625.5h496" stroke="#ededed"/>
+<text x="852" y="1645" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_sales</text>
+<text x="1088" y="1645" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1653.5h496" stroke="#ededed"/>
+<text x="852" y="1673" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">discounts</text>
+<text x="1088" y="1673" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1681.5h496" stroke="#ededed"/>
+<text x="852" y="1701" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returns</text>
+<text x="1088" y="1701" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1709.5h496" stroke="#ededed"/>
+<text x="852" y="1729" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cogs</text>
+<text x="1088" y="1729" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M796 1737.5h496" stroke="#ededed"/>
+<text x="852" y="1757" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cost_missing</text>
+<text x="1088" y="1757" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="sales_analytics.vw_store_sales_v1"><rect x="1560" y="84" width="528" height="324" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M1561 85h526v37h-526z" fill="#edf7f3"/><path d="M1560 122h528" stroke="#333333" stroke-width="1"/>
+<text x="1576" y="110" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_store_sales_v1</text>
+<text x="2072" y="109" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="1632" y="153" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">event_date</text>
+<text x="1868" y="153" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M1576 161.5h496" stroke="#ededed"/>
+<text x="1632" y="181" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1868" y="181" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1576 189.5h496" stroke="#ededed"/>
+<text x="1632" y="209" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_sales</text>
+<text x="1868" y="209" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 217.5h496" stroke="#ededed"/>
+<text x="1632" y="237" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">discounts</text>
+<text x="1868" y="237" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 245.5h496" stroke="#ededed"/>
+<text x="1632" y="265" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returns</text>
+<text x="1868" y="265" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 273.5h496" stroke="#ededed"/>
+<text x="1632" y="293" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">net_sales</text>
+<text x="1868" y="293" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 301.5h496" stroke="#ededed"/>
+<text x="1632" y="321" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cogs</text>
+<text x="1868" y="321" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 329.5h496" stroke="#ededed"/>
+<text x="1632" y="349" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_profit</text>
+<text x="1868" y="349" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 357.5h496" stroke="#ededed"/>
+<text x="1632" y="377" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cost_complete</text>
+<text x="1868" y="377" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="sales_analytics.vw_store_sales_v2"><rect x="1560" y="504" width="528" height="348" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M1561 505h526v37h-526z" fill="#edf7f3"/><path d="M1560 542h528" stroke="#333333" stroke-width="1"/>
+<text x="1576" y="530" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_store_sales_v2</text>
+<text x="2072" y="529" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="1632" y="573" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">event_date</text>
+<text x="1868" y="573" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M1576 581.5h496" stroke="#ededed"/>
+<text x="1632" y="601" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1868" y="601" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1576 609.5h496" stroke="#ededed"/>
+<text x="1632" y="629" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">channel</text>
+<text x="1868" y="629" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M1576 637.5h496" stroke="#ededed"/>
+<text x="1632" y="657" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_sales</text>
+<text x="1868" y="657" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 665.5h496" stroke="#ededed"/>
+<text x="1632" y="685" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">discounts</text>
+<text x="1868" y="685" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 693.5h496" stroke="#ededed"/>
+<text x="1632" y="713" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returns</text>
+<text x="1868" y="713" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 721.5h496" stroke="#ededed"/>
+<text x="1632" y="741" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">net_sales</text>
+<text x="1868" y="741" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 749.5h496" stroke="#ededed"/>
+<text x="1632" y="769" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cogs</text>
+<text x="1868" y="769" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 777.5h496" stroke="#ededed"/>
+<text x="1632" y="797" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_profit</text>
+<text x="1868" y="797" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 805.5h496" stroke="#ededed"/>
+<text x="1632" y="825" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">cost_complete</text>
+<text x="1868" y="825" font-size="14" font-weight="400" fill="#444444" text-anchor="start">boolean</text>
+</g>
+<g id="sales_analytics.vw_store_sales_v3"><rect x="1560" y="948" width="528" height="264" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M1561 949h526v37h-526z" fill="#edf7f3"/><path d="M1560 986h528" stroke="#333333" stroke-width="1"/>
+<text x="1576" y="974" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_store_sales_v3</text>
+<text x="2072" y="973" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="1632" y="1017" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">event_date</text>
+<text x="1868" y="1017" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M1576 1025.5h496" stroke="#ededed"/>
+<text x="1632" y="1045" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1868" y="1045" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1576 1053.5h496" stroke="#ededed"/>
+<text x="1632" y="1073" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">channel</text>
+<text x="1868" y="1073" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M1576 1081.5h496" stroke="#ededed"/>
+<text x="1632" y="1101" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_sales</text>
+<text x="1868" y="1101" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 1109.5h496" stroke="#ededed"/>
+<text x="1632" y="1129" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">discounts</text>
+<text x="1868" y="1129" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 1137.5h496" stroke="#ededed"/>
+<text x="1632" y="1157" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returns</text>
+<text x="1868" y="1157" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 1165.5h496" stroke="#ededed"/>
+<text x="1632" y="1185" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">net_sales</text>
+<text x="1868" y="1185" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+</g>
+<g id="sales_analytics.vw_sales_events_v3"><rect x="1560" y="1308" width="528" height="264" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M1561 1309h526v37h-526z" fill="#edf7f3"/><path d="M1560 1346h528" stroke="#333333" stroke-width="1"/>
+<text x="1576" y="1334" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_sales_events_v3</text>
+<text x="2072" y="1333" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="1632" y="1377" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">event_date</text>
+<text x="1868" y="1377" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M1576 1385.5h496" stroke="#ededed"/>
+<text x="1632" y="1405" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1868" y="1405" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1576 1413.5h496" stroke="#ededed"/>
+<text x="1632" y="1433" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">channel</text>
+<text x="1868" y="1433" font-size="14" font-weight="400" fill="#444444" text-anchor="start">character varying(16)</text>
+<path d="M1576 1441.5h496" stroke="#ededed"/>
+<text x="1632" y="1461" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="1868" y="1461" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1576 1469.5h496" stroke="#ededed"/>
+<text x="1632" y="1489" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">gross_sales</text>
+<text x="1868" y="1489" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 1497.5h496" stroke="#ededed"/>
+<text x="1632" y="1517" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">discounts</text>
+<text x="1868" y="1517" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+<path d="M1576 1525.5h496" stroke="#ededed"/>
+<text x="1632" y="1545" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">returns</text>
+<text x="1868" y="1545" font-size="14" font-weight="400" fill="#444444" text-anchor="start">numeric</text>
+</g>
+<g id="sales_analytics.vw_units_sold_v1"><rect x="1560" y="1668" width="528" height="180" fill="#fff" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 4"/><path d="M1561 1669h526v37h-526z" fill="#edf7f3"/><path d="M1560 1706h528" stroke="#333333" stroke-width="1"/>
+<text x="1576" y="1694" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">vw_units_sold_v1</text>
+<text x="2072" y="1693" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="end">sales_analytics · view</text>
+<text x="1632" y="1737" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">sale_date</text>
+<text x="1868" y="1737" font-size="14" font-weight="400" fill="#444444" text-anchor="start">date</text>
+<path d="M1576 1745.5h496" stroke="#ededed"/>
+<text x="1632" y="1765" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">store_id</text>
+<text x="1868" y="1765" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1576 1773.5h496" stroke="#ededed"/>
+<text x="1632" y="1793" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">product_id</text>
+<text x="1868" y="1793" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+<path d="M1576 1801.5h496" stroke="#ededed"/>
+<text x="1632" y="1821" font-size="14.5" font-weight="400" fill="#1a1a1a" text-anchor="start">units_sold</text>
+<text x="1868" y="1821" font-size="14" font-weight="400" fill="#444444" text-anchor="start">bigint</text>
+</g>
+<g fill="none" stroke="#333333" stroke-width="1.6"><path d="M-48 2307h70M-40 2300v14M-34 2300v14"/></g>
+<text x="34" y="2312" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">one, mandatory</text>
+<g fill="none" stroke="#333333" stroke-width="1.6"><path d="M167 2307h70M175 2300v14"/><circle cx="184" cy="2307" r="5" fill="#fff"/></g>
+<text x="249" y="2312" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">zero or one</text>
+<g fill="none" stroke="#333333" stroke-width="1.6"><path d="M357 2307h70M357 2300l14 7l-14 7"/><circle cx="376" cy="2307" r="5" fill="#fff"/></g>
+<text x="439" y="2312" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">zero or many</text>
+<g fill="none" stroke="#333333" stroke-width="1.4"><path d="M562 2307h70" stroke-dasharray="9 5"/><path d="M619 2301l13 6l-13 6"/></g>
+<text x="644" y="2312" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">view reads from</text>
+<text x="777" y="2312" font-size="14" font-weight="400" fill="#1a1a1a" text-anchor="start">PK: primary key, FK: foreign key. Dashed box: view.</text>
+</svg>
