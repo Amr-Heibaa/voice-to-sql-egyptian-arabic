@@ -16,14 +16,15 @@ Welcome. This page is the onboarding path for the five team members and for any 
 | Item | State |
 |---|---|
 | Official title *ClearQuery: Ambiguity-Aware Voice-to-SQL in Egyptian Arabic* | TA approved (D-33) |
-| V3.1 scope and specification | Team-approved planning baseline through D-50 (D-49 voice input; D-50 detailed architecture design package, start at [architecture/README.md](architecture/README.md) for SDD Chapter 4); technology, data/business-rule, security, non-functional, research-evaluation, detailed policy and architecture-design decisions are approved but not implemented, generated, collected, run or measured |
+| V3.1 scope and specification | Team-approved planning baseline through D-54 (D-49 voice input; D-50 detailed architecture design package, start at [architecture/README.md](architecture/README.md) for SDD Chapter 4; D-52 Layered Architecture with Modular Design; D-53 Java backend, [CHANGE_RECORD_D-53.md](CHANGE_RECORD_D-53.md)); technology, data/business-rule, security, non-functional, research-evaluation, detailed policy and architecture-design decisions are approved but not implemented, generated, collected, run or measured |
 | System Overview v6 diagram | Approved by the team and the academic supervisor; frozen |
 | University registration form | Submitted 25 Oct 2026 and accepted (Project Team Leader) |
 | Proposal Discussion | **Passed** (Project Team Leader, 1 Dec 2026) |
 | Expanded-scope academic approval | **Teaching Assistant and supervising-professor approval confirmed by the Project Team Leader (D-47)**; separate committee/formal documentary evidence remains unestablished (Q12 residual); the D-40–D-47 additions are not individually committee-approved |
 | Proposal Document, Presentation, 10% PoC | **Submitted** (Proposal phase completed) |
 | Full application, full-system datasets/recordings and evaluation results | **Completion not independently verified**; keep distinct from the submitted 10% PoC |
-| Current phase | **SRS & SDD, in progress** |
+| Current phase | **SRS & SDD, in progress**, with the January 60% version in parallel (Jira epic `CQP-40`) |
+| Where the code is | The separate private repository `sayeddabdou/Clear-Query-Grad`, code only (D-53.7). This repository holds the documents |
 
 The live status is always [PROJECT_STATUS.md](../PROJECT_STATUS.md).
 
@@ -33,15 +34,27 @@ The live status is always [PROJECT_STATUS.md](../PROJECT_STATUS.md).
 |---|---|---|---|
 | 1 | This page | Orientation | 10 min |
 | 2 | [PROJECT_STATUS.md](../PROJECT_STATUS.md) | What is done, approved and pending today | 10 min |
-| 3 | [SPRINT_0.md](SPRINT_0.md) | The three deliverables, milestones, your Jira tasks | 10 min |
+| 3 | [CHANGE_RECORD_D-53.md](CHANGE_RECORD_D-53.md) | The Java decision, the layer rules and what is in the January 60% version | 10 min |
 | 4 | [SPECIFICATION.md](SPECIFICATION.md) §1, §3, §5, §8, §10, §15 | The canonical scope and design (read it completely before proposing design changes) | 45 min |
 | 5 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture and the read-only / Admin governance rules R1–R8 (D-45 verification plan: [SECURITY_AND_NFR_VERIFICATION.md](SECURITY_AND_NFR_VERIFICATION.md)) | 15 min |
-| 6 | The guide for your track: [proposal/README.md](proposal/README.md), [presentation/README.md](presentation/README.md) or [poc/POC_KICKOFF.md](poc/POC_KICKOFF.md) | How your deliverable is built | 15 min |
+| 6 | The README of the code repository and your first Jira task (section 4) | How to run the skeleton, which folders are yours, how to add a feature | 15 min |
 | 7 | [CONTRIBUTING.md](../CONTRIBUTING.md) and [AGENTS.md](../AGENTS.md) | GitHub workflow and the rules every human and AI agent follows | 15 min |
 
 ## 4. Where each member begins
 
-| Member | Start with | Then | Also before 28 Oct |
+**Now: the January 60% version.** Clone the code repository, start it with its README, then open your first task in Jira. Each task has a prompt and a "You should wait" list; do not start a task before that list is finished.
+
+| Member | First task | Then |
+|---|---|---|
+| **Sayed** | `CQP-42` understand the skeleton | `CQP-43` to `CQP-47` |
+| **Amr** | `CQP-48` understand the skeleton | `CQP-49` to `CQP-53` |
+| **Abdelrahman** | `CQP-54` understand the skeleton | `CQP-55` to `CQP-58` |
+| **Abdallah** | `CQP-59` understand the skeleton | `CQP-60` to `CQP-64` |
+| **George** | `CQP-65` understand the skeleton | `CQP-66` to `CQP-70` |
+
+**History: the Proposal phase (October 2026, completed).** The guides were [proposal/README.md](proposal/README.md), [presentation/README.md](presentation/README.md) and [poc/POC_KICKOFF.md](poc/POC_KICKOFF.md).
+
+| Member | Started with | Then | Also before 28 Oct |
 |---|---|---|---|
 | **Amr** | `CQP-2` RQ baseline (due 27 Oct) | `CQP-22` Phase A: PoC scope + Interface Contract v1.0 | Create the University Drive folder and post its link as a comment on `CQP-1`; send the PoC scope to the supervisor |
 | **Sayed** | `CQP-3` SLR protocol (due 28 Oct) | `CQP-7` RQ1 | Review the draft PoC contract for voice/ASR/translation (`CQP-23`) |
