@@ -73,9 +73,9 @@ FR-13 does not change. The loader is delivered in two steps, so that development
 1. loads the generated CSV files for Sales, Inventory and HR, in a small size and in the full size;
 2. uses a fixed mapping from file to table and an order that respects the foreign keys;
 3. compares the SHA-256 of each file with the manifest first, and stops on a difference;
-4. loads everything in one transaction, so a failure leaves the tables empty;
+4. loads everything in one transaction, so a failure leaves the tables empty (changed by [D-56](CHANGE_RECORD_D-56.md));
 5. writes one `COMMITTED` row in `governance.load_batches` for each workspace, with its coverage dates;
-6. refuses tables that already contain data, so a second run adds no rows;
+6. refuses tables that already contain data, so a second run adds no rows (changed by [D-56](CHANGE_RECORD_D-56.md));
 7. connects with a login that has only the `loader_rw` role;
 8. prints the number of rows for each table.
 
