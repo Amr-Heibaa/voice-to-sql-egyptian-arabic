@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-labelledby="title description">
+<title id="title">ClearQuery database overview</title>
+<desc id="description">Database design v0.8, showing Sales and Inventory using shared branch and product data, HR workforce data, and the four groups that control access, publish definitions, govern changes, and store app documents.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4d746f"/></marker></defs>
+<rect x="0" y="0" width="1240" height="760" rx="0" fill="#fbfcfd" stroke="none"/>
+<text x="44" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#132942" text-anchor="start">ClearQuery database overview</text>
+<text x="44" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#49617a" text-anchor="start">Database design v0.8 · Proposed</text>
+<rect x="44" y="135" width="698" height="526" rx="22" fill="#eef6f4" stroke="#d0e2dc"/>
+<text x="70" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#21354a" text-anchor="start">Business data</text>
+<text x="70" y="209" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#435d64" text-anchor="start">PostgreSQL · Sales, Inventory and HR</text>
+<path d="M 250 326 V 350 H 222 V 364" fill="none" stroke="#4d746f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 478 326 V 350 H 564 V 364" fill="none" stroke="#4d746f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="190" y="233" width="410" height="93" rx="18" fill="#e0f0e9" stroke="#a9c9bb"/>
+<text x="210" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">Shared data</text>
+<text x="210" y="293" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Branches, products and calendar dates</text>
+<rect x="70" y="370" width="304" height="116" rx="18" fill="#ffffff" stroke="#cdd9e0"/>
+<text x="90" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">Sales</text>
+<text x="90" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Orders, line items and returns</text>
+<text x="90" y="453" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Sales quantities and values</text>
+<rect x="412" y="370" width="304" height="116" rx="18" fill="#ffffff" stroke="#cdd9e0"/>
+<text x="432" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">Inventory</text>
+<text x="432" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Stock movements, transfers</text>
+<text x="432" y="453" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Snapshots and reorder points</text>
+<rect x="70" y="523" width="646" height="107" rx="18" fill="#ffffff" stroke="#cdd9e0"/>
+<text x="90" y="556" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">HR</text>
+<text x="90" y="583" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Employees, departments, employment history and leave</text>
+<rect x="767" y="135" width="429" height="526" rx="22" fill="#eef2f8" stroke="#d6e0ed"/>
+<text x="793" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#21354a" text-anchor="start">Application data</text>
+<text x="793" y="209" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#435d64" text-anchor="start">Access, definitions, operations and documents</text>
+<rect x="793" y="233" width="377" height="90" rx="18" fill="#ffffff" stroke="#cdd9e0"/>
+<text x="813" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">Identity and access</text>
+<text x="813" y="293" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Accounts, workspaces and sessions</text>
+<rect x="793" y="332" width="377" height="90" rx="18" fill="#ffffff" stroke="#cdd9e0"/>
+<text x="813" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">Semantic catalog</text>
+<text x="813" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Approved views and metric definitions</text>
+<rect x="793" y="431" width="377" height="90" rx="18" fill="#ffffff" stroke="#cdd9e0"/>
+<text x="813" y="464" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">Governance</text>
+<text x="813" y="491" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Load batches, live changes and audit</text>
+<rect x="793" y="530" width="377" height="100" rx="18" fill="#ffffff" stroke="#cdd9e0"/>
+<text x="813" y="563" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#21354a" text-anchor="start">MongoDB</text>
+<text x="813" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#3f5368" text-anchor="start">Chats, saved reports and job results</text>
+<text x="44" y="715" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#435d64" text-anchor="start">Arrows show shared business data used by Sales and Inventory.</text>
+<text x="44" y="739" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#435d64" text-anchor="start">For individual tables, columns and foreign keys, see the full physical ERD.</text>
+</svg>
